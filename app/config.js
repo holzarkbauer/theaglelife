@@ -22,5 +22,9 @@ window.APP_CONFIG = {
 
   // Video de bienvenida (antes del cuestionario). Pega aquí la dirección de un .mp4 (ej. "fondos/bienvenida.mp4").
   // Vacío = se muestra un video de montaña con frases que explican la app.
-  welcomeVideo: ""
+  welcomeVideo: "",
+
+  // Video de ventas (VSL de unos 3 minutos) para la portada («Ver el video») y theaglelife.com/landing.
+  // Vacío = video de paisaje con frases que explican la app.
+  vslVideo: ""
 };
