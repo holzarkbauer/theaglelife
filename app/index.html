@@ -177,6 +177,12 @@ details.help summary{cursor:pointer;font-weight:500;color:var(--ink)}
 @media (max-width:520px){.refs{grid-template-columns:minmax(0,1fr)}}
 .declfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .markbtn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.declform{gap:12px}.declform p.note{font-size:13px;line-height:1.45}.declform h2{font-size:clamp(24px,4.5vw,34px)}
+.dl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-soft)}
+.dl textarea{min-height:0;line-height:1.5;font-size:16px}
+.today-tag.mine{background:rgba(255,255,255,.85)}
+.tabadd{border-style:dashed!important}
+.declnew{align-self:center}
 .markbtn[aria-pressed="true"]{background:var(--o2);border-color:var(--o2);color:#1e2420;text-shadow:none}
 /* ---------- Coach + editor de actividades ---------- */
 .chat{display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow-y:auto;padding:4px 2px}
@@ -1835,6 +1841,7 @@ function defaults(path){
   if(path===CHAT_PATH) return {msgs:[],plan:null,applied:false};
   if(path.startsWith("lectura/")) return {hl:{},nt:{}};
   if(path==="cerebro/main") return {notes:[],projects:[],redes:{}};
+  if(path==="decl/mias") return {items:[]};
   if(path.startsWith("onb/")||path.startsWith("guias/")||path.startsWith("vision/")) return {};
   if(path===VISION) return {cats:[
     {name:"Espíritu",area:"Personal",tono:1,semilla:"Gratitud",ref:"2 Corintios 5:17",rol:"Soy una nueva criatura en Cristo.",m:["","",""]},
@@ -1868,6 +1875,7 @@ function onDocChange(path,exists,first){
     return}
   if(path.startsWith("lectura/")){if(typing&&ae.closest(".rdbox"))return;if(page==="bible"&&path==="lectura/biblia")renderBible();else if(page==="lib"&&BK.cur&&path===annPath("book"))renderBookPage();return}
   if(path==="cerebro/main"||path==="vision/main"&&page==="brain"){if(page==="brain"&&!(typing&&document.getElementById("viewBrain").contains(ae)))renderBrain();if(path==="cerebro/main")return}
+  if(path==="decl/mias"){if(page==="decl"&&!(typing&&document.getElementById("declBody").contains(ae)))renderDecl();return}
   if(path===CHAT_PATH){if(page==="coach"&&!coachBusy&&!(typing&&document.getElementById("viewCoach").contains(ae)))renderCoach();return}
   if(page==="plan"&&!(typing&&document.getElementById("planBody").contains(ae)))renderPlan(false);
 }
@@ -2109,23 +2117,52 @@ const DECL=[
   ["Sentado en lugares celestiales. En el nombre de Jesús, amén.",0,1]],
   r:["01 · 2 Corintios 5:17","02 · Efesios 4:22-24","03 · Gálatas 2:20","04 · Romanos 8:17","05 · 1 Pedro 2:9","06 · 1 Corintios 2:16","07 · Juan 10:27","08 · 2 Corintios 10:5-6","Cierre · Efesios 2:6"],noNum:true}
 ];
-let declSel=null;
+let declSel=null,declEdit=null;
+const DECL_PATH="decl/mias";
+function declMine(){const d=getDoc(DECL_PATH);if(!Array.isArray(d.items))d.items=[];return d.items}
+function declSplit(t){return String(t||"").replace(/\r/g,"").split(/\n+/).map(x=>x.trim()).filter(Boolean).flatMap(l=>l.split(/(?<=[.!?…])\s+(?=[«“"¿¡A-ZÁÉÍÓÚÑ0-9])/)).map(x=>x.trim()).filter(Boolean)}
+function declAll(){return DECL.concat(declMine().map(m=>({t:m.t||"Mi declaración",id:m.id,mine:true,list:true,noNum:true,p:declSplit(m.text).map(x=>[x]),r:(m.refs||[]).length?m.refs:findRefs(m.text||"").map(x=>x.label||x.ref||String(x)).filter(Boolean)})))}
+function declForm(m){m=m||{};return '<article class="decl declform"><h2>'+(m.id?'Editar declaración':'Nueva declaración')+'</h2>'+
+  '<label class="dl">Título<input id="dfT" maxlength="60" placeholder="Ej. Declaración familiar" value="'+esc(m.t||"")+'"></label>'+
+  '<label class="dl">Pega o escribe tu declaración<textarea id="dfX" rows="9" placeholder="Soy bendecido para ser una bendición. Todo lo puedo en Cristo que me fortalece…">'+esc(m.text||"")+'</textarea></label>'+
+  '<label class="dl">Citas bíblicas (opcional, una por línea)<textarea id="dfR" rows="3" placeholder="Filipenses 4:13&#10;2 Corintios 5:7">'+esc((m.refs||[]).join("\n"))+'</textarea></label>'+
+  '<p class="note" style="text-align:left;margin:0">Cada frase se muestra en su propia línea para declararla en voz alta. Se guarda en tu cuenta.</p>'+
+  '<div class="row-actions"><button class="btnw" id="dfSave">Guardar declaración</button><button class="btng" id="dfCancel">Cancelar</button>'+(m.id?'<button class="btng" id="dfDel" style="margin-left:auto">Borrar</button>':'')+'</div></article>'}
 function renderDecl(){
-  const ti=todayIdx(), todays=((Math.max(0,ti)%8)+8)%8;
+  watch(DECL_PATH);
+  const ALL=declAll(),ti=todayIdx(), todays=((Math.max(0,ti)%8)+8)%8;
   if(declSel===null)declSel=todays;
-  document.getElementById("declTabs").innerHTML=DECL.map((d,i)=>'<button class="tab" data-d="'+i+'" aria-pressed="'+(i===declSel)+'">'+d.t+(i===todays?' ·  hoy':'')+'</button>').join('');
-  const d=DECL[declSel], inRange=ti>=0&&ti<90, done=inRange&&!!state.marks[declKey(ti)];
-  let h='<article class="decl">'+(declSel===todays?'<span class="today-tag">Semilla de hoy</span>':'')+'<h2>'+d.t+'</h2>';
+  if(declSel!=="new"&&declSel>=ALL.length)declSel=ALL.length-1;
+  document.getElementById("declTabs").innerHTML=ALL.map((d,i)=>'<button class="tab" data-d="'+i+'" aria-pressed="'+(i===declSel)+'">'+esc(d.t)+(i===todays?' ·  hoy':'')+'</button>').join('')+
+    '<button class="tab tabadd" data-d="new" aria-pressed="'+(declSel==="new")+'">+ Agregar</button>';
+  const body=document.getElementById("declBody");
+  if(declSel==="new"||declEdit){body.innerHTML=declForm(declEdit?declMine().find(x=>x.id===declEdit):null);const f=document.getElementById(declEdit?"dfX":"dfT");if(f)f.focus();return}
+  const d=ALL[declSel], inRange=ti>=0&&ti<90, done=inRange&&!!state.marks[declKey(ti)];
+  let h='<article class="decl">'+(declSel===todays?'<span class="today-tag">Semilla de hoy</span>':d.mine?'<span class="today-tag mine">Mi declaración</span>':'')+'<h2>'+esc(d.t)+'</h2>';
   d.p.forEach(x=>{h+='<p class="'+(x[2]?'b':'')+'">'+esc(x[0])+(x[1]?'<sup>'+x[1]+'</sup>':'')+'</p>'});
-  h+='<div class="refs">'+d.r.map((r,i)=>'<span>'+(d.noNum?'':'<b>'+(i+1)+'</b>')+linkRefs(r)+'</span>').join('')+'</div>';
+  if(d.r&&d.r.length)h+='<div class="refs">'+d.r.map((r,i)=>'<span>'+(d.noNum?'':'<b>'+(i+1)+'</b>')+linkRefs(r)+'</span>').join('')+'</div>';
   h+='<div class="declfoot">'+(inRange?'<button class="markbtn" id="declMark" aria-pressed="'+done+'">'+(locked()?'Desbloquea para marcar tus días':done?'Declarado hoy ✓':'Marcar como declarado hoy')+'</button>':'<span class="note">El reto de 90 días aún no ha empezado o ya terminó.</span>')+
-    '<div class="stepper"><button class="ib" id="dPrev" aria-label="Declaración anterior"'+(declSel<=0?' disabled':'')+'>‹</button><button class="ib" id="dNext" aria-label="Siguiente declaración"'+(declSel>=DECL.length-1?' disabled':'')+'>›</button></div></div></article>';
-  document.getElementById("declBody").innerHTML=h;
+    (d.mine?'<button class="btng" id="dEdit" data-id="'+d.id+'">Editar</button>':'')+
+    '<div class="stepper"><button class="ib" id="dPrev" aria-label="Declaración anterior"'+(declSel<=0?' disabled':'')+'>‹</button><button class="ib" id="dNext" aria-label="Siguiente declaración"'+(declSel>=ALL.length-1?' disabled':'')+'>›</button></div></div></article>';
+  if(!d.mine)h+='<button class="btng declnew" id="dNew">+ Agregar mi propia declaración</button>';
+  body.innerHTML=h;
 }
-document.getElementById("declTabs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;declSel=+b.dataset.d;renderDecl()});
+document.getElementById("declTabs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;declEdit=null;declSel=b.dataset.d==="new"?"new":+b.dataset.d;renderDecl()});
 document.getElementById("declBody").addEventListener("click",e=>{
+  const ALL=declAll();
   if(e.target.closest("#dPrev")){declSel=Math.max(0,declSel-1);renderDecl();window.scrollTo({top:0})}
-  else if(e.target.closest("#dNext")){declSel=Math.min(DECL.length-1,declSel+1);renderDecl();window.scrollTo({top:0})}
+  else if(e.target.closest("#dNext")){declSel=Math.min(ALL.length-1,declSel+1);renderDecl();window.scrollTo({top:0})}
+  else if(e.target.closest("#dNew")){declEdit=null;declSel="new";renderDecl()}
+  else if(e.target.closest("#dEdit")){declEdit=e.target.closest("#dEdit").dataset.id;renderDecl()}
+  else if(e.target.closest("#dfCancel")){const wasNew=declSel==="new";declEdit=null;if(wasNew)declSel=null;renderDecl()}
+  else if(e.target.closest("#dfDel")){if(!confirm2("¿Borrar esta declaración?"))return;const d=getDoc(DECL_PATH);d.items=declMine().filter(x=>x.id!==declEdit);declEdit=null;declSel=null;savePlan(DECL_PATH);renderDecl()}
+  else if(e.target.closest("#dfSave")){
+    const t=document.getElementById("dfT").value.trim(),x=document.getElementById("dfX").value.trim(),refs=document.getElementById("dfR").value.split(/\n+/).map(r=>r.trim()).filter(Boolean);
+    if(!x){document.getElementById("dfX").focus();setStatus("Escribe o pega tu declaración");return}
+    const items=declMine();let id=declEdit;
+    if(id){const m=items.find(y=>y.id===id);if(m)Object.assign(m,{t:t||m.t||"Mi declaración",text:x,refs,upd:Date.now()})}
+    else{id=newId();items.push({id,t:t||"Mi declaración",text:x,refs,created:Date.now()})}
+    savePlan(DECL_PATH);declEdit=null;declSel=DECL.length+declMine().findIndex(y=>y.id===id);renderDecl();window.scrollTo({top:0})}
   else if(e.target.closest("#declMark")&&locked()){showPlans("bootcamper")}
   else if(e.target.closest("#declMark")){const ti=todayIdx(),key=declKey(ti),v=state.marks[key]?0:1;state.marks={...state.marks,[key]:v};writeTracker({marks:{[key]:v}});renderDecl()}
 });
@@ -2922,7 +2959,7 @@ function agentContext(){
     let t="LIBRO: «"+BK.cur.title+"», página "+(p+1)+" de "+BK.cur.pages.length+"\n"+ps.join("\n\n");if(t.length>9000)t=t.slice(0,9000)+"…";
     if(si>=0)t+="\n\nPÁRRAFO SELECCIONADO: "+ps[si];
     return{label:"Leyendo «"+BK.cur.title+"» · pág. "+(p+1)+(si>=0?" · párrafo "+(si+1):""),text:t,quick:["Resume esta página","Explícame el párrafo seleccionado","Preguntas para reflexionar","Conecta esto con la Biblia"]}}
-  if(page==="decl"&&declSel!=null){const d=DECL[declSel];return{label:"Declaración: "+d.t,text:"DECLARACIÓN «"+d.t+"»:\n"+d.p.map(x=>x[0]).join("\n")+"\nReferencias: "+d.r.join("; "),quick:["Explícame esta declaración con la Biblia","¿Cómo la vivo hoy?"]}}
+  if(page==="decl"&&typeof declSel==="number"){const d=declAll()[declSel];if(d)return{label:"Declaración: "+d.t,text:"DECLARACIÓN «"+d.t+"»:\n"+d.p.map(x=>x[0]).join("\n")+"\nReferencias: "+d.r.join("; "),quick:["Explícame esta declaración con la Biblia","¿Cómo la vivo hoy?"]}}
   if(page==="plan"||page==="tracker"||page==="coach"){const v=getDoc(VISION),ti=clampDay(todayIdx()),dd=getDoc(dayPath(ti));
     let t="PLAN DE 90 DÍAS\nMeta: "+(v.meta||getDoc(ACTS_PATH).sub||"(sin definir)")+"\nPropósito: "+(v.proposito||"")+"\nÁreas: "+(v.cats||[]).map(c=>c.name+": "+(c.r90||"")).join(" | ")+
       "\nHoy es el día "+(ti+1)+". Actividades de hoy: "+ACTS.filter(a=>applies(a,ti)).map(a=>(a.h||"")+" "+a.n+(marked(ti,a.id)?" (hecho)":"")).join(", ")+
