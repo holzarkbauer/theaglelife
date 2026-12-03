@@ -1,0 +1,22 @@
+# Publica la web en Cloudflare Pages (proyecto "theaglelife") cada vez que hay cambios en main.
+# Necesita UN secreto en GitHub: CLOUDFLARE_API_TOKEN (Settings → Secrets and variables → Actions).
+name: Publicar en Cloudflare
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar carpeta del sitio
+        run: |
+          mkdir dist
+          rsync -a --exclude='.git' --exclude='.github' --exclude='docs' --exclude='supabase' --exclude='README.md' ./ dist/
+      - name: Subir a Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 8b6d8e5b1b8da4042df52d3369434a6d
+          command: pages deploy dist --project-name=theaglelife --branch=main --commit-dirty=true
