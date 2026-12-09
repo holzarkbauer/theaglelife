@@ -262,8 +262,11 @@ canvas.ink{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .bibtext h2{color:var(--rd-ink)}
 .u{margin:0;font-size:var(--rd-size);line-height:1.65;max-width:70ch;border-radius:8px;padding:2px 6px;cursor:pointer;color:var(--rd-ink)}
 .u sup{font-size:.6em;font-weight:700;margin-right:5px;color:var(--rd-acc)}
-.u.hl{box-shadow:0 0 0 1.5px var(--rd-acc)}
-.u.sel{outline:2px dashed var(--rd-acc);outline-offset:2px}
+.u.hl{background:color-mix(in srgb,var(--rd-acc) 8%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--rd-acc) 8%,transparent);border-radius:6px}
+.bibtext:has(.u.hl):not(:has(.u.sel)) .u:not(.hl){opacity:.4}
+.u.sel{background:color-mix(in srgb,var(--rd-acc) 9%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--rd-acc) 9%,transparent);border-radius:6px}
+.bibtext .u{transition:opacity .3s ease}.bibtext:has(.u.sel) .u:not(.sel){opacity:.38}
+.rdbox[data-tool="ink"] .bibtext .u{opacity:1!important}
 .u.c1{background:rgba(246,214,74,.45)}.u.c2{background:rgba(130,190,100,.40)}.u.c3{background:rgba(110,160,220,.40)}.u.c4{background:rgba(235,130,160,.40)}
 .u .nmark{font-size:.7em;margin-left:4px;color:var(--rd-acc)}
 .rdbox[data-tool="hl"] .u,.rdbox[data-tool="note"] .u{cursor:crosshair}
@@ -1208,6 +1211,24 @@ body.reading main.board{padding-bottom:150px}
 .rddock .inkcolors{display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
 .rddock .rdbri input{width:64px}
 .inkpal{width:26px;height:26px;border-radius:50%;border:2px solid var(--rd-bg);box-shadow:0 0 0 2px var(--rd-line);cursor:pointer;padding:0;flex:none}
+.rddock .inkbar{background:#f4f4f2;color:#1d1d1b;border-radius:26px;padding:6px 12px 0;align-items:flex-end;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.rdportal[data-theme="oscuro"] .inkbar,.rdportal[data-theme="oscuro"] .inkopts{background:#2c2d31;color:#eee}
+.rddock .pencase{border:0;height:58px;gap:6px;padding:0 2px}
+.rddock .pen{transform:translateY(14px) scale(.9)}.rddock .pen[aria-pressed="true"]{transform:translateY(0) scale(.9)}
+.inkwheel{width:34px;height:34px;border-radius:50%;border:0;padding:4px;cursor:pointer;align-self:center;margin-bottom:8px;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);flex:none}
+.inkwheel i{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #fff}
+.inkic{width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.07);color:inherit;font-size:17px;cursor:pointer;align-self:center;margin-bottom:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.inkic svg{width:18px;height:18px}
+.inkopts{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:24px;background:#f4f4f2;color:#1d1d1b;box-shadow:0 10px 30px rgba(0,0,0,.22);width:min(330px,calc(100vw - 24px))}
+.inkws{display:flex;justify-content:space-between;align-items:center}
+.inkw{width:48px;height:48px;border-radius:14px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.inkw i{display:block;width:30px;border-radius:4px;transform:rotate(-45deg)}
+.inkw[aria-pressed="true"]{background:#1d1d1b}
+.rdbox .inkop,.inkop{-webkit-appearance:none;appearance:none;width:100%;height:36px;border-radius:18px;margin:0;border:0!important;padding:0;background:linear-gradient(90deg,transparent,var(--c)),repeating-conic-gradient(#d9d9d6 0 25%,#fff 0 50%) 0 0/12px 12px;cursor:pointer}
+.inkop::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.inkop::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.inkpalgrid{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+.inkpalgrid .rdot{width:30px;height:30px}
 .rdret{white-space:nowrap;font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--rd-acc);color:var(--rd-bg);cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.2)}
 .rdfloat{position:fixed;z-index:59;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 4px);width:46px;height:46px;border-radius:50%;border:1px solid var(--rd-line);background:color-mix(in srgb,var(--rd-bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--rd-ink);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.16)}
 .rdfloat:disabled{opacity:.3}
@@ -2774,10 +2795,11 @@ document.addEventListener("submit",async e=>{const box=e.target.closest(".rdbox"
   st.textContent=out.length?(out.length>=MAX?"Más de "+MAX+" resultados; mostrando los primeros.":out.length+" resultado"+(out.length===1?"":"s")+"."):"Sin resultados."});
 
 /* ======================= TRAZO LIBRE (plumas y marcadores) ======================= */
-const INK_TOOLS={pen:{n:"Pluma",w:2.5,a:1},fine:{n:"Rotulador fino",w:1.3,a:1},marker:{n:"Marcador",w:16,a:.35},eraser:{n:"Borrador",w:18,a:1}};
+const INK_TOOLS={marker:{n:"Resaltador",w:16,a:.35},brush:{n:"Pincel",w:9,a:.8},eraser:{n:"Borrador",w:18,a:1},pencil:{n:"Lápiz",w:2,a:.85},pen:{n:"Pluma",w:2.5,a:1},fine:{n:"Rotulador fino",w:1.3,a:1}};
+const INK_WS={marker:[8,12,16,22,30],brush:[4,7,10,15,22],eraser:[8,12,18,26,36],pencil:[1,1.5,2,3,4.5],pen:[1,2,3,5,8],fine:[.8,1.2,1.8,2.5,3.5]};
 const INK_COLORS=["#1A1A1A","#C0392B","#E67E22","#F6D64A","#4CAF50","#2E86DE","#8E44AD","#FFFFFF"];
-RD.ink={tool:"marker",color:"#F6D64A",w:{pen:2.5,fine:1.3,marker:16,eraser:18}};
-try{const s=JSON.parse(localStorage.getItem("tracker90:ink")||"null");if(s&&s.tool)RD.ink=Object.assign(RD.ink,s)}catch(e){}
+RD.ink={tool:"marker",color:"#F6D64A",w:{pen:2.5,fine:1.3,marker:16,eraser:18,brush:9,pencil:2},o:{pen:1,fine:1,marker:.35,brush:.8,pencil:.85}};
+try{const s=JSON.parse(localStorage.getItem("tracker90:ink")||"null");if(s&&s.tool){RD.ink=Object.assign(RD.ink,s,{w:Object.assign({},RD.ink.w,s.w||{}),o:Object.assign({},RD.ink.o,s.o||{})});if(!INK_TOOLS[RD.ink.tool])RD.ink.tool="marker"}}catch(e){}
 const saveInkPrefs=()=>{try{localStorage.setItem("tracker90:ink",JSON.stringify(RD.ink))}catch(e){}};
 const inkHist={};// ck -> {u:[],r:[]}
 const IC_INK={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg>',
@@ -2789,6 +2811,8 @@ const IC_INK={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function penSVG(t,c){const tip=t==="eraser"?"#F2A1A8":c,num=String(Math.max(1,Math.round((RD.ink.w&&RD.ink.w[t])||INK_TOOLS[t].w))).padStart(2,"0"),lab=(y,col)=>'<text x="17" y="'+y+'" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Poppins,Arial,sans-serif" fill="'+(col||"#3a3a38")+'">'+num+'</text>';
   if(t==="marker")return'<svg viewBox="0 0 34 70" aria-hidden="true"><defs><linearGradient id="pgm" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d6"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#bfbfbb"/></linearGradient></defs><path d="M12 4h10l3 12H9z" fill="'+tip+'"/><rect x="8" y="15" width="18" height="8" rx="1" fill="#9a9a96"/><rect x="7" y="22" width="20" height="48" rx="4" fill="url(#pgm)"/><rect x="7" y="34" width="20" height="10" fill="'+tip+'" opacity=".85"/>'+lab(42,"#1d1d1b")+'</svg>';
   if(t==="eraser")return'<svg viewBox="0 0 34 70" aria-hidden="true"><defs><linearGradient id="pge" x1="0" x2="1"><stop offset="0" stop-color="#e3e3e0"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#c9c9c5"/></linearGradient></defs><rect x="9" y="4" width="16" height="16" rx="5" fill="'+tip+'"/><rect x="8" y="18" width="18" height="6" fill="#b5b5b1"/><rect x="8" y="23" width="18" height="47" rx="4" fill="url(#pge)"/>'+lab(36)+'</svg>';
+  if(t==="brush")return'<svg viewBox="0 0 34 70" aria-hidden="true"><defs><linearGradient id="pgb" x1="0" x2="1"><stop offset="0" stop-color="#9a9a96"/><stop offset=".45" stop-color="#e8e8e4"/><stop offset="1" stop-color="#8d8d89"/></linearGradient></defs><path d="M11 3h12v10H11z" fill="#6f6f6b"/><path d="M10 12h14v7H10z" fill="url(#pgb)"/><rect x="8" y="19" width="18" height="51" rx="3" fill="url(#pgb)"/><rect x="8" y="30" width="18" height="22" fill="'+tip+'"/>'+lab(66)+'</svg>';
+  if(t==="pencil")return'<svg viewBox="0 0 34 70" aria-hidden="true"><defs><pattern id="pgs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="#f3f3f1"/><rect width="2.5" height="6" fill="#c9c9c5"/></pattern></defs><path d="M17 2l7 20H10z" fill="url(#pgs)"/><path d="M17 2l2.2 6.5h-4.4z" fill="'+tip+'"/><rect x="10" y="22" width="14" height="48" rx="2" fill="#f3f3f1"/>'+lab(45)+'</svg>';
   const fine=t==="fine";
   return'<svg viewBox="0 0 34 70" aria-hidden="true"><defs><linearGradient id="pg'+t+'" x1="0" x2="1"><stop offset="0" stop-color="'+(fine?"#e6e6e3":"#b8bcc2")+'"/><stop offset=".45" stop-color="'+(fine?"#fff":"#eef0f3")+'"/><stop offset="1" stop-color="'+(fine?"#cacac6":"#9aa0a8")+'"/></linearGradient></defs>'+
     (fine?'<path d="M16 2h2l1 10h-4z" fill="#333"/><path d="M13 12h8l2 10H11z" fill="#d0d0cc"/>':'<path d="M17 2l5 18H12z" fill="url(#pg'+t+')"/><path d="M17 2l1.6 6h-3.2z" fill="'+tip+'"/>')+
@@ -2833,7 +2857,7 @@ function drawStroke(ctx,pts,s){if(!pts||!pts.length)return;
     if(segs.length>1){segs.forEach(g=>drawStroke1(ctx,g,s));return}}
   drawStroke1(ctx,pts,s)}
 function drawStroke1(ctx,pts,s){if(!pts||!pts.length)return;const T=INK_TOOLS[s.t]||INK_TOOLS.pen;
-  ctx.save();ctx.globalAlpha=T.a;ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=s.t==="marker"?"butt":"round";ctx.lineJoin="round";
+  ctx.save();ctx.globalAlpha=s.o!=null?s.o:T.a;ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=s.t==="marker"?"butt":"round";if(s.t==="brush"){ctx.shadowColor=s.c;ctx.shadowBlur=s.w*.6}ctx.lineJoin="round";
   ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);if(pts.length===1)ctx.lineTo(pts[0][0]+.1,pts[0][1]);
   for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;ctx.quadraticCurveTo(pts[i][0],pts[i][1],mx,my)}
   if(pts.length>1)ctx.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);ctx.stroke();ctx.restore()}
@@ -2857,14 +2881,14 @@ function setupInk(kind){const art=inkArticle(kind);if(!art)return;art.classList.
     if(keep.length!==arr.length){if(!changed)pushHist(inkKey(kind),arr);changed=true;getDoc(annPath(kind)).ink[inkKey(kind)]=keep;redrawInk(kind)}};
   cv.onpointerdown=e=>{if(RD.tool!=="ink")return;e.preventDefault();cv.setPointerCapture(e.pointerId);const [x,y]=pos(e);changed=false;
     if(RD.ink.tool==="eraser"){erasing=true;eraseAt(x,y);return}
-    const el=nearestUnit(art,y);if(!el)return;live={k:el.dataset.k,t:RD.ink.tool,c:RD.ink.color,w:+RD.ink.w[RD.ink.tool]||3,pts:[[x,y]],cl:[[e.clientX,e.clientY]]};redrawInk(kind,live)};
+    const el=nearestUnit(art,y);if(!el)return;live={k:el.dataset.k,t:RD.ink.tool,c:RD.ink.color,w:+RD.ink.w[RD.ink.tool]||3,o:RD.ink.tool==="eraser"?undefined:(RD.ink.o&&RD.ink.o[RD.ink.tool]),pts:[[x,y]],cl:[[e.clientX,e.clientY]]};redrawInk(kind,live)};
   cv.onpointermove=e=>{if(RD.tool!=="ink")return;const [x,y]=pos(e);
     if(erasing){eraseAt(x,y);return}
     if(!live)return;const l=live.pts[live.pts.length-1];if(Math.hypot(l[0]-x,l[1]-y)<1.5)return;live.pts.push([x,y]);live.cl.push([e.clientX,e.clientY]);redrawInk(kind,live)};
   const end=()=>{if(erasing){erasing=false;if(changed)savePlan(annPath(kind));return}
     if(!live)return;const b=unitBox(art,live.k);if(b){const arr=strokesOf(kind);pushHist(inkKey(kind),arr);
       const el=art.querySelector('.u[data-k="'+live.k+'"]');let a=null;try{a=anchorPts(art,el,live.pts.map((q,i)=>[q[0],q[1],live.cl[i][0],live.cl[i][1]]))}catch(err){a=null}
-      const st={k:live.k,t:live.t,c:live.c,w:live.w};if(a&&a.length===live.pts.length)st.a=a;else st.p=live.pts.map(([x,y])=>[+((x-b.x)/b.w).toFixed(4),+((y-b.y)/b.w).toFixed(4)]);
+      const st={k:live.k,t:live.t,c:live.c,w:live.w};if(live.o!=null)st.o=live.o;if(a&&a.length===live.pts.length)st.a=a;else st.p=live.pts.map(([x,y])=>[+((x-b.x)/b.w).toFixed(4),+((y-b.y)/b.w).toFixed(4)]);
       arr.push(st);savePlan(annPath(kind))}
     live=null;redrawInk(kind)};
   cv.onpointerup=end;cv.onpointercancel=end}
@@ -5146,7 +5170,7 @@ toolsHTML=function(kind){
     '<button class="rbtn" data-rrot aria-pressed="'+!!RD.rot+'">'+(RD_TOUCH()?IC.rot:IC.full)+(RD.rot?(RD_TOUCH()?'Vertical':'Salir'):(RD_TOUCH()?'Girar':'Pantalla completa'))+'</button></div>';
   if(RD.tool==="note")h+='<span class="status" style="flex-basis:100%">Toca un '+unitWord(kind)+' para escribir tu nota al margen.</span>';
   const narrOn=NARR.on&&NARR.kind===kind;
-  h+='<div class="rddock">'+(RET&&kind==="bible"?'<button class="rdret" data-rret>← Volver a '+esc(RET.label)+'</button>':'')+(RD.tool==="ink"?inkBarHTML():'')+
+  h+='<div class="rddock">'+(RET&&kind==="bible"&&RD.tool!=="ink"?'<button class="rdret" data-rret>← Volver</button>':'')+(RD.tool==="ink"?inkBarHTML():'')+
     '<div class="rddockrow" role="toolbar" aria-label="Herramientas de anotación">'+
     '<button class="rbtn" data-rtool="ink" aria-pressed="'+(RD.tool==="ink")+'">'+IC_INK.draw+'<span class="dl">Plumones</span></button>'+
     '<button class="rbtn" data-rtool="note" aria-pressed="'+(RD.tool==="note")+'">'+IC.note+'<span class="dl">Nota</span></button>'+
@@ -5158,17 +5182,23 @@ toolsHTML=function(kind){
     const dp=kind==="book"&&(!BK.cur||BK.page<=0),dn=kind==="book"&&(!BK.cur||BK.page>=BK.cur.pages.length-1);
     h+='<button class="rdfloat l" data-rstep="-1" aria-label="'+(kind==="book"?'Página anterior':'Capítulo anterior')+'"'+(dp?' disabled':'')+'>‹</button><button class="rdfloat r" data-rstep="1" aria-label="'+(kind==="book"?'Página siguiente':'Capítulo siguiente')+'"'+(dn?' disabled':'')+'>›</button>'}
   return h};
-inkBarHTML=function(){const I=RD.ink;
-  return '<div class="inkbar" role="toolbar" aria-label="Plumones y marcadores">'+
-  '<div class="pencase">'+Object.keys(INK_TOOLS).map(t=>'<button class="pen" data-inkt="'+t+'" aria-pressed="'+(I.tool===t)+'" aria-label="'+INK_TOOLS[t].n+'" title="'+INK_TOOLS[t].n+'">'+penSVG(t,I.color)+'</button>').join('')+'</div>'+
-  (RD.pal?'<div class="inkcolors">'+INK_COLORS.map(c=>'<button class="rdot" data-inkc="'+c+'" aria-pressed="'+(I.color.toLowerCase()===c.toLowerCase())+'" aria-label="Color '+c+'" style="background:'+c+'"></button>').join('')+
-    '<label class="rdot rdcustom" title="Otro color" style="background:'+I.color+'"><input type="color" data-inkcustom value="'+I.color+'" aria-label="Elegir otro color"></label></div>'
-   :'<button class="inkpal" data-inkpal aria-label="Elegir color" title="Elegir color" style="background:'+I.color+'"></button>')+
-  '<label class="rdbri" title="Grosor"><input type="range" min="1" max="40" step="0.5" value="'+(I.w[I.tool]||4)+'" data-inkw aria-label="Grosor"></label>'+
-  '<button class="rbtn" data-inkundo title="Deshacer" aria-label="Deshacer">↶</button><button class="rbtn" data-inkredo title="Rehacer" aria-label="Rehacer">↷</button><button class="rbtn" data-inkclear title="Borrar todos los trazos de esta página" aria-label="Borrar trazos">⌫</button></div>'};
+inkBarHTML=function(){const I=RD.ink,t=I.tool,ws=INK_WS[t]||[2,4,6,9,14],cw=+I.w[t]||ws[2],op=Math.round(((I.o&&I.o[t])!=null?I.o[t]:(INK_TOOLS[t]||{}).a||1)*100);
+  const wi=ws.reduce((b,v,i)=>Math.abs(v-cw)<Math.abs(ws[b]-cw)?i:b,0);
+  let h='';
+  if(RD.opts&&t!=="eraser")h+='<div class="inkopts" role="group" aria-label="Grosor y transparencia"><div class="inkws">'+ws.map((v,i)=>'<button class="inkw" data-inkwi="'+i+'" aria-pressed="'+(i===wi)+'" aria-label="Grosor '+(i+1)+'"><i style="height:'+(2+i*2.2)+'px;background:'+(i===wi?'#fff':'#1d1d1b')+'"></i></button>').join('')+'</div>'+
+    '<input type="range" class="inkop" min="10" max="100" step="5" value="'+op+'" data-inkop aria-label="Transparencia" style="--c:'+I.color+'"></div>';
+  if(RD.opts&&t==="eraser")h+='<div class="inkopts" role="group" aria-label="Grosor del borrador"><div class="inkws">'+ws.map((v,i)=>'<button class="inkw" data-inkwi="'+i+'" aria-pressed="'+(i===wi)+'" aria-label="Grosor '+(i+1)+'"><i style="height:'+(2+i*2.2)+'px;background:'+(i===wi?'#fff':'#1d1d1b')+'"></i></button>').join('')+'</div></div>';
+  if(RD.pal)h+='<div class="inkopts inkpalgrid" role="group" aria-label="Colores">'+INK_COLORS.concat(["#F48FB1","#80DEEA","#A1887F","#9E9E9E"]).map(c=>'<button class="rdot" data-inkc="'+c+'" aria-pressed="'+(I.color.toLowerCase()===c.toLowerCase())+'" aria-label="Color '+c+'" style="background:'+c+'"></button>').join('')+
+    '<label class="rdot rdcustom" title="Otro color"><input type="color" data-inkcustom value="'+I.color+'" aria-label="Elegir otro color"></label></div>';
+  h+='<div class="inkbar" role="toolbar" aria-label="Plumones y pinceles"><div class="pencase">'+Object.keys(INK_TOOLS).map(k=>'<button class="pen" data-inkt="'+k+'" aria-pressed="'+(t===k)+'" aria-label="'+INK_TOOLS[k].n+'" title="'+INK_TOOLS[k].n+(t===k?' · toca otra vez para grosor y transparencia':'')+'">'+penSVG(k,I.color)+'</button>').join('')+'</div>'+
+    '<button class="inkwheel" data-inkpal aria-label="Elegir color" aria-expanded="'+!!RD.pal+'"><i style="background:'+I.color+'"></i></button>'+
+    '<button class="inkic" data-inkundo aria-label="Deshacer" title="Deshacer">↶</button><button class="inkic" data-inkclear aria-label="Borrar todos los trazos de esta página" title="Borrar los trazos de esta página"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>';
+  return h};
 document.addEventListener("click",e=>{const box=e.target.closest(".rdbox");if(!box)return;const kind=box.dataset.kind,t=e.target.closest("button");if(!t)return;const d=t.dataset;
   if(d.rmore!==undefined){RD.more=!RD.more;applyRD(kind);return}
-  if(d.inkpal!==undefined){RD.pal=true;applyRD(kind);return}
+  if(d.inkpal!==undefined){RD.pal=!RD.pal;RD.opts=false;applyRD(kind);return}
+  if(d.inkt){if(RD.ink.tool===d.inkt){RD.opts=!RD.opts;RD.pal=false;e.stopPropagation();applyRD(kind);return}RD.opts=false;RD.pal=false}
+  if(d.inkwi!==undefined){const ws=INK_WS[RD.ink.tool]||[];RD.ink.w[RD.ink.tool]=ws[+d.inkwi]||RD.ink.w[RD.ink.tool];saveInkPrefs();applyRD(kind);return}
   if(d.inkc){RD.pal=false;setTimeout(()=>applyRD(kind),0);return}
   if(d.rret!==undefined){goBackRet();return}
   if(d.rgloss!==undefined){showPage("gloss");return}
@@ -5176,6 +5206,7 @@ document.addEventListener("click",e=>{const box=e.target.closest(".rdbox");if(!b
   if(d.rnarr!==undefined){if(NARR.on)narrStop();else narrStart(kind);applyRD(kind);return}
   if(d.rstep){const s=+d.rstep;narrStop();if(kind==="book")goBookPage(BK.page+1+s);else{const b=document.getElementById(s<0?"bibPrev":"bibNext");if(b&&!b.disabled)b.click()}box.scrollIntoView({block:"start"});return}
 },true);
+document.addEventListener("input",e=>{if(e.target.matches("[data-inkop]")){RD.ink.o=RD.ink.o||{};RD.ink.o[RD.ink.tool]=+e.target.value/100;saveInkPrefs()}},true);
 document.addEventListener("change",e=>{if(e.target.matches("[data-inkcustom]")){RD.pal=false;const box=e.target.closest(".rdbox");if(box)setTimeout(()=>applyRD(box.dataset.kind),0)}},true);
 
 /* ---------- libros: sin títulos repetidos y párrafos unidos ---------- */
