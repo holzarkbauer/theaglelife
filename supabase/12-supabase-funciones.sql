@@ -4,7 +4,7 @@
 --  Córrelo en Supabase → SQL Editor → + New → pegar → Run
 -- ============================================================
 insert into public.app_settings (key, value) values
-  ('features', '{"wheel":true,"floatNav":true,"select":true,"dict":true,"translate":true,"gloss":true,"narrator":true,"share":true,"clock":true,"clockMin":5,"clock24":true}')
+  ('features', '{"wheel":true,"floatNav":true,"select":true,"dict":true,"translate":true,"gloss":true,"narrator":true,"share":true,"clock":true,"clockMin":5,"clock24":false,"launcher":true,"wheelTracker":true}')
 on conflict (key) do nothing;
 
 -- Todos (incluso sin cuenta) pueden LEER solo las funciones activas; editarlas sigue siendo solo para administradores.
