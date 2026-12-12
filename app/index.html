@@ -2182,6 +2182,7 @@ function defaults(path){
   if(path==="glosario/main") return {words:[]};
   if(path==="notas/main") return {pages:[]};
   if(path==="cuadernos/main") return {books:[],ans:{}};
+  if(path==="libros/portadas") return {c:{}};
   if(path==="reloj/main") return {alarms:[],h24:null,sound:"campana"};
   if(path.startsWith("onb/")||path.startsWith("guias/")||path.startsWith("vision/")) return {};
   if(path===VISION) return {cats:[
@@ -2216,6 +2217,7 @@ function onDocChange(path,exists,first){
     return}
   if(path.startsWith("lectura/")){if(typing&&ae.closest(".rdbox"))return;if(page==="bible"&&path==="lectura/biblia")renderBible();else if(page==="lib"&&BK.cur&&path===annPath("book"))renderBookPage();return}
   if(path==="cerebro/main"||path==="vision/main"&&page==="brain"){if(page==="brain"&&!(typing&&document.getElementById("viewBrain").contains(ae)))renderBrain();if(path==="cerebro/main")return}
+  if(path==="libros/portadas"){if(page==="lib"&&!BK.cur)renderLib();return}
   if(path==="cuadernos/main"){if(page==="wb"&&!(typing&&document.getElementById("viewWb").contains(ae)))renderWb();else if(page==="lib")renderWbShelf();return}
   if(path==="notas/main"){if(page==="notes"&&!(typing&&document.getElementById("viewNotes").contains(ae))&&!document.querySelector("#viewNotes .ntslash"))renderNotes();return}
   if(path==="glosario/main"){if(page==="gloss"&&!(typing&&document.getElementById("viewGloss").contains(ae)))renderGloss();return}
@@ -6028,7 +6030,7 @@ let OCR_MODE=false;
 
 /* Mis libros como repisa con portadas */
 {const _rl2=renderLib;renderLib=function(){_rl2.apply(this,arguments);if(BK.cur||!AUTH)return;const m=document.getElementById("libMine");if(!m||!BK.mine.length)return;
-  m.classList.add("libshelf");m.innerHTML=BK.mine.map(b=>'<div class="lbitem"><button class="lbcv" data-open="u.'+b.id+'" aria-label="Leer '+esc(b.title)+'">'+coverHTML({title:b.title,author:b.author||""})+'</button><b>'+esc(b.title)+'</b><span>'+esc(b.author||"")+(b.pages?' · '+b.pages+' págs.':'')+'</span><span class="lbpriv">🔒 Solo tú</span>'+offSw("bk:u."+b.id)+'<div class="row-actions"><button class="btnw sm" data-open="u.'+b.id+'">Leer</button><button class="btng sm" data-del="'+b.id+'">Quitar</button></div></div>').join('');
+  watch(LC_PATH);m.classList.add("libshelf");m.innerHTML=BK.mine.map(b=>'<div class="lbitem"><button class="lbcv" data-open="u.'+b.id+'" aria-label="Leer '+esc(b.title)+'">'+coverHTML({title:b.title,author:b.author||"",cover_url:lcUrl(b.id)})+'</button><b>'+esc(b.title)+'</b><span>'+esc(b.author||"")+(b.pages?' · '+b.pages+' págs.':'')+'</span><span class="lbpriv">🔒 Solo tú</span>'+offSw("bk:u."+b.id)+'<div class="row-actions"><button class="btnw sm" data-open="u.'+b.id+'">Leer</button><label class="btng sm" style="display:inline-flex;align-items:center;cursor:pointer">Portada<input type="file" accept="image/*" hidden data-lcover="'+b.id+'"></label><button class="btng sm" data-del="'+b.id+'">Quitar</button></div></div>').join('');
   const c=document.getElementById("libCat");if(c&&BK.cat.length){c.classList.add("libshelf");c.innerHTML=BK.cat.map(b=>'<div class="lbitem"><button class="lbcv" '+(tier>=2||BK.admin?'data-open="l.'+b.id+'"':'data-upg="semillas"')+' aria-label="'+esc(b.title)+'">'+coverHTML({title:b.title,author:b.author||"",included:true})+'</button><b>'+esc(b.title)+'</b><span>'+esc(b.author||"")+'</span>'+(tier>=2||BK.admin?offSw("bk:l."+b.id):'<span class="lbpriv">🔒 Plan Semillas</span>')+(BK.admin?'<div class="row-actions"><button class="btng sm" data-ldel="'+b.id+'">Quitar</button></div>':'')+'</div>').join('')}
   renderWbShelf()}}
 
@@ -6102,6 +6104,15 @@ document.addEventListener("change",async e=>{if(!e.target.matches("[data-wbimpor
     wbDoc().books.unshift(b);savePlan(WB_PATH);toast2("Cuaderno importado: "+b.t);WB.cur=b.id;WB.edit=false;showPage("wb")}catch(err){toast2("No se pudo importar: "+errMsg(err))}e.target.value=""});
 document.getElementById("pgWb").addEventListener("click",()=>{if(!WB.cur){showPage("lib");return}showPage("wb")});
 LN_IC.wb='<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/>';
+
+
+/* portadas propias para Mis libros */
+const LC_PATH="libros/portadas",LC_URL={};
+function lcUrl(id){const d=getDoc(LC_PATH),c=d.c&&d.c[id];if(!c)return"";if(c.data)return c.data;if(LC_URL[c.path])return LC_URL[c.path];
+  if(sb&&!LC_URL["_"+c.path]){LC_URL["_"+c.path]=1;sb.storage.from("vision").createSignedUrl(c.path,86400*7).then(r=>{if(r.data&&r.data.signedUrl){LC_URL[c.path]=r.data.signedUrl;if(page==="lib"&&!BK.cur)renderLib()}})}return""}
+document.addEventListener("change",async e=>{const id=e.target.dataset&&e.target.dataset.lcover;if(!id)return;const f=e.target.files&&e.target.files[0];if(!f)return;toast2("Subiendo portada…");
+  try{const data=await fileToData(f,700,.85),d=getDoc(LC_PATH);d.c=d.c||{};if(AUTH&&user&&sb){const path=user.id+"/cover-"+id+"-"+Date.now()+".jpg";const {error}=await sb.storage.from("vision").upload(path,await dataToBlob(data),{contentType:"image/jpeg",upsert:true});if(error)throw error;LC_URL[path]=data;d.c[id]={path}}else d.c[id]={data};
+    savePlan(LC_PATH);renderLib();toast2("Portada lista")}catch(err){toast2("No se pudo subir: "+errMsg(err))}});
 
 applyLang();
 })();
