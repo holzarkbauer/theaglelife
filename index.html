@@ -4,12 +4,13 @@
 <meta name="description" content="Cursos, un plan de 90 días y un guía con IA para encontrar tu propósito, fortalecer tu identidad y alcanzar tu máximo potencial.">
 <meta property="og:title" content="The Eagle Life"><meta property="og:description" content="Encuentra tu propósito caminando en libertad."><meta property="og:image" content="https://www.theaglelife.com/hero.jpg">
 <link rel="icon" href="/app/icon-192.png">
-<link rel="preload" href="/app/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/app/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/app/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/app/fonts/poppins-400.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/app/fonts/poppins-500.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/app/fonts/poppins-600.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(/app/fonts/poppins-700.woff2) format("woff2")}
+@font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url(/app/fonts/bebas-neue-400.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(/app/fonts/poppins-800.woff2) format("woff2")}
 :root{--ink:#111214;--sub:#55585e;--bg:#fff;--soft:#f4f4f2;--line:#e5e5e0;--lime:#E8F56A;--green:#4A7A1F;--dark:#0d0f14;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -45,6 +46,13 @@ a{color:inherit}img,video{display:block;max-width:100%}
   .hero.side .in{margin:0;max-width:none;padding:0 18px calc(64px + env(safe-area-inset-bottom))}
   .hero.side h1{font-size:clamp(30px,8.4vw,44px)}.hero.side .lead{font-size:15px;margin:0 auto 22px}.hero.side .ctas{justify-content:center}
   .hero.side::after{background:linear-gradient(180deg,rgba(13,15,20,.35),rgba(13,15,20,0) 18%,rgba(13,15,20,0) 42%,rgba(13,15,20,.75) 66%,rgba(13,15,20,.95))}}
+/* tipografía de la portada: título alto y condensado, frase con línea */
+.hero h1{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92;font-size:clamp(54px,8vw,112px)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.06em;margin-bottom:16px}
+.hero .eyebrow::before{content:"";width:34px;height:2px;background:currentColor;opacity:.9}
+.hero .lead{font-size:clamp(14px,1.2vw,16px);line-height:1.65;opacity:.8;font-weight:300}
+.hero.side h1{font-size:clamp(56px,6.6vw,116px)}
+@media (max-aspect-ratio:4/5),(max-width:760px){.hero.side h1{font-size:clamp(40px,11vw,58px);margin-bottom:12px}.hero.side .lead{font-size:13.5px;margin-bottom:18px}.hero.side .eyebrow{font-size:12.5px;margin-bottom:10px}}
 /* secciones */
 section{padding:clamp(64px,9vw,110px) 0}
 .box{background:var(--soft);border-radius:22px;padding:clamp(28px,5vw,56px)}
