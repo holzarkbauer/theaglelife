@@ -26,5 +26,13 @@ window.APP_CONFIG = {
 
   // Video de ventas (VSL de unos 3 minutos) para la portada («Ver el video») y theaglelife.com/landing.
   // Vacío = video de paisaje con frases que explican la app.
-  vslVideo: ""
+  vslVideo: "",
+  // Novedad (ventana emergente al entrar). Sube el video a app/fondos/ y escribe la ruta, ej. "/app/fondos/club-lectura.mp4".
+  // Cambia newsId cada vez que publiques una novedad nueva para que vuelva a mostrarse a todos.
+  newsVideo: "",
+  newsId: "club-lectura-1",
+  newsTitle: "Club de lectura The Eagle Life",
+  newsText: "15 minutos cada mañana. Gratis. ¿Te unes?",
+  newsCta: "Quiero unirme",
+  newsLink: ""
 };

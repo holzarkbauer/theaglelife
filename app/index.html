@@ -1500,6 +1500,8 @@ body.wheelon .bnav,body.wheelon .agentbtn,body.wheelon #moreSheet{display:none!i
 .wbsrc{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace}
 .wbhelp{font-size:13px;color:var(--ink-soft)}.wbhelp code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .wbedp details{margin-top:8px}
+.newscard{position:relative;display:flex;flex-direction:column;gap:10px;max-width:520px;width:calc(100vw - 24px)}
+.newscard a.btnlime{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px;flex:1}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -6113,6 +6115,15 @@ function lcUrl(id){const d=getDoc(LC_PATH),c=d.c&&d.c[id];if(!c)return"";if(c.da
 document.addEventListener("change",async e=>{const id=e.target.dataset&&e.target.dataset.lcover;if(!id)return;const f=e.target.files&&e.target.files[0];if(!f)return;toast2("Subiendo portada…");
   try{const data=await fileToData(f,700,.85),d=getDoc(LC_PATH);d.c=d.c||{};if(AUTH&&user&&sb){const path=user.id+"/cover-"+id+"-"+Date.now()+".jpg";const {error}=await sb.storage.from("vision").upload(path,await dataToBlob(data),{contentType:"image/jpeg",upsert:true});if(error)throw error;LC_URL[path]=data;d.c[id]={path}}else d.c[id]={data};
     savePlan(LC_PATH);renderLib();toast2("Portada lista")}catch(err){toast2("No se pudo subir: "+errMsg(err))}});
+
+
+/* ---------- novedad: video en ventana emergente al entrar ---------- */
+function newsShow(force){const v=CFG.newsVideo;if(!v)return;let seen="";try{seen=localStorage.getItem("tracker90:news")||""}catch(e){}if(!force&&seen===CFG.newsId)return;if(document.getElementById("newsModal"))return;
+  const m=document.createElement("div");m.id="newsModal";m.className="paymodal";m.setAttribute("role","dialog");m.setAttribute("aria-label","Novedad");
+  m.innerHTML='<div class="panel paycard newscard"><button class="x" data-newsx aria-label="Cerrar" style="position:absolute;right:10px;top:8px;background:none;border:0;color:inherit;font-size:26px;cursor:pointer">×</button><span class="lbl">Novedad</span><h3 style="margin:0">'+esc(CFG.newsTitle||"")+'</h3><video src="'+esc(v)+'" controls playsinline autoplay style="width:100%;max-height:62vh;border-radius:14px;background:#000"></video><p class="status" style="margin:0">'+esc(CFG.newsText||"")+'</p><div class="row-actions">'+(CFG.newsLink?'<a class="btnlime" href="'+esc(CFG.newsLink)+'" target="_blank" rel="noopener" data-newsgo>'+esc(CFG.newsCta||"Quiero unirme")+'</a>':'')+'<button class="btng" data-newsx>Ahora no</button></div></div>';
+  document.body.appendChild(m);try{localStorage.setItem("tracker90:news",CFG.newsId||"1")}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-newsx]")||e.target.id==="newsModal"){const m=document.getElementById("newsModal");if(m){m.querySelector("video")?.pause();m.remove()}}});
+setTimeout(()=>{if(!document.body.classList.contains("authmode")&&page!=="welcome")newsShow()},2500);
 
 applyLang();
 })();
