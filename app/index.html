@@ -3654,6 +3654,7 @@ function renderAdmin(){
   if(ADM.tab==="snd")h+=mdHTML("sound");
   if(ADM.tab==="vid")h+=mdHTML("video");
   if(ADM.tab==="voz")h+=vozHTML();
+  if(ADM.tab==="site")h+=siteAdminHTML(S);
   if(ADM.tab==="cfg"){
     h+='<section class="reportcard"><span class="lbl" style="color:#6b6d72">Ajustes de la app</span><div class="f2">'+
       '<label class="lbl lbl2">Meta de usuarios<input class="ain" id="cfGoal" value="'+goal+'" inputmode="numeric"></label>'+
@@ -3661,7 +3662,7 @@ function renderAdmin(){
       TIER_N.map((n,i)=>'<label class="lbl lbl2">Tokens Haiku al mes · '+n+'<input class="ain" data-cfm="'+i+'" value="'+mon[i]+'" inputmode="numeric"></label>').join('')+
       TIER_N.map((n,i)=>'<label class="lbl lbl2">Tokens Opus al mes · '+n+'<input class="ain" data-cfo="'+i+'" value="'+monO[i]+'" inputmode="numeric"></label>').join('')+
       '</div><div class="row-actions"><button class="btnw" id="cfSave">Guardar ajustes</button><span class="status" id="cfMsg" style="color:#55585e"></span></div><p class="empty2">Los límites se aplican en la siguiente consulta de cada usuario (función «coach» versión 10). Con 0 tokens en Gratis, la IA pide activar la prueba.</p></section>'+
-      featAdminHTML(S)+siteAdminHTML(S)+'<section class="reportcard"><span class="lbl" style="color:#6b6d72">Diagnóstico de conexiones</span><p class="empty2">Revisa que las funciones estén publicadas y tengan sus claves, sin gastar tokens.</p><div class="row-actions"><button class="btnw" id="diagRun">Probar conexiones</button></div><div id="diagOut" class="alist"></div></section>';
+      featAdminHTML(S)+'<section class="reportcard"><span class="lbl" style="color:#6b6d72">Diagnóstico de conexiones</span><p class="empty2">Revisa que las funciones estén publicadas y tengan sus claves, sin gastar tokens.</p><div class="row-actions"><button class="btnw" id="diagRun">Probar conexiones</button></div><div id="diagOut" class="alist"></div></section>';
   }
   h+=boTabs(o,X);
   el.innerHTML=h;
@@ -4510,10 +4511,10 @@ const BO_NAV=[
  ["Ventas",[["ing","Ingresos y suscripciones","M3 17l6-6 4 4 8-8M15 7h6v6"]]],
  ["Catálogo",[["prd","Productos (tienda)","M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"],["aut","Autores y contratos","M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"]]],
  ["Atención",[["lr","Libro de Reclamaciones","M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6M9 12h4"]]],
- ["Contenido",[["snd","Sonidos","M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],["vid","Videos de fondo","M3 6h13v12H3zM16 10l5-3v10l-5-3"],["voz","Voces","M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"]]],
+ ["Contenido",[["snd","Sonidos","M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],["vid","Videos de fondo","M3 6h13v12H3zM16 10l5-3v10l-5-3"],["voz","Voces","M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],["site","Portada y novedades","M3 4h18v12H3zM8 20h8M12 16v4"]]],
  ["Inteligencia artificial",[["ia","Tokens y costos","M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"]]],
  ["Sistema",[["int","Configuración","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"],["cfg","Límites y metas","M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"]]]];
-const BO_TITLE={lr:"Libro de Reclamaciones",snd:"Sonidos",vid:"Videos de fondo",voz:"Voces",res:"Dashboard",busca:"Buscar",usr:"Usuarios",rev:"Opiniones",ing:"Ingresos y suscripciones",prd:"Productos",aut:"Autores y contratos",ia:"Tokens y costos",int:"Configuración",cfg:"Límites y metas"};
+const BO_TITLE={lr:"Libro de Reclamaciones",snd:"Sonidos",vid:"Videos de fondo",voz:"Voces",site:"Portada y novedades",res:"Dashboard",busca:"Buscar",usr:"Usuarios",rev:"Opiniones",ing:"Ingresos y suscripciones",prd:"Productos",aut:"Autores y contratos",ia:"Tokens y costos",int:"Configuración",cfg:"Límites y metas"};
 const boIcon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 function boChrome(){const nav=document.getElementById("boNav");if(!nav)return;if(ADM._lastTab!==ADM.tab){document.getElementById("viewAdmin").classList.remove("navopen");ADM._lastTab=ADM.tab}
   nav.innerHTML=BO_NAV.map(([g,items])=>'<div class="bogrp"><span>'+esc(g)+'</span>'+items.map(([k,l,ic])=>'<button class="boitem" data-atab="'+k+'" aria-current="'+(ADM.tab===k?'page':'false')+'">'+boIcon(ic)+'<span>'+esc(l)+'</span></button>').join('')+'</div>').join('');
@@ -4993,7 +4994,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v42";
+const APP_V="eagle-v43";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6141,11 +6142,18 @@ async function loadSite(){if(!sb)return;try{const {data,error}=await sb.rpc("sit
 function siteToCfg(){const s=SITE||{};if(s.newsOn===false){CFG.newsVideo="";return}
   ["newsVideo","newsId","newsTitle","newsText","newsCta","newsLink"].forEach(k=>{if(s[k]!=null&&s[k]!=="")CFG[k]=s[k]})}
 function siteMediaUrl(p){if(!p)return"";if(/^(https?:|\/|data:)/.test(p))return p;return sb?sb.storage.from("medios").getPublicUrl(p).data.publicUrl:p}
-function siteAdminHTML(S){const s=(S&&S.site)||{},img=siteMediaUrl(s.heroImage),hv=siteMediaUrl(s.heroVideo),nv=siteMediaUrl(s.newsVideo);
+function siteDim(d,minW){if(!d)return"";const desk=minW>=1920,landscape=d.w>=d.h,fmt=desk?landscape:!landscape,res=desk?d.w>=1920:d.h>=1920;
+  const t=!fmt?(desk?" · es vertical: en computadora se recorta mucho y se ve ampliada. Sube una horizontal 16:9.":" · es horizontal: en celular se recorta. Sube una vertical 9:16."):!res?" · baja resolución: se verá borrosa en pantallas grandes":" · formato y resolución correctos";
+  return '<p class="empty2" style="color:'+(fmt&&res?"#2E8B4F":"#b4462b")+'">'+d.w+" × "+d.h+" px"+t+"</p>"}
+function siteAdminHTML(S){const s=(S&&S.site)||{},img=siteMediaUrl(s.heroImage),imgM=siteMediaUrl(s.heroImageMobile),hv=siteMediaUrl(s.heroVideo),nv=siteMediaUrl(s.newsVideo);
   const inp=(id,lbl,v,ph)=>'<label class="lbl lbl2">'+lbl+'<input class="ain" id="'+id+'" value="'+esc(v||"")+'" placeholder="'+esc(ph||"")+'"></label>';
   return '<section class="reportcard" id="siteCard"><span class="lbl" style="color:#6b6d72">Portada del sitio · theaglelife.com</span>'+
-  '<div class="f2"><div><span class="lbl lbl2">Imagen de portada</span>'+(img?'<img src="'+esc(img)+'" alt="" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin:6px 0">':'<p class="empty2">Ahora: video de montaña de la app.</p>')+
-  '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir imagen<input type="file" accept="image/*" data-siteup="heroImage" hidden></label> '+(img?'<button class="btng" data-siteclr="heroImage">Quitar</button>':'')+'</div>'+
+  '<p class="empty2">Usa una imagen <b>horizontal</b> (16:9, mínimo 1920 × 1080 px) para computadora y otra <b>vertical</b> (9:16, mínimo 1080 × 1920 px) para celular. Si solo subes una, se recorta para la otra pantalla.</p>'+
+  '<div class="f2"><div><span class="lbl lbl2">Imagen para computadora (horizontal 16:9)</span>'+(img?'<img src="'+esc(img)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:'+esc(s.heroPos||"center")+';border-radius:10px;margin:6px 0">':'<p class="empty2">Ahora: video de montaña de la app.</p>')+
+  '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir imagen<input type="file" accept="image/*" data-siteup="heroImage" hidden></label> '+(img?'<button class="btng" data-siteclr="heroImage">Quitar</button>':'')+siteDim(s.heroImageDim,1920)+'</div>'+
+  '<div><span class="lbl lbl2">Imagen para celular (vertical 9:16)</span>'+(imgM?'<img src="'+esc(imgM)+'" alt="" style="height:220px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin:6px 0;display:block">':'<p class="empty2">Sin imagen vertical: en celular se usa la horizontal recortada.</p>')+
+  '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir imagen<input type="file" accept="image/*" data-siteup="heroImageMobile" hidden></label> '+(imgM?'<button class="btng" data-siteclr="heroImageMobile">Quitar</button>':'')+siteDim(s.heroImageMobileDim,1080)+'</div>'+
+  '<label class="lbl lbl2">Qué parte de la imagen mostrar en computadora<select class="ain" id="sitePos">'+[["center","Centro"],["top","Arriba"],["bottom","Abajo"],["left","Izquierda"],["right","Derecha"]].map(([v,n])=>'<option value="'+v+'"'+((s.heroPos||"center")===v?' selected':'')+'>'+n+'</option>').join('')+'</select></label><div></div>'+
   '<div><span class="lbl lbl2">Video de fondo (opcional · MP4, máx. 50 MB)</span>'+(hv?'<video src="'+esc(hv)+'" muted playsinline controls style="width:100%;max-height:160px;border-radius:10px;margin:6px 0;background:#000"></video>':'<p class="empty2">Sin video propio: si subes solo imagen, la portada queda con tu imagen fija.</p>')+
   '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir video<input type="file" accept="video/mp4,video/*" data-siteup="heroVideo" hidden></label> '+(hv?'<button class="btng" data-siteclr="heroVideo">Quitar</button>':'')+'</div>'+
   inp("siteEyebrow","Frase pequeña de arriba",s.heroEyebrow,"Un lifebook para crecer cada día")+inp("siteTitle","Título",s.heroTitle,"Encuentra tu propósito caminando en libertad")+
@@ -6161,7 +6169,7 @@ function siteAdminHTML(S){const s=(S&&S.site)||{},img=siteMediaUrl(s.heroImage),
   '<p class="empty2">Se aplica al instante, sin subir un zip nuevo. Necesita el archivo 14-supabase-portada-novedades.sql.</p></section>'}
 function siteEd(){const o=ADM.ov;if(o){o.settings=o.settings||{};if(!o.settings.site||typeof o.settings.site!=="object")o.settings.site={};return o.settings.site}return SITE}
 function siteReadForm(){const s=siteEd(),g=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
-  s.heroEyebrow=g("siteEyebrow");s.heroTitle=g("siteTitle");s.heroLead=g("siteLead");s.newsTitle=g("siteNewsTitle");s.newsText=g("siteNewsText");s.newsCta=g("siteNewsCta");s.newsLink=g("siteNewsLink");
+  s.heroEyebrow=g("siteEyebrow");s.heroPos=g("sitePos")||s.heroPos||"center";s.heroTitle=g("siteTitle");s.heroLead=g("siteLead");s.newsTitle=g("siteNewsTitle");s.newsText=g("siteNewsText");s.newsCta=g("siteNewsCta");s.newsLink=g("siteNewsLink");
   const on=document.getElementById("siteNewsOn");if(on)s.newsOn=on.checked;return s}
 async function siteSave(again){const msg=document.getElementById("siteMsg"),s=siteReadForm();if(again||!s.newsId)s.newsId="n-"+Date.now();
   const {error}=await sb.from("app_settings").upsert([{key:"site",value:s}]);if(error){if(msg)msg.textContent="No se pudo guardar: "+error.message;return false}
@@ -6170,9 +6178,10 @@ document.addEventListener("change",async e=>{const k=e.target.dataset&&e.target.
   if(f.size>50*1024*1024){if(msg)msg.textContent="El archivo pesa más de 50 MB. Comprímelo (por ejemplo en Canva o HandBrake) y vuelve a subirlo.";return}
   siteReadForm();if(msg)msg.textContent="Subiendo «"+f.name+"»…";
   try{let body=f,type=f.type||"video/mp4",ext=(f.name.split(".").pop()||"mp4").toLowerCase();
-    if(k==="heroImage"){const d=await fileToData(f,2400,.86);body=await dataToBlob(d);type="image/jpeg";ext="jpg"}
+    let dim=null;if(/^heroImage/.test(k)){dim=await new Promise(r=>{const im=new Image();im.onload=()=>{r({w:im.naturalWidth,h:im.naturalHeight});URL.revokeObjectURL(im.src)};im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
+      if(f.size>6*1024*1024||!/jpe?g|webp|png/i.test(f.type)){const d=await fileToData(f,3840,.92);body=await dataToBlob(d);type="image/jpeg";ext="jpg"}}
     const path="sitio/"+k+"-"+Date.now()+"."+ext;const up=await sb.storage.from("medios").upload(path,body,{contentType:type,upsert:false});if(up.error)throw up.error;
-    const s=siteEd(),old=s[k];s[k]=path;if(k==="newsVideo")s.newsId="n-"+Date.now();
+    const s=siteEd(),old=s[k];s[k]=path;if(dim)s[k+"Dim"]=dim;if(k==="newsVideo")s.newsId="n-"+Date.now();
     if(await siteSave(false)){if(old&&/^sitio\//.test(old))sb.storage.from("medios").remove([old]).catch(()=>{});renderAdmin()}}
   catch(err){if(msg)msg.textContent="No se subió: "+(err.message||err)+(/bucket|not found/i.test(err.message||"")?" · corre 9-supabase-medios-voces.sql":"")}});
 document.addEventListener("click",async e=>{const c=e.target.closest("[data-siteclr]");
