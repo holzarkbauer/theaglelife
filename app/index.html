@@ -1493,6 +1493,9 @@ body.wheelon .bnav,body.wheelon .agentbtn,body.wheelon #moreSheet{display:none!i
 .wbpage input[type=radio],.wbpage input[type=checkbox]{-webkit-appearance:auto;appearance:auto;background:#fff;border:0;box-shadow:none}
 .wbopts{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}.wbopt{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.wbopt input{margin-top:.45em;accent-color:#0b5394;width:18px;height:18px;flex:none}
 .wbsp{height:8px}
+.wbopts.ok{background:#eef8e8;border-radius:10px;padding:6px 8px}.wbopts.bad{background:#fdf0ec;border-radius:10px;padding:6px 8px}
+.wbopt.isok{color:#1d6b2a;font-weight:700}.wbmark{font:600 12px Poppins,system-ui,sans-serif;color:#555;margin-top:2px}
+.wbcheck{text-align:center;margin-top:14px}.wbchk{font:600 14px Poppins,system-ui,sans-serif;background:#1f1f1f;color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
 .wbnum{text-align:center;font:500 13px Poppins,system-ui,sans-serif;color:#666;margin-top:18px;border-top:1px solid #ddd;padding-top:8px;width:60px;margin-left:auto;margin-right:auto}
 .wbsrc{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace}
 .wbhelp{font-size:13px;color:var(--ink-soft)}.wbhelp code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
@@ -6033,7 +6036,7 @@ let OCR_MODE=false;
 const WB_PATH="cuadernos/main",WB={cur:null,edit:false,busy:""};
 function wbDoc(){const d=getDoc(WB_PATH);if(!Array.isArray(d.books))d.books=[];if(!d.ans)d.ans={};return d}
 function wbBook(id){return wbDoc().books.find(b=>b.id===id)}
-function wbFields(src){let n=0;src.replace(/_{3,}|\[\[\s*\]\]|^>>>.*$/gm,()=>{n++;return""});const rg=(src.match(/(^|\n)(\( \)[^\n]*(\n|$))+/g)||[]).length,cb=(src.match(/^\[ \]/gm)||[]).length;return n+rg+cb}
+function wbFields(src){let n=0;src.replace(/_{3,}|\[\[\s*\]\]|^>>>.*$/gm,()=>{n++;return""});const rg=(src.match(/(^|\n)(\([ *]?\)[^\n]*(\n|$))+/g)||[]).length,cb=(src.match(/^\[ \]/gm)||[]).length;return n+rg+cb}
 function wbProgress(b){const A=wbDoc().ans[b.id]||{};let tot=0;b.pages.forEach(p=>tot+=wbFields(p.src||""));const filled=Object.values(A).filter(v=>v!==""&&v!=null&&v!==false).length;return{tot,filled,pc:tot?Math.min(100,Math.round(filled/tot*100)):0}}
 function wbInline(t,fid,A){/* texto con espacios ___ → campos */const parts=t.split(/(_{3,}|\[\[\s*\]\])/);let h="";
   parts.forEach(s=>{if(/^_{3,}$/.test(s)){const k=fid();const w=Math.max(10,Math.min(42,Math.round(s.length*0.9),(A[k]||"").length+2>10?(A[k]||"").length+2:10));h+='<input class="wbin" data-wbf="'+k+'" data-w0="'+Math.max(10,Math.min(42,Math.round(s.length*0.9)))+'" value="'+esc(A[k]||"")+'" style="width:'+Math.max(w,Math.min(42,Math.round(s.length*0.9)))+'ch" aria-label="Respuesta">'}
@@ -6042,17 +6045,21 @@ function wbInline(t,fid,A){/* texto con espacios ___ → campos */const parts=t.
 function wbPageHTML(b,p){const A=wbDoc().ans[b.id]||{};let i=0;const fid=()=>p.id+"."+(i++);const L=(p.src||"").split("\n");let h='',k=0;
   while(k<L.length){const l=L[k];
     if(/^##\s/.test(l)){h+='<h3 class="wbh">'+esc(l.replace(/^##\s+/,""))+'</h3>';k++;continue}
-    if(/^\(\s?\)\s/.test(l)){const key=fid();h+='<div class="wbopts" role="radiogroup">';while(k<L.length&&/^\(\s?\)\s/.test(L[k])){const v=L[k].replace(/^\(\s?\)\s+/,"");h+='<label class="wbopt"><input type="radio" name="'+key+'" data-wbf="'+key+'" value="'+esc(v)+'"'+(A[key]===v?' checked':'')+'> '+linkRefs(v)+'</label>';k++}h+='</div>';continue}
+    if(/^\([\s*]?\)\s/.test(l)){const key=fid(),opts=[];let ok=null;while(k<L.length&&/^\([\s*]?\)\s/.test(L[k])){const v=L[k].replace(/^\([\s*]?\)\s+/,"");if(/^\(\*\)/.test(L[k]))ok=v;opts.push(v);k++}
+      if(ok!=null){let hh=0;for(const ch of key)hh=(hh*31+ch.charCodeAt(0))>>>0;for(let j=opts.length-1;j>0;j--){hh=(hh*1103515245+12345)>>>0;const r=hh%(j+1);[opts[j],opts[r]]=[opts[r],opts[j]]}}
+      const chk=ok!=null&&WB.check&&WB.check[p.id],ans=A[key];
+      h+='<div class="wbopts'+(chk?(ans===ok?' ok':' bad'):'')+'" role="radiogroup"'+(ok!=null?' data-ok="'+esc(btoa(unescape(encodeURIComponent(ok))))+'"':'')+'>'+opts.map(v=>'<label class="wbopt'+(chk&&v===ok?' isok':'')+'"><input type="radio" name="'+key+'" data-wbf="'+key+'" value="'+esc(v)+'"'+(ans===v?' checked':'')+'> '+linkRefs(v)+'</label>').join('')+(chk?'<span class="wbmark">'+(ans===ok?'✓ Correcto':ans?'✗ La correcta está marcada en verde':'Sin responder')+'</span>':'')+'</div>';continue}
     if(/^\[\s?\]\s/.test(l)){const key=fid(),v=l.replace(/^\[\s?\]\s+/,"");h+='<label class="wbopt"><input type="checkbox" data-wbf="'+key+'"'+(A[key]?' checked':'')+'> '+linkRefs(v)+'</label>';k++;continue}
     if(/^>>>/.test(l)){const key=fid();h+='<textarea class="wbta" data-wbf="'+key+'" rows="4" placeholder="'+esc(l.replace(/^>>>\s*/,""))+'">'+esc(A[key]||"")+'</textarea>';k++;continue}
     if(!l.trim()){h+='<div class="wbsp"></div>';k++;continue}
     const ind=/^\s*([a-h]\.|\d+\.)\s/.test(l)?' wbitem':'';h+='<p class="wbp'+ind+'">'+wbInline(l,fid,A)+'</p>';k++}
-  return'<article class="wbpage" id="wbp-'+p.id+'"><div class="wbhead">'+esc(b.t||"")+'</div>'+h+'<div class="wbnum">'+esc(String(p.n||""))+'</div></article>'}
+  const hasQ=/^\(\*\)/m.test(p.src||"");
+  return'<article class="wbpage" id="wbp-'+p.id+'"><div class="wbhead">'+esc(b.t||"")+'</div>'+h+(hasQ&&!WB.edit?'<div class="wbcheck"><button class="wbchk" data-wbcheck="'+p.id+'">'+(WB.check&&WB.check[p.id]?'Ocultar resultados':'Comprobar respuestas')+'</button></div>':'')+'<div class="wbnum">'+esc(String(p.n||""))+'</div></article>'}
 function renderWbShelf(){watch(WB_PATH);let s=document.getElementById("wbShelf");const home=document.getElementById("libHome");if(!home||!AUTH)return;
   if(!s){s=document.createElement("section");s.className="panel";s.id="wbShelf";const after=document.getElementById("offPanel");after.insertAdjacentElement("afterend",s)}
   const d=wbDoc();s.innerHTML='<div class="bibh"><h3>Cuadernos de trabajo</h3><span class="status">Para rellenar en la app · 🔒 solo tú</span></div>'+
     (d.books.length?'<div class="wblist">'+d.books.map(b=>{const pr=wbProgress(b);return'<button class="wbcard" data-wbopen="'+b.id+'"><b>'+esc(b.t||"Cuaderno")+'</b><span>'+esc(b.sub||"")+'</span><span>'+b.pages.length+' páginas · '+pr.pc+'% completado</span><span class="rnbar"><i style="width:'+pr.pc+'%"></i></span></button>'}).join('')+'</div>':'<p class="note" style="text-align:left">Crea un cuaderno y agrega sus páginas: escribe o pega el texto, o tómales foto y la app reconoce el texto.</p>')+
-    '<div class="row-actions"><button class="btng" data-wbnew>+ Nuevo cuaderno</button></div>'}
+    '<div class="row-actions"><button class="btng" data-wbnew>+ Nuevo cuaderno</button><label class="btng" style="display:inline-flex;align-items:center;cursor:pointer">Importar cuaderno (.json)<input type="file" accept="application/json,.json" hidden data-wbimport></label></div>'}
 function renderWb(){const el=document.getElementById("wbBody");if(!el)return;const b=WB.cur&&wbBook(WB.cur);if(!b){el.innerHTML='<p class="note">Elige un cuaderno en Biblioteca.</p>';return}
   const pr=wbProgress(b);b.pages.sort((x,y)=>(+x.n||0)-(+y.n||0));
   let h='<div class="wbtop"><button class="btng sm" data-wbback>← Biblioteca</button><div class="wbtitle"><b>'+esc(b.t||"Cuaderno")+'</b><small>'+esc(b.sub||"")+' · '+pr.filled+' de '+pr.tot+' respuestas · '+pr.pc+'%</small><span class="rnbar"><i style="width:'+pr.pc+'%"></i></span></div>'+
@@ -6072,6 +6079,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-wbop
   if(d.wbback!==undefined){showPage("lib");return}
   const b=wbBook(WB.cur);if(!b)return;
   if(d.wbmode){WB.edit=d.wbmode==="edit";renderWb();return}
+  if(d.wbcheck){WB.check=WB.check||{};WB.check[d.wbcheck]=!WB.check[d.wbcheck];const y=window.scrollY;renderWb();window.scrollTo({top:y});return}
   if(d.wbadd!==undefined){const n=(b.pages.reduce((m,p)=>Math.max(m,+p.n||0),0)||0)+1;b.pages.push({id:newId(),n,src:"## \n1. ________"});savePlan(WB_PATH);renderWb();return}
   if(d.wbdelp){if(!confirm2("¿Borrar esta página?"))return;b.pages=b.pages.filter(p=>p.id!==d.wbdelp);savePlan(WB_PATH);renderWb();return}
   if(d.wbdelbook!==undefined){if(!confirm2("¿Borrar el cuaderno «"+(b.t||"")+"» y sus respuestas?"))return;const D=wbDoc();D.books=D.books.filter(x=>x.id!==b.id);delete D.ans[b.id];savePlan(WB_PATH);WB.cur=null;showPage("lib");return}});
@@ -6089,6 +6097,9 @@ document.addEventListener("change",async e=>{const v=document.getElementById("vi
       for(let i=0;i<fs.length;i++){WB.busy="Leyendo foto "+(i+1)+" de "+fs.length+"…";renderWb();const {data}=await w.recognize(fs[i]);let txt=wbClean(data.text);
         const m=txt.match(/(?:^|\n)\s*(\d{1,3})\s*$/);let pn=null;if(m){pn=+m[1];txt=txt.slice(0,m.index).trim()}n=pn||n+1;b.pages.push({id:newId(),n,src:txt});savePlan(WB_PATH)}
       WB.busy="Listo: revisa cada página y corrige lo que el reconocimiento haya leído mal.";}catch(err){WB.busy="No se pudo leer: "+errMsg(err)}finally{try{w&&await w.terminate()}catch(_){}}renderWb()}});
+document.addEventListener("change",async e=>{if(!e.target.matches("[data-wbimport]"))return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!j||!Array.isArray(j.pages))throw new Error("El archivo no es un cuaderno válido.");watch(WB_PATH);const b={id:newId(),t:String(j.t||"Cuaderno").slice(0,120),sub:String(j.sub||"").slice(0,160),pages:j.pages.slice(0,400).map(p=>({id:newId(),n:p.n!=null?p.n:"",src:String(p.src||"").slice(0,20000)}))};
+    wbDoc().books.unshift(b);savePlan(WB_PATH);toast2("Cuaderno importado: "+b.t);WB.cur=b.id;WB.edit=false;showPage("wb")}catch(err){toast2("No se pudo importar: "+errMsg(err))}e.target.value=""});
 document.getElementById("pgWb").addEventListener("click",()=>{if(!WB.cur){showPage("lib");return}showPage("wb")});
 LN_IC.wb='<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/>';
 
