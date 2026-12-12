@@ -1470,6 +1470,33 @@ body.wheelon .bnav,body.wheelon .agentbtn,body.wheelon #moreSheet{display:none!i
 .ntai input{flex:1;min-width:200px;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid #ddd;background:#fff;color:#222}
 .ntai button{font:600 14px Poppins,system-ui,sans-serif;border-radius:999px;border:0;background:#1d1d1b;color:#fff;padding:10px 16px;cursor:pointer}
 .nthint{font-size:12px;color:#a5a5a0;margin-top:22px}
+/* v36 · repisas de biblioteca y cuadernos */
+.libgrid.libshelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,170px);grid-template-columns:none;gap:18px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.lbitem{scroll-snap-align:start;display:flex;flex-direction:column;gap:3px}
+.lbitem .lbcv{background:none;border:0;padding:0;cursor:pointer;display:block}
+.lbitem b{font-size:14px;line-height:1.3;margin-top:8px}.lbitem>span{font-size:12px;color:var(--ink-soft)}
+.lbitem .lbpriv{font-size:11px;color:var(--ink-faint)}.lbitem .row-actions{margin-top:4px}
+.wblist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.wbcard{display:flex;flex-direction:column;gap:4px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px;color:inherit;font:inherit;cursor:pointer}
+.wbcard b{font-size:16px}.wbcard span{font-size:12px;color:var(--ink-soft)}
+.wbtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wbtitle{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.wbtitle b{font-size:18px}.wbtitle small{color:var(--ink-soft);font-size:12px}
+.wbjump{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.wbjump a{flex:none;font-size:12px;color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px}
+.wbpage{color-scheme:light;background:#fbfaf6;color:#1f1f1f;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.25);padding:clamp(18px,4vw,40px) clamp(16px,4vw,44px) 22px;font:16px/1.75 "Literata",Georgia,serif;text-shadow:none;max-width:760px;margin:0 auto;width:100%}
+.wbhead{text-align:center;font:600 13px Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid #1f1f1f;padding-bottom:6px;margin-bottom:16px}
+.wbh{font:700 18px Poppins,system-ui,sans-serif;margin:12px 0 6px;color:#1f1f1f;text-transform:none;letter-spacing:0}
+.wbp{margin:0 0 6px}.wbp.wbitem{padding-left:1.4em;text-indent:-1.4em}
+.wbp a{color:#1f1f1f;font-weight:700}
+.wbin{font:inherit;color:#0b5394;background:transparent;border:0;border-bottom:1.5px solid #555;border-radius:0;padding:0 3px;margin:0 2px;min-width:5ch;max-width:100%;outline:0}
+.wbin:focus{border-bottom-color:#0b5394;background:#eef4fb}
+.wbta{display:block;width:100%;font:inherit;color:#0b5394;background:#fff;border:1px solid #cfcbc0;border-radius:10px;padding:8px 10px;margin:6px 0}
+.wbpage input[type=radio],.wbpage input[type=checkbox]{-webkit-appearance:auto;appearance:auto;background:#fff;border:0;box-shadow:none}
+.wbopts{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}.wbopt{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.wbopt input{margin-top:.45em;accent-color:#0b5394;width:18px;height:18px;flex:none}
+.wbsp{height:8px}
+.wbnum{text-align:center;font:500 13px Poppins,system-ui,sans-serif;color:#666;margin-top:18px;border-top:1px solid #ddd;padding-top:8px;width:60px;margin-left:auto;margin-right:auto}
+.wbsrc{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace}
+.wbhelp{font-size:13px;color:var(--ink-soft)}.wbhelp code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
+.wbedp details{margin-top:8px}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -1494,6 +1521,7 @@ body.wheelon .bnav,body.wheelon .agentbtn,body.wheelon #moreSheet{display:none!i
       <button class="tab" id="pgCoach" data-pg="coach" aria-pressed="false">Coach IA</button>
       <button class="tab" id="pgBrain" data-pg="brain" aria-pressed="false">Mi cerebro</button>
       <button class="tab" id="pgNotes" data-pg="notes" aria-pressed="false">Notas</button>
+      <button class="tab" id="pgWb" data-pg="wb" aria-pressed="false">Cuadernos</button>
       <button class="tab" id="pgTracker" data-pg="tracker" aria-pressed="true">Tracker 90 días</button>
       <button class="tab" id="pgPlan" data-pg="plan" aria-pressed="false">Plan RPM</button>
       <button class="tab" id="pgDecl" data-pg="decl" aria-pressed="false">Declaraciones</button>
@@ -1854,6 +1882,11 @@ body.wheelon .bnav,body.wheelon .agentbtn,body.wheelon #moreSheet{display:none!i
     <div id="planBody" style="display:flex;flex-direction:column;gap:14px"></div>
   </section>
 
+  <!-- ===================== CUADERNOS ===================== -->
+  <section id="viewWb" hidden style="flex-direction:column;gap:14px">
+    <div id="wbBody" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
   <!-- ===================== NOTAS ===================== -->
   <section id="viewNotes" hidden style="flex-direction:column;gap:14px">
     <div><h1>Notas</h1><p class="sub">Páginas, listas, tareas y subpáginas · tu segundo cerebro las lee</p></div>
@@ -2145,6 +2178,7 @@ function defaults(path){
   if(path==="decl/mias") return {items:[]};
   if(path==="glosario/main") return {words:[]};
   if(path==="notas/main") return {pages:[]};
+  if(path==="cuadernos/main") return {books:[],ans:{}};
   if(path==="reloj/main") return {alarms:[],h24:null,sound:"campana"};
   if(path.startsWith("onb/")||path.startsWith("guias/")||path.startsWith("vision/")) return {};
   if(path===VISION) return {cats:[
@@ -2179,6 +2213,7 @@ function onDocChange(path,exists,first){
     return}
   if(path.startsWith("lectura/")){if(typing&&ae.closest(".rdbox"))return;if(page==="bible"&&path==="lectura/biblia")renderBible();else if(page==="lib"&&BK.cur&&path===annPath("book"))renderBookPage();return}
   if(path==="cerebro/main"||path==="vision/main"&&page==="brain"){if(page==="brain"&&!(typing&&document.getElementById("viewBrain").contains(ae)))renderBrain();if(path==="cerebro/main")return}
+  if(path==="cuadernos/main"){if(page==="wb"&&!(typing&&document.getElementById("viewWb").contains(ae)))renderWb();else if(page==="lib")renderWbShelf();return}
   if(path==="notas/main"){if(page==="notes"&&!(typing&&document.getElementById("viewNotes").contains(ae))&&!document.querySelector("#viewNotes .ntslash"))renderNotes();return}
   if(path==="glosario/main"){if(page==="gloss"&&!(typing&&document.getElementById("viewGloss").contains(ae)))renderGloss();return}
   if(path==="decl/mias"){if(page==="decl"&&!(typing&&document.getElementById("declBody").contains(ae)))renderDecl();return}
@@ -2476,13 +2511,13 @@ document.getElementById("declBody").addEventListener("click",e=>{
 function showPage(p){
   if(locked()&&(p==="tracker"||p==="plan")){afterPay=afterPay||p;if(PAYWALL&&!selPlan)selPlan=PLANS[1];p="pay"}
   page=p;
-  [["vision","pgVision","viewVision"],["welcome",null,"viewWelcome"],["tools","pgTools","viewTools"],["admin","pgAdmin","viewAdmin"],["home","pgHome","viewHome"],["store","pgStore","viewStore"],["lib","pgLib","viewLib"],["brain","pgBrain","viewBrain"],["bible","pgBible","viewBible"],["pay","pgPay","viewPay"],["coach","pgCoach","viewCoach"],["tracker","pgTracker","viewTracker"],["plan","pgPlan","viewPlan"],["decl","pgDecl","viewDecl"],["gloss","pgGloss","viewGloss"],["notes","pgNotes","viewNotes"]].forEach(([n,b,v])=>{
+  [["vision","pgVision","viewVision"],["welcome",null,"viewWelcome"],["tools","pgTools","viewTools"],["admin","pgAdmin","viewAdmin"],["home","pgHome","viewHome"],["store","pgStore","viewStore"],["lib","pgLib","viewLib"],["brain","pgBrain","viewBrain"],["bible","pgBible","viewBible"],["pay","pgPay","viewPay"],["coach","pgCoach","viewCoach"],["tracker","pgTracker","viewTracker"],["plan","pgPlan","viewPlan"],["decl","pgDecl","viewDecl"],["gloss","pgGloss","viewGloss"],["notes","pgNotes","viewNotes"],["wb","pgWb","viewWb"]].forEach(([n,b,v])=>{
     const bt=b&&document.getElementById(b);if(bt)bt.setAttribute("aria-pressed",String(p===n));
     const el=document.getElementById(v);const was=!el.hidden;el.hidden=p!==n;el.style.display=p===n?"flex":"none";if(p===n&&!was){el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter")}});
   document.body.classList.toggle("onb",p==="welcome");document.body.classList.toggle("bo",p==="admin");
   const pt=document.getElementById("pgTitle");if(pt)pt.textContent=PG_TITLE[p]||"";
   if(typeof applySound==="function"&&SND.pref.on&&SND.pref.auto)applySound();
-  if(p==="plan")renderPlan(false);else if(p==="decl")renderDecl();else if(p==="coach")renderCoach();else if(p==="pay")renderPay();else if(p==="bible")renderBible();else if(p==="lib"){if(BK.loaded||!AUTH)renderLib();else loadLib()}else if(p==="store"){alertMsg("");loadStore()}else if(p==="home")renderHome();else if(p==="admin")loadAdmin();else if(p==="welcome"){watch(ONB_PATH);if(onbDone()&&!OB.i)OB.result=true;renderWelcome()}else if(p==="tools"){watch(G1_PATH);watch(G2_PATH);renderTools()}else if(p==="vision"){watch(VB_PATH);VB.status=null;renderVision()}else if(p==="brain"){watch(BR_PATH);watch(VB_PATH);renderBrain()}else if(p==="gloss"){watch(GL_PATH);renderGloss()}else if(p==="notes"){watch(NT_PATH);renderNotes()}else{renderTracker();scrollToToday()}
+  if(p==="plan")renderPlan(false);else if(p==="decl")renderDecl();else if(p==="coach")renderCoach();else if(p==="pay")renderPay();else if(p==="bible")renderBible();else if(p==="lib"){if(BK.loaded||!AUTH)renderLib();else loadLib()}else if(p==="store"){alertMsg("");loadStore()}else if(p==="home")renderHome();else if(p==="admin")loadAdmin();else if(p==="welcome"){watch(ONB_PATH);if(onbDone()&&!OB.i)OB.result=true;renderWelcome()}else if(p==="tools"){watch(G1_PATH);watch(G2_PATH);renderTools()}else if(p==="vision"){watch(VB_PATH);VB.status=null;renderVision()}else if(p==="brain"){watch(BR_PATH);watch(VB_PATH);renderBrain()}else if(p==="gloss"){watch(GL_PATH);renderGloss()}else if(p==="notes"){watch(NT_PATH);renderNotes()}else if(p==="wb"){watch(WB_PATH);renderWb()}else{renderTracker();scrollToToday()}
   if(p!=="pay"&&p!=="welcome")try{localStorage.setItem("tracker90:page",p)}catch(e){}
   document.getElementById("agentHint").hidden=true;if(AG.open)renderAgent();
   const cur=p==="coach"||p==="welcome"?"home":p;document.querySelectorAll("#bnav [data-go]").forEach(b=>{if(b.dataset.go===cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -3136,6 +3171,7 @@ async function pdfToBook(file,onProg){
       if(!cur||Math.abs(y-cur.y)>Math.max(h,cur.h)*0.6){cur={y,h:0,t:"",bc:0,nc:0,x1:0};lines.push(cur)}cur.t+=it.str;cur.x1=Math.max(cur.x1,it.transform[4]+(it.width||0));const L=it.str.trim().length;if(L){cur.h=Math.max(cur.h,h);if(fonts[it.fontName])cur.bc+=L;else cur.nc+=L}if(it.hasEOL)cur=null});
     lines.forEach(l=>{l.t=l.t.replace(/\s+/g," ").trim();l.b=l.bc>l.nc;l.top=vp.height-l.y});
     PG.push({H:vp.height,lines:lines.filter(l=>l.t)});chars+=lines.reduce((a,l)=>a+l.t.length,0);if(pg.cleanup)pg.cleanup()}
+  if(chars<200&&OCR_MODE){PG.length=0;await ocrPdf(pdf,PG,onProg);chars=PG.reduce((a,p)=>a+p.lines.reduce((b,l)=>b+l.t.length,0),0)}
   if(chars<200)throw new Error("Este PDF parece escaneado (imágenes sin texto). Pídenos convertirlo con reconocimiento de texto o sube un PDF con texto que se pueda seleccionar.");
   /* 2) encabezados y pies que se repiten (título del libro, número de página) */
   const norm=t=>fold(t).replace(/[\d\s.\-–—|·•]+/g," ").trim(),cnt={},edge=(p,l)=>l.top<p.H*0.1||l.top>p.H*0.9;
@@ -4002,7 +4038,7 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="apForm")return;e.
 
 /* ======================= v11: menú, sonido de fondo, tu día paso a paso ======================= */
 /* ---- Menú de 3 líneas ---- */
-const PG_TITLE={notes:"Notas",gloss:"Glosario",brain:"Mi cerebro",vision:"Vision Board",home:"Inicio",tools:"Herramientas",coach:"Coach IA",tracker:"Tracker 90 días",plan:"Plan RPM",decl:"Declaraciones",bible:"Biblia",lib:"Biblioteca",store:"Tienda",pay:"Planes",admin:"Backoffice",welcome:"Bienvenida"};
+const PG_TITLE={wb:"Cuaderno",notes:"Notas",gloss:"Glosario",brain:"Mi cerebro",vision:"Vision Board",home:"Inicio",tools:"Herramientas",coach:"Coach IA",tracker:"Tracker 90 días",plan:"Plan RPM",decl:"Declaraciones",bible:"Biblia",lib:"Biblioteca",store:"Tienda",pay:"Planes",admin:"Backoffice",welcome:"Bienvenida"};
 function setMenu(on){const m=document.getElementById("menu");m.classList.toggle("open",on);document.getElementById("menuBtn").setAttribute("aria-expanded",String(on));document.getElementById("menuShade").hidden=!on;if(on)setTimeout(()=>{const b=m.querySelector('.tab[aria-pressed="true"]')||m.querySelector(".tab");if(b)b.focus()},60)}
 document.getElementById("menuBtn").addEventListener("click",()=>setMenu(!document.getElementById("menu").classList.contains("open")));
 document.getElementById("menuShade").addEventListener("click",()=>setMenu(false));
@@ -5973,6 +6009,88 @@ document.addEventListener("click",async e=>{const v=document.getElementById("vie
 {const _bc=brCtx;brCtx=function(q){return _bc(q)+"\n\nPÁGINAS DE NOTAS:\n"+ntCtx()}}
 document.getElementById("pgNotes").addEventListener("click",()=>showPage("notes"));
 LN_IC.notes='<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>';
+
+/* ======================= v36 · OCR para PDF escaneados, Mis libros en repisa, cuadernos de trabajo interactivos ======================= */
+const TESS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+async function ocrWorker(langs){await loadScript(TESS);return await window.Tesseract.createWorker(langs||["spa","por","eng"])}
+async function ocrPdf(pdf,PG,onProg){const w=await ocrWorker();try{for(let n=1;n<=pdf.numPages;n++){onProg&&onProg(n,pdf.numPages,"Leyendo páginas escaneadas");const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1}),sc=1.7,v2=pg.getViewport({scale:sc});
+    const cv=document.createElement("canvas");cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:v2}).promise;
+    const {data}=await w.recognize(cv);const lines=(data.lines||[]).map(l=>({t:(l.text||"").replace(/\s+/g," ").trim(),h:(l.bbox.y1-l.bbox.y0)/sc*0.8,y:vp.height-l.bbox.y1/sc,top:l.bbox.y1/sc,x1:l.bbox.x1/sc,b:false})).filter(l=>l.t&&l.t.length>1);
+    PG.push({H:vp.height,lines});cv.width=cv.height=0;if(pg.cleanup)pg.cleanup()}}finally{try{await w.terminate()}catch(e){}}}
+{const _p2b=pdfToBook;pdfToBook=async function(file,onProg){try{return await _p2b.apply(this,arguments)}catch(err){
+  if(!/escaneado/.test(String(err&&err.message)))throw err;
+  if(!confirm2("Este PDF es escaneado (fotos de páginas). ¿Lo convierto con reconocimiento de texto en tu celular o computadora? Puede tardar varios minutos: deja esta pestaña abierta."))throw new Error("Conversión cancelada.");
+  OCR_MODE=true;try{return await _p2b.apply(this,arguments)}finally{OCR_MODE=false}}}}
+let OCR_MODE=false;
+
+/* Mis libros como repisa con portadas */
+{const _rl2=renderLib;renderLib=function(){_rl2.apply(this,arguments);if(BK.cur||!AUTH)return;const m=document.getElementById("libMine");if(!m||!BK.mine.length)return;
+  m.classList.add("libshelf");m.innerHTML=BK.mine.map(b=>'<div class="lbitem"><button class="lbcv" data-open="u.'+b.id+'" aria-label="Leer '+esc(b.title)+'">'+coverHTML({title:b.title,author:b.author||""})+'</button><b>'+esc(b.title)+'</b><span>'+esc(b.author||"")+(b.pages?' · '+b.pages+' págs.':'')+'</span><span class="lbpriv">🔒 Solo tú</span>'+offSw("bk:u."+b.id)+'<div class="row-actions"><button class="btnw sm" data-open="u.'+b.id+'">Leer</button><button class="btng sm" data-del="'+b.id+'">Quitar</button></div></div>').join('');
+  const c=document.getElementById("libCat");if(c&&BK.cat.length){c.classList.add("libshelf");c.innerHTML=BK.cat.map(b=>'<div class="lbitem"><button class="lbcv" '+(tier>=2||BK.admin?'data-open="l.'+b.id+'"':'data-upg="semillas"')+' aria-label="'+esc(b.title)+'">'+coverHTML({title:b.title,author:b.author||"",included:true})+'</button><b>'+esc(b.title)+'</b><span>'+esc(b.author||"")+'</span>'+(tier>=2||BK.admin?offSw("bk:l."+b.id):'<span class="lbpriv">🔒 Plan Semillas</span>')+(BK.admin?'<div class="row-actions"><button class="btng sm" data-ldel="'+b.id+'">Quitar</button></div>':'')+'</div>').join('')}
+  renderWbShelf()}}
+
+/* ---------- cuadernos de trabajo interactivos ---------- */
+const WB_PATH="cuadernos/main",WB={cur:null,edit:false,busy:""};
+function wbDoc(){const d=getDoc(WB_PATH);if(!Array.isArray(d.books))d.books=[];if(!d.ans)d.ans={};return d}
+function wbBook(id){return wbDoc().books.find(b=>b.id===id)}
+function wbFields(src){let n=0;src.replace(/_{3,}|\[\[\s*\]\]|^>>>.*$/gm,()=>{n++;return""});const rg=(src.match(/(^|\n)(\( \)[^\n]*(\n|$))+/g)||[]).length,cb=(src.match(/^\[ \]/gm)||[]).length;return n+rg+cb}
+function wbProgress(b){const A=wbDoc().ans[b.id]||{};let tot=0;b.pages.forEach(p=>tot+=wbFields(p.src||""));const filled=Object.values(A).filter(v=>v!==""&&v!=null&&v!==false).length;return{tot,filled,pc:tot?Math.min(100,Math.round(filled/tot*100)):0}}
+function wbInline(t,fid,A){/* texto con espacios ___ → campos */const parts=t.split(/(_{3,}|\[\[\s*\]\])/);let h="";
+  parts.forEach(s=>{if(/^_{3,}$/.test(s)){const k=fid();const w=Math.max(10,Math.min(42,Math.round(s.length*0.9),(A[k]||"").length+2>10?(A[k]||"").length+2:10));h+='<input class="wbin" data-wbf="'+k+'" data-w0="'+Math.max(10,Math.min(42,Math.round(s.length*0.9)))+'" value="'+esc(A[k]||"")+'" style="width:'+Math.max(w,Math.min(42,Math.round(s.length*0.9)))+'ch" aria-label="Respuesta">'}
+    else if(/^\[\[/.test(s)){const k=fid();h+='<textarea class="wbta" data-wbf="'+k+'" rows="3" aria-label="Respuesta">'+esc(A[k]||"")+'</textarea>'}
+    else h+=linkRefs(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")});return h}
+function wbPageHTML(b,p){const A=wbDoc().ans[b.id]||{};let i=0;const fid=()=>p.id+"."+(i++);const L=(p.src||"").split("\n");let h='',k=0;
+  while(k<L.length){const l=L[k];
+    if(/^##\s/.test(l)){h+='<h3 class="wbh">'+esc(l.replace(/^##\s+/,""))+'</h3>';k++;continue}
+    if(/^\(\s?\)\s/.test(l)){const key=fid();h+='<div class="wbopts" role="radiogroup">';while(k<L.length&&/^\(\s?\)\s/.test(L[k])){const v=L[k].replace(/^\(\s?\)\s+/,"");h+='<label class="wbopt"><input type="radio" name="'+key+'" data-wbf="'+key+'" value="'+esc(v)+'"'+(A[key]===v?' checked':'')+'> '+linkRefs(v)+'</label>';k++}h+='</div>';continue}
+    if(/^\[\s?\]\s/.test(l)){const key=fid(),v=l.replace(/^\[\s?\]\s+/,"");h+='<label class="wbopt"><input type="checkbox" data-wbf="'+key+'"'+(A[key]?' checked':'')+'> '+linkRefs(v)+'</label>';k++;continue}
+    if(/^>>>/.test(l)){const key=fid();h+='<textarea class="wbta" data-wbf="'+key+'" rows="4" placeholder="'+esc(l.replace(/^>>>\s*/,""))+'">'+esc(A[key]||"")+'</textarea>';k++;continue}
+    if(!l.trim()){h+='<div class="wbsp"></div>';k++;continue}
+    const ind=/^\s*([a-h]\.|\d+\.)\s/.test(l)?' wbitem':'';h+='<p class="wbp'+ind+'">'+wbInline(l,fid,A)+'</p>';k++}
+  return'<article class="wbpage" id="wbp-'+p.id+'"><div class="wbhead">'+esc(b.t||"")+'</div>'+h+'<div class="wbnum">'+esc(String(p.n||""))+'</div></article>'}
+function renderWbShelf(){watch(WB_PATH);let s=document.getElementById("wbShelf");const home=document.getElementById("libHome");if(!home||!AUTH)return;
+  if(!s){s=document.createElement("section");s.className="panel";s.id="wbShelf";const after=document.getElementById("offPanel");after.insertAdjacentElement("afterend",s)}
+  const d=wbDoc();s.innerHTML='<div class="bibh"><h3>Cuadernos de trabajo</h3><span class="status">Para rellenar en la app · 🔒 solo tú</span></div>'+
+    (d.books.length?'<div class="wblist">'+d.books.map(b=>{const pr=wbProgress(b);return'<button class="wbcard" data-wbopen="'+b.id+'"><b>'+esc(b.t||"Cuaderno")+'</b><span>'+esc(b.sub||"")+'</span><span>'+b.pages.length+' páginas · '+pr.pc+'% completado</span><span class="rnbar"><i style="width:'+pr.pc+'%"></i></span></button>'}).join('')+'</div>':'<p class="note" style="text-align:left">Crea un cuaderno y agrega sus páginas: escribe o pega el texto, o tómales foto y la app reconoce el texto.</p>')+
+    '<div class="row-actions"><button class="btng" data-wbnew>+ Nuevo cuaderno</button></div>'}
+function renderWb(){const el=document.getElementById("wbBody");if(!el)return;const b=WB.cur&&wbBook(WB.cur);if(!b){el.innerHTML='<p class="note">Elige un cuaderno en Biblioteca.</p>';return}
+  const pr=wbProgress(b);b.pages.sort((x,y)=>(+x.n||0)-(+y.n||0));
+  let h='<div class="wbtop"><button class="btng sm" data-wbback>← Biblioteca</button><div class="wbtitle"><b>'+esc(b.t||"Cuaderno")+'</b><small>'+esc(b.sub||"")+' · '+pr.filled+' de '+pr.tot+' respuestas · '+pr.pc+'%</small><span class="rnbar"><i style="width:'+pr.pc+'%"></i></span></div>'+
+    '<div class="trkview"><button class="tab" data-wbmode="fill" aria-pressed="'+!WB.edit+'">Rellenar</button><button class="tab" data-wbmode="edit" aria-pressed="'+WB.edit+'">Editar páginas</button></div></div>';
+  if(b.pages.length>1&&!WB.edit)h+='<div class="wbjump">'+b.pages.map(p=>'<a href="#wbp-'+p.id+'" data-wbjump="'+p.id+'">'+esc(String(p.n))+'</a>').join('')+'</div>';
+  if(WB.edit){h+='<section class="panel wbed"><div class="f2"><label class="lbl">Título del cuaderno<input id="wbT" value="'+esc(b.t||"")+'"></label><label class="lbl">Subtítulo (serie, nivel)<input id="wbS" value="'+esc(b.sub||"")+'"></label></div>'+
+      '<details class="wbhelp"><summary>Cómo marcar los espacios para rellenar</summary><ul><li><code>____</code> (3 o más guiones bajos) → espacio para escribir</li><li><code>( ) opción</code> en líneas seguidas → elegir una</li><li><code>[ ] opción</code> → casilla</li><li><code>&gt;&gt;&gt; pregunta</code> → respuesta larga</li><li><code>## Título</code> → encabezado · <code>**negrita**</code> · las citas bíblicas se enlazan solas</li></ul></details>'+
+      '<div class="row-actions"><button class="btnw" data-wbadd>+ Página en blanco</button><label class="btng" style="display:inline-flex;align-items:center;cursor:pointer">📷 Páginas desde fotos<input type="file" accept="image/*" multiple hidden data-wbocr></label><button class="btng danger" data-wbdelbook>Borrar cuaderno</button></div>'+(WB.busy?'<p class="status">'+esc(WB.busy)+'</p>':'')+'</section>';
+    b.pages.forEach(p=>{h+='<section class="panel wbedp"><div class="row-actions" style="justify-content:space-between"><label class="lbl" style="flex-direction:row;align-items:center;gap:8px">Página <input class="wbnin" data-wbn="'+p.id+'" value="'+esc(String(p.n||""))+'" inputmode="numeric" style="width:5ch"></label><button class="btng sm danger" data-wbdelp="'+p.id+'">Borrar página</button></div><textarea class="wbsrc" data-wbsrc="'+p.id+'" rows="12">'+esc(p.src||"")+'</textarea><details><summary>Vista previa</summary>'+wbPageHTML(b,p)+'</details></section>'})}
+  else h+=b.pages.length?b.pages.map(p=>wbPageHTML(b,p)).join(''):'<p class="note">Este cuaderno aún no tiene páginas. Pulsa «Editar páginas».</p>';
+  el.innerHTML=h}
+function wbClean(t){/* limpia el texto reconocido: espacios en blanco largos → ____ */return String(t||"").replace(/[ \t]*[_\-–—.·]{6,}[ \t]*/g," ________ ").replace(/[|]{2,}/g,"").replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n").trim()}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-wbopen],[data-wbnew],#viewWb button,#viewWb a[data-wbjump]");if(!t)return;const d=t.dataset;
+  if(d.wbnew!==undefined){watch(WB_PATH);const b={id:newId(),t:"Nuevo cuaderno",sub:"",pages:[]};wbDoc().books.unshift(b);savePlan(WB_PATH);WB.cur=b.id;WB.edit=true;showPage("wb");return}
+  if(d.wbopen){WB.cur=d.wbopen;WB.edit=false;showPage("wb");return}
+  if(d.wbjump){e.preventDefault();document.getElementById("wbp-"+d.wbjump)?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(d.wbback!==undefined){showPage("lib");return}
+  const b=wbBook(WB.cur);if(!b)return;
+  if(d.wbmode){WB.edit=d.wbmode==="edit";renderWb();return}
+  if(d.wbadd!==undefined){const n=(b.pages.reduce((m,p)=>Math.max(m,+p.n||0),0)||0)+1;b.pages.push({id:newId(),n,src:"## \n1. ________"});savePlan(WB_PATH);renderWb();return}
+  if(d.wbdelp){if(!confirm2("¿Borrar esta página?"))return;b.pages=b.pages.filter(p=>p.id!==d.wbdelp);savePlan(WB_PATH);renderWb();return}
+  if(d.wbdelbook!==undefined){if(!confirm2("¿Borrar el cuaderno «"+(b.t||"")+"» y sus respuestas?"))return;const D=wbDoc();D.books=D.books.filter(x=>x.id!==b.id);delete D.ans[b.id];savePlan(WB_PATH);WB.cur=null;showPage("lib");return}});
+let WB_T=null;
+document.addEventListener("input",e=>{const v=document.getElementById("viewWb");if(!v||!v.contains(e.target))return;const b=wbBook(WB.cur);if(!b)return;const t=e.target,d=t.dataset;
+  if(t.id==="wbT"){b.t=t.value;savePlan(WB_PATH);return}if(t.id==="wbS"){b.sub=t.value;savePlan(WB_PATH);return}
+  if(d.wbn){const p=b.pages.find(x=>x.id===d.wbn);if(p){p.n=t.value;savePlan(WB_PATH)}return}
+  if(d.wbsrc){const p=b.pages.find(x=>x.id===d.wbsrc);if(p){p.src=t.value;savePlan(WB_PATH);clearTimeout(WB_T);WB_T=setTimeout(()=>{const det=t.parentElement.querySelector("details");if(det&&det.open){det.innerHTML='<summary>Vista previa</summary>'+wbPageHTML(b,p);det.open=true}},500)}return}
+  if(t.classList.contains("wbin"))t.style.width=Math.max(+t.dataset.w0||10,Math.min(60,t.value.length+2))+"ch";
+  if(d.wbf&&t.type!=="radio"&&t.type!=="checkbox"){const D=wbDoc();D.ans[b.id]=D.ans[b.id]||{};D.ans[b.id][d.wbf]=t.value;savePlan(WB_PATH)}});
+document.addEventListener("change",async e=>{const v=document.getElementById("viewWb");if(!v||!v.contains(e.target))return;const b=wbBook(WB.cur);if(!b)return;const t=e.target;
+  if(t.dataset.wbf&&(t.type==="radio"||t.type==="checkbox")){const D=wbDoc();D.ans[b.id]=D.ans[b.id]||{};D.ans[b.id][t.dataset.wbf]=t.type==="radio"?t.value:t.checked;savePlan(WB_PATH);const top=v.querySelector(".wbtitle small");if(top){const pr=wbProgress(b);top.textContent=(b.sub||"")+" · "+pr.filled+" de "+pr.tot+" respuestas · "+pr.pc+"%"}return}
+  if(t.matches("[data-wbocr]")){const fs=[...t.files].sort((a,c)=>a.name.localeCompare(c.name,undefined,{numeric:true}));if(!fs.length)return;let w=null;
+    try{WB.busy="Preparando el reconocimiento de texto…";renderWb();w=await ocrWorker(["spa"]);let n=(b.pages.reduce((m,p)=>Math.max(m,+p.n||0),0)||0);
+      for(let i=0;i<fs.length;i++){WB.busy="Leyendo foto "+(i+1)+" de "+fs.length+"…";renderWb();const {data}=await w.recognize(fs[i]);let txt=wbClean(data.text);
+        const m=txt.match(/(?:^|\n)\s*(\d{1,3})\s*$/);let pn=null;if(m){pn=+m[1];txt=txt.slice(0,m.index).trim()}n=pn||n+1;b.pages.push({id:newId(),n,src:txt});savePlan(WB_PATH)}
+      WB.busy="Listo: revisa cada página y corrige lo que el reconocimiento haya leído mal.";}catch(err){WB.busy="No se pudo leer: "+errMsg(err)}finally{try{w&&await w.terminate()}catch(_){}}renderWb()}});
+document.getElementById("pgWb").addEventListener("click",()=>{if(!WB.cur){showPage("lib");return}showPage("wb")});
+LN_IC.wb='<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/>';
 
 applyLang();
 })();
