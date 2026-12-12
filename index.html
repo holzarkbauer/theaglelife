@@ -153,6 +153,14 @@ var w=document.getElementById("watch"),m=document.getElementById("vmodal"),p=doc
 var vb=document.getElementById("vbox"),vp=null;
 w.addEventListener("click",function(){m.hidden=false;if(!vp)vp=EagleVSL(vb,p,document.getElementById("vcap"));vp.play()});
 function close(){p.pause();m.hidden=true;vb.classList.remove("playing")}document.getElementById("vclose").addEventListener("click",close);m.addEventListener("click",function(e){if(e.target===m)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close()});
+/* portada editable desde el Backoffice (Supabase · site_settings) */
+if(C.supabaseUrl&&C.supabaseAnonKey){fetch(C.supabaseUrl+"/rest/v1/rpc/site_settings",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():null}).then(function(s){
+  if(!s||typeof s!=="object")return;var u=function(p){return !p?"":/^(https?:|\/)/.test(p)?p:C.supabaseUrl+"/storage/v1/object/public/medios/"+p};
+  var h=document.querySelector(".hero"),v=h&&h.querySelector("video"),img=u(s.heroImage),vid=u(s.heroVideo);
+  if(h&&v){if(vid){v.poster=img||v.poster;v.innerHTML="";v.src=vid;v.load();var pl=v.play();if(pl&&pl.catch)pl.catch(function(){})}
+    else if(img){v.remove();h.style.background="var(--dark) url('"+img.replace(/'/g,"%27")+"') center/cover no-repeat"}}
+  var set=function(sel,t){var el=h&&h.querySelector(sel);if(el&&t){el.textContent=t;el.setAttribute("data-custom","1")}};
+  set(".eyebrow",s.heroEyebrow);set("h1",s.heroTitle);set(".lead",s.heroLead)}).catch(function(){})}
 /* opiniones reales (solo las aprobadas) */
 if(C.supabaseUrl&&C.supabaseAnonKey){fetch(C.supabaseUrl+"/rest/v1/reviews?select=username,stars,comment&status=eq.approved&order=created_at.desc&limit=12",{headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey}}).then(function(r){return r.ok?r.json():[]}).then(function(rs){
   rs=(rs||[]).filter(function(r){return r.comment});if(!rs.length)return;var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};

@@ -3661,7 +3661,7 @@ function renderAdmin(){
       TIER_N.map((n,i)=>'<label class="lbl lbl2">Tokens Haiku al mes · '+n+'<input class="ain" data-cfm="'+i+'" value="'+mon[i]+'" inputmode="numeric"></label>').join('')+
       TIER_N.map((n,i)=>'<label class="lbl lbl2">Tokens Opus al mes · '+n+'<input class="ain" data-cfo="'+i+'" value="'+monO[i]+'" inputmode="numeric"></label>').join('')+
       '</div><div class="row-actions"><button class="btnw" id="cfSave">Guardar ajustes</button><span class="status" id="cfMsg" style="color:#55585e"></span></div><p class="empty2">Los límites se aplican en la siguiente consulta de cada usuario (función «coach» versión 10). Con 0 tokens en Gratis, la IA pide activar la prueba.</p></section>'+
-      featAdminHTML(S)+'<section class="reportcard"><span class="lbl" style="color:#6b6d72">Diagnóstico de conexiones</span><p class="empty2">Revisa que las funciones estén publicadas y tengan sus claves, sin gastar tokens.</p><div class="row-actions"><button class="btnw" id="diagRun">Probar conexiones</button></div><div id="diagOut" class="alist"></div></section>';
+      featAdminHTML(S)+siteAdminHTML(S)+'<section class="reportcard"><span class="lbl" style="color:#6b6d72">Diagnóstico de conexiones</span><p class="empty2">Revisa que las funciones estén publicadas y tengan sus claves, sin gastar tokens.</p><div class="row-actions"><button class="btnw" id="diagRun">Probar conexiones</button></div><div id="diagOut" class="alist"></div></section>';
   }
   h+=boTabs(o,X);
   el.innerHTML=h;
@@ -4993,7 +4993,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v41";
+const APP_V="eagle-v42";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6133,7 +6133,54 @@ function newsShow(force){const v=CFG.newsVideo;if(!v)return;let seen="";try{seen
   m.innerHTML='<div class="panel paycard newscard"><button class="x" data-newsx aria-label="Cerrar" style="position:absolute;right:10px;top:8px;background:none;border:0;color:inherit;font-size:26px;cursor:pointer">×</button><span class="lbl">Novedad</span><h3 style="margin:0">'+esc(CFG.newsTitle||"")+'</h3><video src="'+esc(v)+'" controls playsinline autoplay style="width:100%;max-height:62vh;border-radius:14px;background:#000"></video><p class="status" style="margin:0">'+esc(CFG.newsText||"")+'</p><div class="row-actions">'+(CFG.newsLink?'<a class="btnlime" href="'+esc(CFG.newsLink)+'" target="_blank" rel="noopener" data-newsgo>'+esc(CFG.newsCta||"Quiero unirme")+'</a>':'')+'<button class="btng" data-newsx>Ahora no</button></div></div>';
   document.body.appendChild(m);try{localStorage.setItem("tracker90:news",CFG.newsId||"1")}catch(e){}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-newsx]")||e.target.id==="newsModal"){const m=document.getElementById("newsModal");if(m){m.querySelector("video")?.pause();m.remove()}}});
-setTimeout(()=>{if(!document.body.classList.contains("authmode")&&page!=="welcome")newsShow()},2500);
+setTimeout(()=>{if(!document.body.classList.contains("authmode")&&page!=="welcome")newsShow()},3200);
+
+/* ---------- v42 · portada del sitio y novedad editables desde el Backoffice ---------- */
+let SITE={};
+async function loadSite(){if(!sb)return;try{const {data,error}=await sb.rpc("site_settings");if(!error&&data&&typeof data==="object"){SITE=data;siteToCfg()}}catch(e){}}
+function siteToCfg(){const s=SITE||{};if(s.newsOn===false){CFG.newsVideo="";return}
+  ["newsVideo","newsId","newsTitle","newsText","newsCta","newsLink"].forEach(k=>{if(s[k]!=null&&s[k]!=="")CFG[k]=s[k]})}
+function siteMediaUrl(p){if(!p)return"";if(/^(https?:|\/|data:)/.test(p))return p;return sb?sb.storage.from("medios").getPublicUrl(p).data.publicUrl:p}
+function siteAdminHTML(S){const s=(S&&S.site)||{},img=siteMediaUrl(s.heroImage),hv=siteMediaUrl(s.heroVideo),nv=siteMediaUrl(s.newsVideo);
+  const inp=(id,lbl,v,ph)=>'<label class="lbl lbl2">'+lbl+'<input class="ain" id="'+id+'" value="'+esc(v||"")+'" placeholder="'+esc(ph||"")+'"></label>';
+  return '<section class="reportcard" id="siteCard"><span class="lbl" style="color:#6b6d72">Portada del sitio · theaglelife.com</span>'+
+  '<div class="f2"><div><span class="lbl lbl2">Imagen de portada</span>'+(img?'<img src="'+esc(img)+'" alt="" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin:6px 0">':'<p class="empty2">Ahora: video de montaña de la app.</p>')+
+  '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir imagen<input type="file" accept="image/*" data-siteup="heroImage" hidden></label> '+(img?'<button class="btng" data-siteclr="heroImage">Quitar</button>':'')+'</div>'+
+  '<div><span class="lbl lbl2">Video de fondo (opcional · MP4, máx. 50 MB)</span>'+(hv?'<video src="'+esc(hv)+'" muted playsinline controls style="width:100%;max-height:160px;border-radius:10px;margin:6px 0;background:#000"></video>':'<p class="empty2">Sin video propio: si subes solo imagen, la portada queda con tu imagen fija.</p>')+
+  '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir video<input type="file" accept="video/mp4,video/*" data-siteup="heroVideo" hidden></label> '+(hv?'<button class="btng" data-siteclr="heroVideo">Quitar</button>':'')+'</div>'+
+  inp("siteEyebrow","Frase pequeña de arriba",s.heroEyebrow,"Un lifebook para crecer cada día")+inp("siteTitle","Título",s.heroTitle,"Encuentra tu propósito caminando en libertad")+
+  '<label class="lbl lbl2">Texto debajo del título<textarea class="ain" id="siteLead" rows="2" placeholder="Herramientas para ayudarte…">'+esc(s.heroLead||"")+'</textarea></label></div>'+
+  '</section><section class="reportcard"><span class="lbl" style="color:#6b6d72">Novedad · video en ventana emergente al entrar a la app</span>'+
+  '<div class="f2"><div><span class="lbl lbl2">Video de la novedad (MP4 vertical, máx. 50 MB)</span>'+(nv?'<video src="'+esc(nv)+'" playsinline controls style="width:100%;max-height:220px;border-radius:10px;margin:6px 0;background:#000"></video>':'<p class="empty2">Aún no hay video.</p>')+
+  '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir video<input type="file" accept="video/mp4,video/*" data-siteup="newsVideo" hidden></label> '+(nv?'<button class="btng" data-siteclr="newsVideo">Quitar</button>':'')+'</div>'+
+  '<div><label style="display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0;color:#2a2b2e"><input type="checkbox" id="siteNewsOn"'+(s.newsOn===false?'':' checked')+'> Mostrar la novedad</label>'+
+  '<label style="display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0;color:#2a2b2e"><input type="checkbox" id="siteNewsAgain"> Volver a mostrarla a todos (también a quien ya la vio)</label></div>'+
+  inp("siteNewsTitle","Título",s.newsTitle,CFG.newsTitle||"Club de lectura The Eagle Life")+inp("siteNewsText","Texto",s.newsText,CFG.newsText||"")+
+  inp("siteNewsCta","Texto del botón",s.newsCta,"Quiero unirme")+inp("siteNewsLink","Enlace del botón (WhatsApp, formulario…)",s.newsLink,"https://chat.whatsapp.com/…")+'</div>'+
+  '<div class="row-actions"><button class="btnw" id="siteSave">Guardar portada y novedad</button><button class="btng" id="siteTest">Ver la novedad</button><span class="status" id="siteMsg" style="color:#55585e"></span></div>'+
+  '<p class="empty2">Se aplica al instante, sin subir un zip nuevo. Necesita el archivo 14-supabase-portada-novedades.sql.</p></section>'}
+function siteEd(){const o=ADM.ov;if(o){o.settings=o.settings||{};if(!o.settings.site||typeof o.settings.site!=="object")o.settings.site={};return o.settings.site}return SITE}
+function siteReadForm(){const s=siteEd(),g=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
+  s.heroEyebrow=g("siteEyebrow");s.heroTitle=g("siteTitle");s.heroLead=g("siteLead");s.newsTitle=g("siteNewsTitle");s.newsText=g("siteNewsText");s.newsCta=g("siteNewsCta");s.newsLink=g("siteNewsLink");
+  const on=document.getElementById("siteNewsOn");if(on)s.newsOn=on.checked;return s}
+async function siteSave(again){const msg=document.getElementById("siteMsg"),s=siteReadForm();if(again||!s.newsId)s.newsId="n-"+Date.now();
+  const {error}=await sb.from("app_settings").upsert([{key:"site",value:s}]);if(error){if(msg)msg.textContent="No se pudo guardar: "+error.message;return false}
+  SITE={...s};siteToCfg();if(msg)msg.textContent="Guardado. Ya se ve en el sitio y en la app.";return true}
+document.addEventListener("change",async e=>{const k=e.target.dataset&&e.target.dataset.siteup;if(!k)return;const f=e.target.files&&e.target.files[0];if(!f)return;const msg=document.getElementById("siteMsg");
+  if(f.size>50*1024*1024){if(msg)msg.textContent="El archivo pesa más de 50 MB. Comprímelo (por ejemplo en Canva o HandBrake) y vuelve a subirlo.";return}
+  siteReadForm();if(msg)msg.textContent="Subiendo «"+f.name+"»…";
+  try{let body=f,type=f.type||"video/mp4",ext=(f.name.split(".").pop()||"mp4").toLowerCase();
+    if(k==="heroImage"){const d=await fileToData(f,2400,.86);body=await dataToBlob(d);type="image/jpeg";ext="jpg"}
+    const path="sitio/"+k+"-"+Date.now()+"."+ext;const up=await sb.storage.from("medios").upload(path,body,{contentType:type,upsert:false});if(up.error)throw up.error;
+    const s=siteEd(),old=s[k];s[k]=path;if(k==="newsVideo")s.newsId="n-"+Date.now();
+    if(await siteSave(false)){if(old&&/^sitio\//.test(old))sb.storage.from("medios").remove([old]).catch(()=>{});renderAdmin()}}
+  catch(err){if(msg)msg.textContent="No se subió: "+(err.message||err)+(/bucket|not found/i.test(err.message||"")?" · corre 9-supabase-medios-voces.sql":"")}});
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-siteclr]");
+  if(c){const s=siteEd(),k=c.dataset.siteclr,old=s[k];s[k]="";if(await siteSave(false)){if(old&&/^sitio\//.test(old))sb.storage.from("medios").remove([old]).catch(()=>{});renderAdmin()}return}
+  if(e.target.id==="siteSave"){const again=document.getElementById("siteNewsAgain");await siteSave(again&&again.checked);return}
+  if(e.target.id==="siteTest"){siteReadForm();const s=siteEd();const keep={...CFG};["newsVideo","newsTitle","newsText","newsCta","newsLink"].forEach(k=>{if(s[k])CFG[k]=k==="newsVideo"?siteMediaUrl(s[k]):s[k]});newsShow(true);Object.assign(CFG,keep)}});
+{const _ns=newsShow;newsShow=function(force){const v=CFG.newsVideo;if(v&&!/^(https?:|\/|data:|fondos\/)/.test(v)){const keep=v;CFG.newsVideo=siteMediaUrl(v);try{_ns.apply(this,arguments)}finally{CFG.newsVideo=keep}}else _ns.apply(this,arguments)}}
+setTimeout(loadSite,600);
 
 applyLang();
 })();

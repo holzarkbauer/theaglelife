@@ -1,5 +1,5 @@
 // Service worker: instalar la app y usarla sin internet (app, Biblia y libros descargados).
-const V = "eagle-v41";                 // la app (se renueva en cada versión)
+const V = "eagle-v42";                 // la app (se renueva en cada versión)
 const BIBLIA = "eagle-biblia";         // Biblia: se conserva entre versiones
 const LIBROS = "eagle-libros";         // libros guardados para leer sin internet: se conservan
 const MEDIOS = "eagle-medios";         // sonidos y videos que el usuario eligió guardar: se conservan
