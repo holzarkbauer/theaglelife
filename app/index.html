@@ -4993,7 +4993,17 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+const APP_V="eagle-v41";
+if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
+/* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
+async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
+  if(document.getElementById("updBar"))return;const b=document.createElement("div");b.id="updBar";b.setAttribute("role","status");
+  b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top,0px));z-index:250;background:#e4f78a;color:#111;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font:600 14px Poppins,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
+  b.innerHTML='Hay una versión nueva de la app <button style="font:inherit;border:0;border-radius:999px;background:#111;color:#fff;padding:8px 14px;cursor:pointer" data-updnow>Actualizar</button>';document.body.appendChild(b)}catch(e){}}
+async function appUpdateNow(){try{const rs=await navigator.serviceWorker?.getRegistrations?.();if(rs)await Promise.all(rs.map(r=>r.unregister()))}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith("eagle-v")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
+document.addEventListener("click",e=>{if(e.target.closest("[data-updnow]"))appUpdateNow()});
+setTimeout(appUpdateCheck,3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateCheck()});
 
 /* ======================= BACKUP (device storage only) ======================= */
 document.getElementById("bkDown").addEventListener("click",()=>{
@@ -5843,8 +5853,8 @@ document.addEventListener("click",e=>{const s=e.target.closest(".whsheet");if(!s
   if(d.wssave!==undefined){const n=document.getElementById("wsN").value.trim();if(n)a.n=n;s.remove();actsChanged();if(wrOn())renderWheel()}});
 document.addEventListener("change",async e=>{if(e.target.id!=="wsF")return;const f=e.target.files&&e.target.files[0],s=e.target.closest(".whsheet");if(!f||!s)return;const a=ACTS[s._k],msg=document.getElementById("wsMsg");msg.textContent="Subiendo…";
   try{const data=await fileToData(f,420,.82);delete a.dream;
-    if(AUTH&&user&&sb){const path=user.id+"/act-"+a.id+"-"+Date.now()+".jpg";const {error}=await sb.storage.from("vision").upload(path,await dataToBlob(data),{contentType:"image/jpeg",upsert:true});if(error)throw error;a.img={path};WR_URLS[path]=data}
-    else a.img={data};msg.textContent="Imagen lista. Pulsa Guardar."}catch(err){msg.textContent="No se pudo subir: "+errMsg(err)}});
+    let done=false;if(AUTH&&user&&sb){try{const path=user.id+"/act-"+a.id+"-"+Date.now()+".jpg";const {error}=await sb.storage.from("vision").upload(path,await dataToBlob(data),{contentType:"image/jpeg",upsert:true});if(error)throw error;a.img={path};WR_URLS[path]=data;done=true}catch(e2){console.warn("vision upload",e2)}}
+    if(!done)a.img={data:await fileToData(f,360,.78)};msg.textContent="Imagen lista. Pulsa Guardar."}catch(err){msg.textContent="No se pudo subir: "+errMsg(err)}});
 {const _rt=renderTracker;renderTracker=function(){_rt.apply(this,arguments);if(wrOn())renderWheel();else wrClose();const v=document.getElementById("trkViewSw");if(v)v.hidden=!FEAT.wheelTracker}}
 {const _sp2=showPage;showPage=function(p){_sp2.apply(this,arguments);if(p!=="tracker")wrClose()}}
 window.addEventListener("resize",()=>{if(document.getElementById("trkWheel"))renderWheel()});
@@ -5910,7 +5920,7 @@ document.addEventListener("click",e=>{const g=e.target.closest(".wgal");if(!g)re
   if(d.wgdel){a.gal.splice(+d.wgdel,1);actsChanged();wgOpen(WG.k);return}
   if(d.wgcover){const [t2,v]=d.wgcover.split(":");if(t2==="d"){a.dream=v;delete a.img}else{const it=a.gal[+v];if(a.img&&!a.dream)a.gal[+v]=a.img;else a.gal.splice(+v,1);a.img=it;delete a.dream}actsChanged();if(wrOn())renderWheel();wgOpen(WG.k)}});
 document.addEventListener("change",async e=>{if(!e.target.matches("[data-wgadd]"))return;const a=ACTS[WG.k];if(!a)return;const fs=[...e.target.files].slice(0,12);if(!fs.length)return;a.gal=a.gal||[];toast2("Subiendo "+fs.length+" foto"+(fs.length>1?"s":"")+"…");
-  for(const f of fs){try{const data=await fileToData(f,900,.82);if(AUTH&&user&&sb){const path=user.id+"/gal-"+a.id+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)+".jpg";const {error}=await sb.storage.from("vision").upload(path,await dataToBlob(data),{contentType:"image/jpeg",upsert:true});if(error)throw error;WR_URLS[path]=data;a.gal.push({path})}else a.gal.push({data:await fileToData(f,420,.75)})}catch(err){toast2("No se pudo subir una foto: "+errMsg(err))}}
+  for(const f of fs){try{const data=await fileToData(f,900,.82);let ok2=false;if(AUTH&&user&&sb){try{const path=user.id+"/gal-"+a.id+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)+".jpg";const {error}=await sb.storage.from("vision").upload(path,await dataToBlob(data),{contentType:"image/jpeg",upsert:true});if(error)throw error;WR_URLS[path]=data;a.gal.push({path});ok2=true}catch(e2){console.warn("vision upload",e2)}}if(!ok2)a.gal.push({data:await fileToData(f,420,.75)})}catch(err){toast2("No se pudo subir una foto: "+errMsg(err))}}
   actsChanged();if(WG.k!=null)wgOpen(WG.k)});
 {const _wc=wrClose;wrClose=function(){wgClose();_wc.apply(this,arguments)}}
 
