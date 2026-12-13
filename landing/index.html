@@ -6,6 +6,7 @@
 <link rel="icon" href="/app/icon-192.png">
 <link rel="preload" href="/app/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url(/app/fonts/bebas-neue-400.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/app/fonts/poppins-400.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/app/fonts/poppins-500.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/app/fonts/poppins-600.woff2) format("woff2")}
@@ -60,6 +61,15 @@ footer{background:var(--dark);color:#9a9ca1;font-size:13px;text-align:center;pad
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,15,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 16px;display:flex;justify-content:center;gap:12px;align-items:center;transform:translateY(110%);transition:transform .35s}
 .sticky.on{transform:none}.sticky span{color:#fff;font-size:14px}.sticky .pill{min-height:44px;padding:0 20px;font-size:14px}
 @media (max-width:560px){.sticky span{display:none}.sticky .pill{width:100%}}
+h1{font-family:"Bebas Neue",Poppins,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:.95!important;font-size:clamp(48px,8vw,96px)!important}
+/* tipografía editorial en todo el sitio */
+h2{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98;font-size:clamp(40px,5.4vw,64px)}
+h2 em{font-style:normal}
+h3{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.015em;line-height:1;font-size:clamp(24px,2.4vw,30px)}
+.over{display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:.1em}
+.over::before{content:"";width:22px;height:2px;background:currentColor;opacity:.8}
+.pill{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px}
+.sub,.lead{font-weight:400;opacity:.85}
 </style></head>
 <body>
 <!-- Página de ventas tipo VSL. Borrador: el texto se ajustará cuando validemos el avatar, sus dolores y la promesa. -->
