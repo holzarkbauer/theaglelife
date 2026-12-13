@@ -14,6 +14,7 @@ const MONTHLY_OPUS = [0, 15_000, 115_000, 330_000];    // tokens Opus por mes
 const FREE_POOL = Number(Deno.env.get("FREE_POOL_TOKENS") ?? 20_000_000);
 const DAILY_CALLS = 300;                               // freno anti-abuso
 
+const MAX_INPUT_CHARS = 60000;
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -85,8 +86,27 @@ Deno.serve(async (req: Request) => {
     const left = useOpus ? limitOpus - usedOpus : limit - used;
     const max_tokens = Math.min(Math.max(Number(body.max_tokens) || 900, 100), MAX_TOKENS, Math.max(300, left));
 
+    // Tope de tamaño: evita que una sola consulta gaste más que el cupo del mes
+    const inChars = system.length + messages.reduce((n: number, m: any) => n + m.content.length, 0);
+    if (inChars > MAX_INPUT_CHARS) return json({ error: "La conversación es demasiado larga. Empieza una nueva o acorta el texto." }, 413);
+    // Reserva atómica: se descuenta antes de llamar a Claude (impide gastar de más con muchas consultas a la vez)
+    const est = Math.ceil(inChars / 3) + max_tokens;
+    let reserved = 0;
+    const adj = async (d: number) => admin.rpc("adjust_ai_usage", { uid: user.id, d_haiku: useOpus ? 0 : d, d_opus: useOpus ? d : 0 });
+    {
+      const { data: rv, error: re } = await adj(est);
+      if (!re && rv) {
+        reserved = est;
+        const after = Number(useOpus ? (rv as any).opus : (rv as any).haiku);
+        if (after - est >= (useOpus ? limitOpus : limit)) {
+          await adj(-est);
+          return json({ error: "Usaste los tokens de IA de tu plan este mes. Se renuevan el día 1, o puedes subir de plan.", code: "quota", tokens: meter() }, 429);
+        }
+      }
+    }
+
     const key = Deno.env.get("ANTHROPIC_API_KEY");
-    if (!key) return json({ error: "Falta configurar el secreto ANTHROPIC_API_KEY en Supabase." }, 500);
+    if (!key) { if (reserved) await adj(-reserved); return json({ error: "Falta configurar el secreto ANTHROPIC_API_KEY en Supabase." }, 500); }
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -99,10 +119,12 @@ Deno.serve(async (req: Request) => {
         : r.status === 429 ? "Hay muchas consultas al mismo tiempo. Intenta en un minuto."
         : /credit|billing|spend/i.test(m) ? "La cuenta de Anthropic no tiene saldo o llegó a su límite de gasto (platform.claude.com → Billing)."
         : "Claude: " + m;
+      if (reserved) await adj(-reserved);
       return json({ error: why }, 502);
     }
     const spent = Number(out.usage?.input_tokens ?? 0) + Number(out.usage?.output_tokens ?? 0);
-    const { data: tot } = await admin.rpc("add_ai_usage", { uid: user.id, n_haiku: useOpus ? 0 : spent, n_opus: useOpus ? spent : 0 });
+    const { data: tot } = reserved ? await adj(spent - reserved)
+      : await admin.rpc("add_ai_usage", { uid: user.id, n_haiku: useOpus ? 0 : spent, n_opus: useOpus ? spent : 0 });
     if (tier === 0) await admin.rpc("add_free_pool", { n: spent });
     const text = (out.content ?? []).filter((c: any) => c.type === "text").map((c: any) => c.text).join("");
     const t: any = tot ?? {};

@@ -1,5 +1,5 @@
 // Service worker: instalar la app y usarla sin internet (app, Biblia y libros descargados).
-const V = "eagle-v47";                 // la app (se renueva en cada versión)
+const V = "eagle-v48";                 // la app (se renueva en cada versión)
 const BIBLIA = "eagle-biblia";         // Biblia: se conserva entre versiones
 const LIBROS = "eagle-libros";         // libros guardados para leer sin internet: se conservan
 const MEDIOS = "eagle-medios";         // sonidos y videos que el usuario eligió guardar: se conservan
@@ -16,7 +16,7 @@ async function fromMedia(req) {               // si está guardado, sale del cel
   return new Response(buf.slice(s, en + 1), { status: 206, headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream", "Content-Range": "bytes " + s + "-" + en + "/" + L, "Content-Length": String(en - s + 1), "Accept-Ranges": "bytes" } });
 }
 self.addEventListener("install", e => e.waitUntil(
-  caches.open(V).then(c => c.addAll(["./", "index.html", "config.js", "supabase.js", "manifest.webmanifest", "fonts/poppins-400.woff2", "fonts/poppins-500.woff2", "fonts/poppins-600.woff2", "fonts/poppins-700.woff2"].map(u => new Request(u, { cache: "reload" }))).catch(() => {})).then(() => self.skipWaiting())));
+  caches.open(V).then(c => Promise.allSettled(["./", "index.html", "config.js", "supabase.js", "manifest.webmanifest", "fonts/poppins-400.woff2", "fonts/poppins-500.woff2", "fonts/poppins-600.woff2", "fonts/poppins-700.woff2", "fonts/bebas-neue-400.woff2"].map(u => c.add(new Request(u, { cache: "reload" })))).then(r => { const bad = r.filter(x => x.status === "rejected").length; if (bad) console.warn("[sw] no se guardaron " + bad + " archivos para usar sin internet"); })).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("eagle-v") && k !== V || k.startsWith("semillas")).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

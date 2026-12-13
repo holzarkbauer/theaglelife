@@ -28,14 +28,22 @@ Deno.serve(async (req: Request) => {
     const text = String(body?.text ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_CHARS);
     if (!text) return json({ error: "Texto vacío." }, 400);
     const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    // La voz clonada solo para suscriptores (plan 1 o más) o administradores
+    const { data: tierData } = await admin.rpc("tier_of", { uid: u.user.id });
+    const { data: isAdm } = await sb.rpc("is_admin").then((r) => r, () => ({ data: false }));
+    if ((Number(tierData) || 0) < 1 && !isAdm) return json({ error: "La voz del narrador está disponible con un plan activo.", code: "needs_plan" }, 402);
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(voice + "|" + text)))).map((b) => b.toString(16).padStart(2, "0")).join("");
     const path = voice + "/" + hash + ".mp3";
     const signed = async () => (await admin.storage.from("voz").createSignedUrl(path, 60 * 60 * 24 * 7)).data?.signedUrl;
     const { data: list } = await admin.storage.from("voz").list(voice, { search: hash + ".mp3", limit: 1 });
     if (list && list.length) return json({ url: await signed(), cached: true });
-    const today = new Date().toISOString().slice(0, 10), c = newCount.get(u.user.id);
-    if (c && c.d === today && c.n >= DAILY_NEW) return json({ error: "Llegaste al límite de audios nuevos por hoy." }, 429);
-    newCount.set(u.user.id, { d: today, n: c && c.d === today ? c.n + 1 : 1 });
+    // Contador diario en la base de datos (compartido entre servidores)
+    const { data: nNew, error: eN } = await admin.rpc("bump_voice_usage", { uid: u.user.id });
+    if (eN) {
+      const today = new Date().toISOString().slice(0, 10), c = newCount.get(u.user.id);
+      if (c && c.d === today && c.n >= DAILY_NEW) return json({ error: "Llegaste al límite de audios nuevos por hoy." }, 429);
+      newCount.set(u.user.id, { d: today, n: c && c.d === today ? c.n + 1 : 1 });
+    } else if (Number(nNew) > DAILY_NEW) return json({ error: "Llegaste al límite de audios nuevos por hoy." }, 429);
     const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + voice + "?output_format=mp3_44100_64", {
       method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json", accept: "audio/mpeg" },
       body: JSON.stringify({ text, model_id: "eleven_multilingual_v2", voice_settings: { stability: 0.5, similarity_boost: 0.8 } }),
