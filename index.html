@@ -112,7 +112,7 @@ footer{background:#0b0b0c;color:#fff;padding:56px 0 28px}
     <p class="eyebrow">Un lifebook para crecer cada día</p>
     <h1>Encuentra tu propósito caminando en libertad</h1>
     <p class="lead">Herramientas para ayudarte a alcanzar lo mejor en tu vida: cursos, un plan de 90 días y un guía con IA que te acompaña.</p>
-    <div class="ctas"><button class="pill out" id="watch" type="button">Ver el video <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></button><a class="pill lime" href="/app/">Empieza gratis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="ctas"><a class="pill lime" href="/app/">Empieza gratis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
   <span class="scroll">Desliza</span>
 </header>
@@ -169,7 +169,7 @@ var C=window.APP_CONFIG||{};
 /* video */
 var w=document.getElementById("watch"),m=document.getElementById("vmodal"),p=document.getElementById("vplayer");
 var vb=document.getElementById("vbox"),vp=null;
-w.addEventListener("click",function(){m.hidden=false;if(!vp)vp=EagleVSL(vb,p,document.getElementById("vcap"));vp.play()});
+if(w)w.addEventListener("click",function(){m.hidden=false;if(!vp)vp=EagleVSL(vb,p,document.getElementById("vcap"));vp.play()});
 function close(){p.pause();m.hidden=true;vb.classList.remove("playing")}document.getElementById("vclose").addEventListener("click",close);m.addEventListener("click",function(e){if(e.target===m)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close()});
 /* portada editable desde el Backoffice (Supabase · site_settings) */
 if(C.supabaseUrl&&C.supabaseAnonKey){fetch(C.supabaseUrl+"/rest/v1/rpc/site_settings",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():null}).then(function(s){

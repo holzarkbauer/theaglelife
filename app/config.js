@@ -30,9 +30,10 @@ window.APP_CONFIG = {
   // Novedad (ventana emergente al entrar). Sube el video a app/fondos/ y escribe la ruta, ej. "/app/fondos/club-lectura.mp4".
   // Cambia newsId cada vez que publiques una novedad nueva para que vuelva a mostrarse a todos.
   newsVideo: "",
-  newsId: "club-lectura-1",
-  newsTitle: "Club de lectura The Eagle Life",
-  newsText: "15 minutos cada mañana. Gratis. ¿Te unes?",
-  newsCta: "Quiero unirme",
+  // Lo normal es subir el video y editar estos textos desde el Backoffice → Contenido → Portada y novedades.
+  newsId: "hoy-es-tiempo-1",
+  newsTitle: "Hoy es tiempo de cambiar",
+  newsText: "Corres todo el día, cumples con todo… y aun así sientes que no estás sembrando nada que perdure para tu familia. El segundo mejor momento para plantar ese árbol es hoy.",
+  newsCta: "Empiezo hoy",
   newsLink: ""
 };

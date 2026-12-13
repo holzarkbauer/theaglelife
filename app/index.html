@@ -1502,6 +1502,7 @@ body.wheelon .bnav,body.wheelon .agentbtn,body.wheelon #moreSheet{display:none!i
 .wbedp details{margin-top:8px}
 .newscard{position:relative;display:flex;flex-direction:column;gap:10px;max-width:520px;width:calc(100vw - 24px)}
 .newscard a.btnlime{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px;flex:1}
+.newspain{margin:0;font-size:17px;line-height:1.5;font-weight:500;text-align:center;text-wrap:balance}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -4994,7 +4995,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v45";
+const APP_V="eagle-v46";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6131,7 +6132,7 @@ document.addEventListener("change",async e=>{const id=e.target.dataset&&e.target
 /* ---------- novedad: video en ventana emergente al entrar ---------- */
 function newsShow(force){const v=CFG.newsVideo;if(!v)return;let seen="";try{seen=localStorage.getItem("tracker90:news")||""}catch(e){}if(!force&&seen===CFG.newsId)return;if(document.getElementById("newsModal"))return;
   const m=document.createElement("div");m.id="newsModal";m.className="paymodal";m.setAttribute("role","dialog");m.setAttribute("aria-label","Novedad");
-  m.innerHTML='<div class="panel paycard newscard"><button class="x" data-newsx aria-label="Cerrar" style="position:absolute;right:10px;top:8px;background:none;border:0;color:inherit;font-size:26px;cursor:pointer">×</button><span class="lbl">Novedad</span><h3 style="margin:0">'+esc(CFG.newsTitle||"")+'</h3><video src="'+esc(v)+'" controls playsinline autoplay style="width:100%;max-height:62vh;border-radius:14px;background:#000"></video><p class="status" style="margin:0">'+esc(CFG.newsText||"")+'</p><div class="row-actions">'+(CFG.newsLink?'<a class="btnlime" href="'+esc(CFG.newsLink)+'" target="_blank" rel="noopener" data-newsgo>'+esc(CFG.newsCta||"Quiero unirme")+'</a>':'')+'<button class="btng" data-newsx>Ahora no</button></div></div>';
+  m.innerHTML='<div class="panel paycard newscard"><button class="x" data-newsx aria-label="Cerrar" style="position:absolute;right:10px;top:8px;background:none;border:0;color:inherit;font-size:26px;cursor:pointer">×</button><span class="lbl">Novedad</span><h3 style="margin:0">'+esc(CFG.newsTitle||"")+'</h3><video src="'+esc(v)+'" controls playsinline autoplay style="width:100%;max-height:62vh;border-radius:14px;background:#000"></video><p class="newspain">'+esc(CFG.newsText||"")+'</p><div class="row-actions">'+(CFG.newsLink?'<a class="btnlime" href="'+esc(CFG.newsLink)+'" target="_blank" rel="noopener" data-newsgo>'+esc(CFG.newsCta||"Quiero unirme")+'</a><button class="btng" data-newsx>Ahora no</button>':'<button class="btnlime" data-newsx>'+esc(CFG.newsCta||"Continuar")+'</button>')+'</div></div>';
   document.body.appendChild(m);try{localStorage.setItem("tracker90:news",CFG.newsId||"1")}catch(e){}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-newsx]")||e.target.id==="newsModal"){const m=document.getElementById("newsModal");if(m){m.querySelector("video")?.pause();m.remove()}}});
 setTimeout(()=>{if(!document.body.classList.contains("authmode")&&page!=="welcome")newsShow()},3200);
