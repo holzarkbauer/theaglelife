@@ -16,6 +16,10 @@
   Cache-Control: no-cache, must-revalidate
 /app/config.js
   Cache-Control: no-cache, must-revalidate
+/podcast/
+  Cache-Control: no-cache, must-revalidate
+/podcast/index.html
+  Cache-Control: no-cache, must-revalidate
 /vsl.js
   Cache-Control: no-cache, must-revalidate
 /app/sonidos/*

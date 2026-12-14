@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Podcast · The Eagle Life</title>
+<meta name="description" content="Mensajes de José Trujillo para crecer como hombre, esposo y padre. Escúchalos gratis, sin registrarte.">
+<meta property="og:title" content="Podcast · The Eagle Life">
+<meta property="og:description" content="Mensajes para crecer como hombre, esposo y padre. Gratis, sin registrarte.">
+<meta property="og:image" content="https://www.theaglelife.com/app/fondos/c05.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="preload" href="/app/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/app/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/app/fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/app/fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url(/app/fonts/bebas-neue-400.woff2) format("woff2")}
+:root{--lime:#E8F56A;--dark:#0d0f14;--card:#171a21;--line:rgba(255,255,255,.12);--sub:rgba(255,255,255,.62);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--dark);color:#fff;font-family:Poppins,system-ui,sans-serif}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--dark)}
+.bg video,.bg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.bg .on{opacity:1}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,20,.55),rgba(13,15,20,.25) 30%,rgba(13,15,20,.75) 62%,var(--dark) 92%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) clamp(16px,4vw,48px) 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.brand img{width:28px;height:28px}
+.toplinks{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;background:transparent}
+.pill.lime{background:var(--lime);color:#111;border-color:var(--lime);font-weight:600}
+select.lang{background:transparent;border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 10px;font:inherit;font-size:12px}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 120px}
+.hero{min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end;padding:40px 0 28px}
+.over{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.over::before{content:"";width:34px;height:2px;background:currentColor}
+h1{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em;font-size:clamp(52px,9vw,120px);margin:14px 0 10px;text-wrap:balance}
+.meta{color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.desc{max-width:620px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.6;margin:12px 0 0}
+.player{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;max-width:720px}
+.play{width:68px;height:68px;border-radius:50%;border:0;background:var(--lime);color:#111;display:grid;place-items:center;box-shadow:0 10px 30px rgba(232,245,106,.25)}
+.play svg{width:28px;height:28px}
+.bar{display:flex;flex-direction:column;gap:8px}
+.track{position:relative;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.track i{position:absolute;left:0;right:0;height:4px;border-radius:4px;background:rgba(255,255,255,.22)}
+.track b{position:absolute;left:0;height:4px;border-radius:4px;background:var(--lime);width:0}
+.track s{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;left:0;transform:translateX(-50%)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--sub)}
+.ctr{display:flex;gap:6px;flex-wrap:wrap}
+.ctr button{border:1px solid var(--line);background:rgba(13,15,20,.4);border-radius:999px;padding:7px 12px;font-size:12px}
+.ctr button:hover,.ctr button[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+.list{margin-top:34px}
+.lh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.lh h2{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;font-size:44px;margin:0;line-height:1;text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input,.filters select{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px}
+.filters input{min-width:200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-size:12.5px}
+.chip[aria-pressed="true"]{background:var(--lime);color:#111;border-color:var(--lime);font-weight:600}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ep{position:relative;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);padding:0;display:flex;flex-direction:column;min-height:190px}
+.ep .th{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.45;transition:opacity .3s}
+.ep:hover .th,.ep.cur .th{opacity:.7}
+.ep::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,20,.1),rgba(13,15,20,.85))}
+.ep>div{position:relative;z-index:1;margin-top:auto;padding:16px}
+.ep .n{position:absolute;z-index:1;top:12px;left:14px;font-family:"Bebas Neue",Poppins,sans-serif;font-size:30px;line-height:1;color:var(--lime)}
+.ep .t{display:block;font-family:"Bebas Neue",Poppins,sans-serif;font-size:28px;line-height:1;text-transform:uppercase;margin-top:6px}
+.ep .m{display:block;font-size:12px;color:var(--sub)}
+.ep.cur{border-color:var(--lime)}
+.ep .eq{position:absolute;z-index:1;top:14px;right:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:#111;border-radius:999px;padding:3px 9px;font-weight:600}
+.empty{color:var(--sub);padding:30px 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#111;border-radius:999px;padding:10px 18px;font-size:14px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.cta{margin-top:40px;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04)}
+.cta p{margin:0;color:rgba(255,255,255,.85);max-width:560px;line-height:1.5}
+@media (max-width:640px){.player{grid-template-columns:1fr}.play{width:62px;height:62px}.toplinks .hide-m{display:none}.filters input{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"><video id="bgv" muted loop playsinline preload="metadata"></video></div>
+<header class="top">
+  <a class="brand" href="/"><img src="/app/icon-192.png" alt="">The Eagle Life</a>
+  <div class="toplinks">
+    <select class="lang" id="lang" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option></select>
+    <button class="pill" id="share" type="button" data-t="share">Compartir</button>
+    <a class="pill lime hide-m" href="/app/" data-t="app">Abrir la app</a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-live="polite">
+    <span class="over" id="over">Podcast · Mensaje #1</span>
+    <h1 id="title">Cargando…</h1>
+    <div class="meta" id="meta"></div>
+    <p class="desc" id="desc" hidden></p>
+    <div class="player">
+      <button class="play" id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" id="pi"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="bar">
+        <div class="track" id="track" role="slider" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i><b id="fill"></b><s id="knob"></s></div>
+        <div class="row"><span id="cur">0:00</span>
+          <span class="ctr"><button type="button" id="back" aria-label="Retroceder 15 segundos">−15</button><button type="button" id="fwd" aria-label="Adelantar 15 segundos">+15</button><button type="button" id="rate" aria-label="Velocidad">1×</button><button type="button" id="next" data-t="next">Siguiente ›</button></span>
+          <span id="dur">0:00</span></div>
+      </div>
+    </div>
+    <audio id="au" preload="metadata"></audio>
+  </section>
+
+  <section class="list" aria-labelledby="lh">
+    <div class="lh"><h2 id="lh" data-t="all">Todos los mensajes</h2>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Buscar mensaje…" aria-label="Buscar mensaje" data-tp="search">
+        <select id="sort" aria-label="Ordenar"><option value="new" data-t="new">Más recientes</option><option value="old" data-t="old">Más antiguos</option><option value="num" data-t="num">Por número</option></select>
+      </div></div>
+    <div class="chips" id="chips"></div>
+    <div class="eps" id="eps"></div>
+  </section>
+
+  <section class="cta"><p data-t="ctaText">¿Te ayudó este mensaje? En la app The Eagle Life tienes un plan de 90 días, declaraciones diarias y un guía con IA que te acompaña.</p><a class="pill lime" href="/app/" data-t="ctaBtn">Empieza gratis</a></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app/config.js"></script>
+<script>
+(function(){
+var C=window.APP_CONFIG||{},$=function(id){return document.getElementById(id)};
+var SEED=[{num:1,title:"Hacer las mismas cosas",topic:"Hábitos",published_on:"2026-12-13",audio_url:"/podcast/audio/001-hacer-las-mismas-cosas.mp3",video_url:"/app/fondos/c05.mp4",duration:508}];
+var D={en:{share:"Share",app:"Open the app",next:"Next ›",all:"All messages",search:"Search message…","new":"Newest",old:"Oldest",num:"By number",ctaText:"Did this message help you? The Eagle Life app gives you a 90-day plan, daily declarations and an AI guide that walks with you.",ctaBtn:"Start free",msg:"Message",allT:"All",min:"min",copied:"Link copied",now:"Now playing",empty:"No messages match your search.",play:"Play",pause:"Pause",loading:"Loading…"},
+ pt:{share:"Compartilhar",app:"Abrir o app",next:"Próximo ›",all:"Todas as mensagens",search:"Buscar mensagem…","new":"Mais recentes",old:"Mais antigas",num:"Por número",ctaText:"Esta mensagem te ajudou? No app The Eagle Life você tem um plano de 90 dias, declarações diárias e um guia com IA que te acompanha.",ctaBtn:"Comece grátis",msg:"Mensagem",allT:"Todos",min:"min",copied:"Link copiado",now:"Tocando",empty:"Nenhuma mensagem corresponde à sua busca.",play:"Reproduzir",pause:"Pausar",loading:"Carregando…"},
+ es:{msg:"Mensaje",allT:"Todos",min:"min",copied:"Enlace copiado",now:"Sonando",empty:"No hay mensajes con esa búsqueda.",play:"Reproducir",pause:"Pausar",loading:"Cargando…"}};
+function tzLang(){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem|Noronha)|^Europe\/Lisbon|^Africa\/(Luanda|Maputo)/.test(tz))return"pt";if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Toronto|Vancouver|Edmonton|Winnipeg|Halifax)|^Europe\/(London|Dublin)|^Australia\//.test(tz))return"en";if(/^America\/|^Europe\/Madrid/.test(tz))return"es";return""}
+var L=(function(){try{var s=localStorage.getItem("tracker90:lang");if(s&&/^(es|en|pt)$/.test(s))return s}catch(e){}var ls=(navigator.languages||[navigator.language||"es"]).map(function(x){return String(x).toLowerCase().slice(0,2)});if(/^(es|en|pt)$/.test(ls[0]))return ls[0];return tzLang()||"es"})();
+var ES={};document.querySelectorAll("[data-t]").forEach(function(el){ES[el.dataset.t]=el.textContent});document.querySelectorAll("[data-tp]").forEach(function(el){ES[el.dataset.tp]=el.getAttribute("placeholder")});
+function t(k){return (D[L]&&D[L][k])||(D.es[k])||ES[k]||k}
+function applyLang(){document.documentElement.lang=L;$("lang").value=L;document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=L==="es"?ES[el.dataset.t]:t(el.dataset.t)});document.querySelectorAll("[data-tp]").forEach(function(el){el.setAttribute("placeholder",L==="es"?ES[el.dataset.tp]:t(el.dataset.tp))})}
+$("lang").addEventListener("change",function(){L=this.value;try{localStorage.setItem("tracker90:lang",L)}catch(e){}applyLang();render();show(cur,false)});
+
+var EPS=[],cur=null,topic="",au=$("au");
+function fmt(s){s=Math.max(0,Math.round(s||0));var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
+function media(u){if(!u)return"";if(/^(https?:|\/|data:)/.test(u))return u;return (C.supabaseUrl||"")+"/storage/v1/object/public/medios/"+u}
+function poster(u){u=media(u);return /\/app\/fondos\/[a-z0-9]+\.mp4$/.test(u)?u.replace(/\.mp4$/,".jpg"):""}
+function dateTxt(d){try{return new Date(d+"T12:00:00").toLocaleDateString(L==="pt"?"pt-BR":L==="en"?"en-US":"es-PE",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
+function toast(m){var x=$("toast");x.textContent=m;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("on")},1800)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function load(){
+  if(!C.supabaseUrl||!C.supabaseAnonKey)return Promise.resolve(SEED);
+  return fetch(C.supabaseUrl+"/rest/v1/podcast_episodes?select=num,title,topic,description,published_on,audio_url,video_url,duration&is_published=eq.true&order=num.asc",{headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey}})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){return a&&a.length?a:SEED}).catch(function(){return SEED})}
+
+function sorted(){var q=($("q").value||"").trim().toLowerCase(),s=$("sort").value;
+  var a=EPS.filter(function(e){return(!topic||e.topic===topic)&&(!q||(e.title+" "+(e.topic||"")+" "+(e.description||"")+" #"+e.num).toLowerCase().indexOf(q)>=0)});
+  a.sort(function(x,y){return s==="num"?x.num-y.num:s==="old"?(x.published_on<y.published_on?-1:x.published_on>y.published_on?1:x.num-y.num):(x.published_on>y.published_on?-1:x.published_on<y.published_on?1:y.num-x.num)});return a}
+function render(){
+  var tops=[];EPS.forEach(function(e){if(e.topic&&tops.indexOf(e.topic)<0)tops.push(e.topic)});
+  $("chips").innerHTML=tops.length>1?['<button class="chip" data-all="1" aria-pressed="'+(!topic)+'">'+esc(t("allT"))+'</button>'].concat(tops.map(function(x){return'<button class="chip" data-top="'+esc(x)+'" aria-pressed="'+(topic===x)+'">'+esc(x)+'</button>'})).join(""):"";
+  var a=sorted();
+  $("eps").innerHTML=a.length?a.map(function(e){var p=poster(e.video_url),isCur=cur&&cur.num===e.num;
+    return '<button class="ep'+(isCur?' cur':'')+'" data-num="'+e.num+'" aria-label="'+esc(t("msg")+" "+e.num+": "+e.title)+'">'+(p?'<span class="th" style="background-image:url(\''+esc(p)+'\')"></span>':'<span class="th" style="background:linear-gradient(135deg,#2a2f3a,#0d0f14)"></span>')+
+    '<span class="n">#'+(e.num<10?"0":"")+e.num+'</span>'+(isCur&&!au.paused?'<span class="eq">▶ '+esc(t("now"))+'</span>':'')+
+    '<div><span class="m">'+esc([e.topic,dateTxt(e.published_on)].filter(Boolean).join(" · "))+'</span><span class="t">'+esc(e.title)+'</span><span class="m">'+(e.duration?Math.round(e.duration/60)+" "+t("min"):"")+'</span></div></button>'}).join(""):'<p class="empty">'+esc(t("empty"))+'</p>'}
+
+function setBg(u){var v=$("bgv"),src=media(u),p=poster(u);if(!src){v.classList.remove("on");return}
+  if(v.getAttribute("src")!==src){v.classList.remove("on");if(p)v.poster=p;v.src=src;v.load()}var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});v.oncanplay=function(){v.classList.add("on")};if(v.readyState>2)v.classList.add("on")}
+function show(e,autoplay){if(!e)return;var changed=!cur||cur.num!==e.num;cur=e;
+  $("over").textContent="Podcast · "+t("msg")+" #"+e.num;$("title").textContent=e.title;
+  $("meta").innerHTML=[e.topic,dateTxt(e.published_on),e.duration?fmt(e.duration):""].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
+  var d=$("desc");d.hidden=!e.description;d.textContent=e.description||"";
+  document.title=e.title+" · Podcast The Eagle Life";
+  if(changed){au.src=media(e.audio_url);$("dur").textContent=e.duration?fmt(e.duration):"0:00";setBg(e.video_url||"/app/fondos/c05.mp4");
+    try{var u=new URL(location.href);u.searchParams.set("m",e.num);history.replaceState(null,"",u)}catch(_){}
+    if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:"José Trujillo · The Eagle Life",album:"Podcast · "+(e.topic||""),artwork:[{src:poster(e.video_url)||"/app/icon-512.png",sizes:"512x512",type:"image/jpeg"}]})}catch(_){}}}
+  if(autoplay){var p=au.play();if(p&&p.catch)p.catch(function(){})}render()}
+function nextEp(){var a=sorted();if(!cur||!a.length)return;var i=a.findIndex(function(x){return x.num===cur.num});var n=a[(i+1)%a.length];if(n&&n!==cur)show(n,true)}
+
+$("play").addEventListener("click",function(){if(!cur)return;if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()});
+au.addEventListener("play",function(){$("pi").innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$("play").setAttribute("aria-label",t("pause"));render()});
+au.addEventListener("pause",function(){$("pi").innerHTML='<path d="M8 5v14l11-7z"/>';$("play").setAttribute("aria-label",t("play"));render()});
+au.addEventListener("loadedmetadata",function(){$("dur").textContent=fmt(au.duration)});
+au.addEventListener("timeupdate",function(){var p=au.duration?au.currentTime/au.duration*100:0;$("fill").style.width=p+"%";$("knob").style.left=p+"%";$("cur").textContent=fmt(au.currentTime);$("track").setAttribute("aria-valuenow",Math.round(p));
+  if(cur)try{localStorage.setItem("podcast:pos:"+cur.num,String(Math.floor(au.currentTime)))}catch(_){}});
+au.addEventListener("ended",function(){try{localStorage.removeItem("podcast:pos:"+cur.num)}catch(_){}nextEp()});
+au.addEventListener("loadedmetadata",function(){try{var s=+localStorage.getItem("podcast:pos:"+cur.num);if(s>5&&s<au.duration-10)au.currentTime=s}catch(_){}});
+function seekAt(x){var r=$("track").getBoundingClientRect(),k=Math.min(1,Math.max(0,(x-r.left)/r.width));if(au.duration)au.currentTime=k*au.duration}
+$("track").addEventListener("pointerdown",function(e){seekAt(e.clientX);var mv=function(ev){seekAt(ev.clientX)},up=function(){removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+$("track").addEventListener("keydown",function(e){if(e.key==="ArrowRight")au.currentTime+=5;if(e.key==="ArrowLeft")au.currentTime-=5});
+$("back").addEventListener("click",function(){au.currentTime=Math.max(0,au.currentTime-15)});
+$("fwd").addEventListener("click",function(){au.currentTime=Math.min(au.duration||0,au.currentTime+15)});
+var RATES=[1,1.25,1.5,1.75,2,.75];$("rate").addEventListener("click",function(){var i=(RATES.indexOf(au.playbackRate)+1)%RATES.length;au.playbackRate=RATES[i];this.textContent=RATES[i]+"×"});
+$("next").addEventListener("click",nextEp);
+$("eps").addEventListener("click",function(e){var b=e.target.closest("[data-num]");if(!b)return;var ep=EPS.find(function(x){return x.num===+b.dataset.num});if(ep){if(cur&&cur.num===ep.num&&!au.paused)return;show(ep,true);scrollTo({top:0,behavior:"smooth"})}});
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;topic=b.dataset.top||"";render()});
+$("q").addEventListener("input",render);$("sort").addEventListener("change",render);
+$("share").addEventListener("click",function(){var url=location.origin+"/podcast/"+(cur?"?m="+cur.num:""),title=cur?cur.title+" · Podcast The Eagle Life":"Podcast The Eagle Life";
+  if(navigator.share)navigator.share({title:title,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){toast(t("copied"))});else prompt("",url)});
+if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("play",function(){au.play()});navigator.mediaSession.setActionHandler("pause",function(){au.pause()});navigator.mediaSession.setActionHandler("seekbackward",function(){au.currentTime-=15});navigator.mediaSession.setActionHandler("seekforward",function(){au.currentTime+=15});navigator.mediaSession.setActionHandler("nexttrack",nextEp)}catch(_){}}
+document.addEventListener("visibilitychange",function(){var v=$("bgv");if(document.hidden)v.pause();else{var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+
+applyLang();
+load().then(function(a){EPS=a.map(function(e){e.num=+e.num;return e});var m=+new URLSearchParams(location.search).get("m");
+  var pick=EPS.find(function(e){return e.num===m})||sorted()[0];render();show(pick,false)});
+})();
+</script>
+</body>
+</html>

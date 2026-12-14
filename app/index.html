@@ -3690,6 +3690,7 @@ function renderAdmin(){
   if(ADM.tab==="vid")h+=mdHTML("video");
   if(ADM.tab==="voz")h+=vozHTML();
   if(ADM.tab==="site")h+=siteAdminHTML(S);
+  if(ADM.tab==="pod")h+=podHTML();
   if(ADM.tab==="cfg"){
     h+='<section class="reportcard"><span class="lbl" style="color:#6b6d72">Ajustes de la app</span><div class="f2">'+
       '<label class="lbl lbl2">Meta de usuarios<input class="ain" id="cfGoal" value="'+goal+'" inputmode="numeric"></label>'+
@@ -4546,10 +4547,10 @@ const BO_NAV=[
  ["Ventas",[["ing","Ingresos y suscripciones","M3 17l6-6 4 4 8-8M15 7h6v6"]]],
  ["Catálogo",[["prd","Productos (tienda)","M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"],["aut","Autores y contratos","M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"]]],
  ["Atención",[["lr","Libro de Reclamaciones","M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6M9 12h4"]]],
- ["Contenido",[["snd","Sonidos","M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],["vid","Videos de fondo","M3 6h13v12H3zM16 10l5-3v10l-5-3"],["voz","Voces","M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],["site","Portada y novedades","M3 4h18v12H3zM8 20h8M12 16v4"]]],
+ ["Contenido",[["snd","Sonidos","M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],["vid","Videos de fondo","M3 6h13v12H3zM16 10l5-3v10l-5-3"],["voz","Voces","M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],["site","Portada y novedades","M3 4h18v12H3zM8 20h8M12 16v4"],["pod","Podcast","M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"]]],
  ["Inteligencia artificial",[["ia","Tokens y costos","M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"]]],
  ["Sistema",[["int","Configuración","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"],["cfg","Límites y metas","M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"]]]];
-const BO_TITLE={lr:"Libro de Reclamaciones",snd:"Sonidos",vid:"Videos de fondo",voz:"Voces",site:"Portada y novedades",res:"Dashboard",busca:"Buscar",usr:"Usuarios",rev:"Opiniones",ing:"Ingresos y suscripciones",prd:"Productos",aut:"Autores y contratos",ia:"Tokens y costos",int:"Configuración",cfg:"Límites y metas"};
+const BO_TITLE={lr:"Libro de Reclamaciones",snd:"Sonidos",vid:"Videos de fondo",voz:"Voces",site:"Portada y novedades",pod:"Podcast",res:"Dashboard",busca:"Buscar",usr:"Usuarios",rev:"Opiniones",ing:"Ingresos y suscripciones",prd:"Productos",aut:"Autores y contratos",ia:"Tokens y costos",int:"Configuración",cfg:"Límites y metas"};
 const boIcon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 function boChrome(){const nav=document.getElementById("boNav");if(!nav)return;if(ADM._lastTab!==ADM.tab){document.getElementById("viewAdmin").classList.remove("navopen");ADM._lastTab=ADM.tab}
   nav.innerHTML=BO_NAV.map(([g,items])=>'<div class="bogrp"><span>'+esc(g)+'</span>'+items.map(([k,l,ic])=>'<button class="boitem" data-atab="'+k+'" aria-current="'+(ADM.tab===k?'page':'false')+'">'+boIcon(ic)+'<span>'+esc(l)+'</span></button>').join('')+'</div>').join('');
@@ -5029,7 +5030,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v48";
+const APP_V="eagle-v49";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6234,6 +6235,61 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-site
   if(e.target.id==="siteTest"){siteReadForm();const s=siteEd();const keep={...CFG};["newsVideo","newsTitle","newsText","newsCta","newsLink"].forEach(k=>{if(s[k])CFG[k]=k==="newsVideo"?siteMediaUrl(s[k]):s[k]});newsShow(true);Object.assign(CFG,keep)}});
 {const _ns=newsShow;newsShow=function(force){const v=CFG.newsVideo;if(v&&!/^(https?:|\/|data:|fondos\/)/.test(v)){const keep=v;CFG.newsVideo=siteMediaUrl(v);try{_ns.apply(this,arguments)}finally{CFG.newsVideo=keep}}else _ns.apply(this,arguments)}}
 setTimeout(loadSite,600);
+
+/* ---------- v49 · Podcast: mensajes públicos (Backoffice) ---------- */
+const POD={list:null,busy:false,msg:"",ed:null};
+const POD_BG=["a00","b01","b11","b12","b17","b29","b36","b38","b39","b41","b42","b43","b44","b45","b46","c01","c02","c03","c05","c07","c09","c10","c12","c14","c15","c16","c17","c18","c20","c21","c22","c23","c25","c26","c27","c28","c29","c30","c32","c34","c35","c36","c37","c38","c39","c40","c41","c42","c43","c44","c45","c46","c47","c48"];
+async function podLoad(){POD.busy=true;try{const {data,error}=await sb.from("podcast_episodes").select("*").order("num",{ascending:false});if(error)throw error;POD.list=data||[];POD.msg=""}catch(e){POD.list=[];POD.msg=/relation|does not exist|schema cache/i.test(e.message||"")?"Falta correr el archivo 16-supabase-podcast.sql en Supabase.":"No se pudo cargar: "+errMsg(e)}POD.busy=false}
+function podMedia(u){if(!u)return"";if(/^(https?:|\/|data:)/.test(u))return u;return sb?sb.storage.from("medios").getPublicUrl(u).data.publicUrl:u}
+function podHTML(){if(POD.list===null){if(!POD.busy)podLoad().then(renderAdmin);return'<section class="reportcard"><p class="empty2">Cargando…</p></section>'}
+  const e=POD.ed,nextNum=(POD.list.reduce((m,x)=>Math.max(m,x.num||0),0)||0)+1,topics=[...new Set(POD.list.map(x=>x.topic).filter(Boolean))];
+  const link=location.origin+"/podcast/";
+  let h='<section class="reportcard"><span class="lbl" style="color:#6b6d72">Podcast · página pública</span><p style="margin:6px 0 10px">Cualquiera puede escuchar sin registrarse: <a href="/podcast/" target="_blank" rel="noopener"><b>'+esc(link)+'</b></a></p>'+
+    '<div class="row-actions"><button class="btnw" data-podcopy="'+esc(link)+'">Copiar enlace</button><button class="btnw" data-podnew>+ Nuevo mensaje</button>'+(POD.msg?'<span class="status" style="color:#b4462b">'+esc(POD.msg)+'</span>':'')+'</div></section>';
+  if(e){const bgSel=e.video_url||"/app/fondos/c05.mp4",isUp=bgSel&&!/^\/app\/fondos\//.test(bgSel);
+    h+='<section class="reportcard" id="podForm"><span class="lbl" style="color:#6b6d72">'+(e.id?"Editar mensaje #"+e.num:"Nuevo mensaje")+'</span><div class="f2">'+
+    '<label class="lbl lbl2">Número<input class="ain" id="pdNum" type="number" min="1" value="'+esc(e.num||nextNum)+'"></label>'+
+    '<label class="lbl lbl2">Fecha<input class="ain" id="pdDate" type="date" value="'+esc(e.published_on||new Date().toISOString().slice(0,10))+'"></label>'+
+    '<label class="lbl lbl2">Título<input class="ain" id="pdTitle" value="'+esc(e.title||"")+'" placeholder="Hacer las mismas cosas"></label>'+
+    '<label class="lbl lbl2">Tema<input class="ain" id="pdTopic" list="pdTopics" value="'+esc(e.topic||"")+'" placeholder="Hábitos, Familia, Identidad…"><datalist id="pdTopics">'+topics.map(t=>'<option value="'+esc(t)+'">').join("")+'</datalist></label>'+
+    '<label class="lbl lbl2" style="grid-column:1/-1">Descripción (opcional)<textarea class="ain" id="pdDesc" rows="2">'+esc(e.description||"")+'</textarea></label>'+
+    '<div><span class="lbl lbl2">Audio (MP3, máx. 50 MB)</span>'+(e.audio_url?'<audio controls preload="none" src="'+esc(podMedia(e.audio_url))+'" style="width:100%;margin:6px 0"></audio>':'<p class="empty2">Aún no hay audio.</p>')+
+      '<label class="btnw" style="display:inline-flex;cursor:pointer">'+(e.audio_url?"Cambiar audio":"Subir audio")+'<input type="file" accept="audio/*" data-podup="audio_url" hidden></label></div>'+
+    '<div><span class="lbl lbl2">Video de fondo</span><select class="ain" id="pdBg">'+POD_BG.map(k=>'<option value="/app/fondos/'+k+'.mp4"'+(bgSel==="/app/fondos/"+k+".mp4"?" selected":"")+'>Fondo '+k+'</option>').join("")+(isUp?'<option value="'+esc(bgSel)+'" selected>Video subido</option>':'')+'</select>'+
+      '<video muted loop playsinline autoplay src="'+esc(podMedia(bgSel))+'" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin:6px 0;background:#000"></video>'+
+      '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir mi video (MP4, máx. 50 MB)<input type="file" accept="video/mp4,video/*" data-podup="video_url" hidden></label>'+
+      '<p class="empty2">El video se repite en bucle mientras suena el audio: no tiene que durar lo mismo. Uno de 1–2 minutos pesa poco y carga rápido.</p></div>'+
+    '</div><label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#2a2b2e;margin:10px 0"><input type="checkbox" id="pdPub"'+(e.is_published===false?'':' checked')+'> Publicado (visible para todos)</label>'+
+    '<div class="row-actions"><button class="btnw" id="pdSave">Guardar mensaje</button><button class="btng" data-podcancel>Cancelar</button><span class="status" id="pdMsg" style="color:#55585e"></span></div></section>'}
+  h+='<section class="reportcard"><span class="lbl" style="color:#6b6d72">Mensajes ('+POD.list.length+')</span>'+(POD.list.length?'<div class="tblwrap"><table class="atable"><thead><tr><th>#</th><th>Título</th><th>Tema</th><th>Fecha</th><th>Duración</th><th>Estado</th><th></th></tr></thead><tbody>'+
+    POD.list.map(x=>'<tr><td>'+x.num+'</td><td><b>'+esc(x.title)+'</b></td><td>'+esc(x.topic||"—")+'</td><td>'+esc(x.published_on||"")+'</td><td>'+(x.duration?Math.round(x.duration/60)+" min":"—")+'</td><td>'+(x.is_published?'<span class="tag">Publicado</span>':'<span class="tag" style="opacity:.6">Borrador</span>')+'</td><td style="white-space:nowrap"><a class="btng" href="/podcast/?m='+x.num+'" target="_blank" rel="noopener">Ver</a> <button class="btng" data-podedit="'+esc(x.id)+'">Editar</button> <button class="btng" data-poddel="'+esc(x.id)+'">Eliminar</button></td></tr>').join("")+'</tbody></table></div>':'<p class="empty2">Todavía no hay mensajes.</p>')+'</section>';
+  return h}
+function podRead(){const e=POD.ed;if(!e)return;const g=id=>{const el=document.getElementById(id);return el?el.value:""};
+  e.num=parseInt(g("pdNum"),10)||e.num;e.published_on=g("pdDate")||e.published_on;e.title=g("pdTitle").trim();e.topic=g("pdTopic").trim()||null;e.description=g("pdDesc").trim()||null;const bg=g("pdBg");if(bg)e.video_url=bg;const pb=document.getElementById("pdPub");if(pb)e.is_published=pb.checked}
+document.addEventListener("change",async ev=>{const k=ev.target.dataset&&ev.target.dataset.podup;if(ev.target.id==="pdBg"){podRead();renderAdmin();return}if(!k)return;const f=ev.target.files&&ev.target.files[0];if(!f||!POD.ed)return;const msg=document.getElementById("pdMsg");
+  if(f.size>50*1024*1024){if(msg)msg.textContent="Pesa más de 50 MB. Comprímelo (HandBrake: 720p, «Fast 720p30») y vuelve a subirlo.";return}
+  podRead();if(msg)msg.textContent="Subiendo «"+f.name+"»…";
+  try{const ext=(f.name.split(".").pop()||(k==="audio_url"?"mp3":"mp4")).toLowerCase(),path="podcast/"+(k==="audio_url"?"audio":"video")+"-"+Date.now()+"."+ext;
+    const up=await sb.storage.from("medios").upload(path,f,{contentType:f.type||(k==="audio_url"?"audio/mpeg":"video/mp4"),upsert:false});if(up.error)throw up.error;POD.ed[k]=path;
+    if(k==="audio_url"){const d=await new Promise(r=>{const a=new Audio();a.preload="metadata";a.onloadedmetadata=()=>{r(a.duration);URL.revokeObjectURL(a.src)};a.onerror=()=>r(0);a.src=URL.createObjectURL(f)});if(d)POD.ed.duration=Math.round(d);if(!POD.ed.title)POD.ed.title=f.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").trim().replace(/^./,c=>c.toUpperCase())}
+    renderAdmin();const m2=document.getElementById("pdMsg");if(m2)m2.textContent="Archivo listo. Pulsa «Guardar mensaje».";}
+  catch(err){if(msg)msg.textContent="No se subió: "+errMsg(err)}});
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-podcopy],[data-podnew],[data-podedit],[data-poddel],[data-podcancel],#pdSave");if(!b)return;
+  if(b.dataset.podcopy){try{await navigator.clipboard.writeText(b.dataset.podcopy);toast2("Enlace copiado")}catch(_){prompt("Copia el enlace",b.dataset.podcopy)}return}
+  if(b.dataset.podnew!==undefined){POD.ed={published_on:new Date().toISOString().slice(0,10),video_url:"/app/fondos/c05.mp4",is_published:true};renderAdmin();return}
+  if(b.dataset.podcancel!==undefined){POD.ed=null;renderAdmin();return}
+  if(b.dataset.podedit){const x=POD.list.find(y=>y.id===b.dataset.podedit);if(x){POD.ed={...x};renderAdmin();document.getElementById("podForm")?.scrollIntoView({behavior:"smooth"})}return}
+  if(b.dataset.poddel){const x=POD.list.find(y=>y.id===b.dataset.poddel);if(!x||!confirm("¿Eliminar el mensaje #"+x.num+" «"+x.title+"»? No se puede deshacer."))return;const {error}=await sb.from("podcast_episodes").delete().eq("id",x.id);if(error){toast2("No se pudo eliminar: "+errMsg(error));return}
+    [x.audio_url,x.video_url].forEach(p=>{if(p&&/^podcast\//.test(p))sb.storage.from("medios").remove([p]).catch(()=>{})});POD.list=null;renderAdmin();return}
+  if(b.id==="pdSave"){podRead();const e=POD.ed,msg=document.getElementById("pdMsg");if(!e.title){msg.textContent="Falta el título.";return}if(!e.audio_url){msg.textContent="Falta subir el audio.";return}
+    const row={num:e.num,title:e.title,topic:e.topic,description:e.description,published_on:e.published_on,audio_url:e.audio_url,video_url:e.video_url,duration:e.duration||null,is_published:e.is_published!==false};
+    msg.textContent="Guardando…";const r=e.id?await sb.from("podcast_episodes").update(row).eq("id",e.id):await sb.from("podcast_episodes").insert(row);
+    if(r.error){msg.textContent=/duplicate|unique/i.test(r.error.message)?"Ya existe un mensaje con el número "+e.num+".":"No se pudo guardar: "+errMsg(r.error);return}
+    POD.ed=null;POD.list=null;toast2("Mensaje guardado. Ya se escucha en /podcast/");renderAdmin()}});
+/* acceso desde la app (lanzador) */
+LN_IC.podcast='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>';
+{const _li=lnItems;lnItems=function(){const its=_li.apply(this,arguments),i=its.findIndex(x=>x.k==="more");its.splice(i<0?its.length:i,0,{k:"podcast",n:"Podcast"});return its}}
+{const _lg=lnGo;lnGo=function(i){const L=document.getElementById("launcher"),x=L&&L._its&&L._its[i];if(x&&x.k==="podcast"){lnClose();location.href="/podcast/";return}return _lg.apply(this,arguments)}}
 
 applyLang();
 })();
