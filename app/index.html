@@ -5030,7 +5030,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v49";
+const APP_V="eagle-v50";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6255,10 +6255,10 @@ function podHTML(){if(POD.list===null){if(!POD.busy)podLoad().then(renderAdmin);
     '<label class="lbl lbl2" style="grid-column:1/-1">Descripción (opcional)<textarea class="ain" id="pdDesc" rows="2">'+esc(e.description||"")+'</textarea></label>'+
     '<div><span class="lbl lbl2">Audio (MP3, máx. 50 MB)</span>'+(e.audio_url?'<audio controls preload="none" src="'+esc(podMedia(e.audio_url))+'" style="width:100%;margin:6px 0"></audio>':'<p class="empty2">Aún no hay audio.</p>')+
       '<label class="btnw" style="display:inline-flex;cursor:pointer">'+(e.audio_url?"Cambiar audio":"Subir audio")+'<input type="file" accept="audio/*" data-podup="audio_url" hidden></label></div>'+
-    '<div><span class="lbl lbl2">Video de fondo</span><select class="ain" id="pdBg">'+POD_BG.map(k=>'<option value="/app/fondos/'+k+'.mp4"'+(bgSel==="/app/fondos/"+k+".mp4"?" selected":"")+'>Fondo '+k+'</option>').join("")+(isUp?'<option value="'+esc(bgSel)+'" selected>Video subido</option>':'')+'</select>'+
+    '<div><span class="lbl lbl2">Video de fondo</span><select class="ain" id="pdBg">'+POD_BG.map(k=>'<option value="/app/fondos/'+k+'.mp4"'+(bgSel==="/app/fondos/"+k+".mp4"?" selected":"")+'>Fondo '+k+'</option>').join("")+[...new Set(POD.list.map(x=>x.video_url).concat(isUp?[bgSel]:[]).filter(u=>u&&!/^\/app\/fondos\//.test(u)))].map((u,i)=>'<option value="'+esc(u)+'"'+(u===bgSel?' selected':'')+'>Mi video '+(i+1)+' · '+esc(u.split("/").pop().replace(/^video-\d+\./,"").slice(0,30))+'</option>').join("")+'</select>'+
       '<video muted loop playsinline autoplay src="'+esc(podMedia(bgSel))+'" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin:6px 0;background:#000"></video>'+
       '<label class="btnw" style="display:inline-flex;cursor:pointer">Subir mi video (MP4, máx. 50 MB)<input type="file" accept="video/mp4,video/*" data-podup="video_url" hidden></label>'+
-      '<p class="empty2">El video se repite en bucle mientras suena el audio: no tiene que durar lo mismo. Uno de 1–2 minutos pesa poco y carga rápido.</p></div>'+
+      '<p class="empty2">Este video empieza con el mensaje. Cuando termina, sigue automáticamente con tus otros videos subidos y luego con los fondos de la app, sin repetir.</p></div>'+
     '</div><label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#2a2b2e;margin:10px 0"><input type="checkbox" id="pdPub"'+(e.is_published===false?'':' checked')+'> Publicado (visible para todos)</label>'+
     '<div class="row-actions"><button class="btnw" id="pdSave">Guardar mensaje</button><button class="btng" data-podcancel>Cancelar</button><span class="status" id="pdMsg" style="color:#55585e"></span></div></section>'}
   h+='<section class="reportcard"><span class="lbl" style="color:#6b6d72">Mensajes ('+POD.list.length+')</span>'+(POD.list.length?'<div class="tblwrap"><table class="atable"><thead><tr><th>#</th><th>Título</th><th>Tema</th><th>Fecha</th><th>Duración</th><th>Estado</th><th></th></tr></thead><tbody>'+

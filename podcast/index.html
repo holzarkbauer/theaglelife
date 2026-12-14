@@ -21,7 +21,7 @@
 *{box-sizing:border-box}html,body{margin:0;background:var(--dark);color:#fff;font-family:Poppins,system-ui,sans-serif}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--dark)}
-.bg video,.bg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.bg video,.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}
 .bg .on{opacity:1}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,20,.55),rgba(13,15,20,.25) 30%,rgba(13,15,20,.75) 62%,var(--dark) 92%)}
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) clamp(16px,4vw,48px) 0}
@@ -79,7 +79,7 @@ h1{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:up
 </style>
 </head>
 <body>
-<div class="bg" id="bg" aria-hidden="true"><video id="bgv" muted loop playsinline preload="metadata"></video></div>
+<div class="bg" id="bg" aria-hidden="true"><video id="bgv" muted playsinline preload="auto"></video><video id="bgv2" muted playsinline preload="auto"></video></div>
 <header class="top">
   <a class="brand" href="/"><img src="/app/icon-192.png" alt="">The Eagle Life</a>
   <div class="toplinks">
@@ -159,8 +159,19 @@ function render(){
     '<span class="n">#'+(e.num<10?"0":"")+e.num+'</span>'+(isCur&&!au.paused?'<span class="eq">▶ '+esc(t("now"))+'</span>':'')+
     '<div><span class="m">'+esc([e.topic,dateTxt(e.published_on)].filter(Boolean).join(" · "))+'</span><span class="t">'+esc(e.title)+'</span><span class="m">'+(e.duration?Math.round(e.duration/60)+" "+t("min"):"")+'</span></div></button>'}).join(""):'<p class="empty">'+esc(t("empty"))+'</p>'}
 
-function setBg(u){var v=$("bgv"),src=media(u),p=poster(u);if(!src){v.classList.remove("on");return}
-  if(v.getAttribute("src")!==src){v.classList.remove("on");if(p)v.poster=p;v.src=src;v.load()}var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});v.oncanplay=function(){v.classList.add("on")};if(v.readyState>2)v.classList.add("on")}
+/* fondo continuo: cuando un video termina, sigue otro (sin repetir el mismo) */
+var FONDOS=["c05","c01","c02","c03","c07","c09","c10","c12","c14","c15","c16","c17","c18","c20","c21","c22","c23","c25","c26","c27","c28","c29","c30","c32","c34","c35","c36","c37","c38","c39","c40","c41","c42","c43","c44","c45","c46","c47","c48","b01","b11","b12","b17","b29","b36","b38","b39","b41","b42","b43","b44","b45","b46"].map(function(k){return"/app/fondos/"+k+".mp4"});
+var BGQ=[],BGI=0,BGA=$("bgv"),BGB=$("bgv2");
+function bgQueue(first){var own=[];EPS.forEach(function(e){var u=media(e.video_url);if(u&&own.indexOf(u)<0)own.push(u)});var f=media(first);
+  var rest=own.filter(function(u){return u!==f}),fz=FONDOS.filter(function(u){return u!==f&&own.indexOf(u)<0});for(var i=fz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=fz[i];fz[i]=fz[j];fz[j]=x}
+  return [f].concat(rest,fz).filter(Boolean)}
+function bgPlay(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function bgLoad(v,u){var p=poster(u);v.removeAttribute("poster");if(p)v.poster=p;v.src=u;v.load()}
+function bgSwap(){var nxt=BGB;BGB=BGA;BGA=nxt;BGI=(BGI+1)%BGQ.length;
+  bgPlay(BGA);BGA.classList.add("on");BGB.classList.remove("on");setTimeout(function(){if(BGQ.length>1)bgLoad(BGB,BGQ[(BGI+1)%BGQ.length])},1700)}
+[BGA,BGB].forEach(function(v){v.addEventListener("ended",function(){if(v===BGA){if(BGQ.length<2){v.currentTime=0;bgPlay(v)}else bgSwap()}});v.addEventListener("error",function(){if(v===BGA&&BGQ.length>1)bgSwap()})});
+function setBg(u){var src=media(u)||"/app/fondos/c05.mp4";if(BGQ[BGI]===src&&BGA.getAttribute("src")===src){bgPlay(BGA);return}
+  BGQ=bgQueue(src);BGI=0;BGA.classList.remove("on");bgLoad(BGA,BGQ[0]);BGA.oncanplay=function(){BGA.classList.add("on")};bgPlay(BGA);if(BGQ.length>1)bgLoad(BGB,BGQ[1])}
 function show(e,autoplay){if(!e)return;var changed=!cur||cur.num!==e.num;cur=e;
   $("over").textContent="Podcast · "+t("msg")+" #"+e.num;$("title").textContent=e.title;
   $("meta").innerHTML=[e.topic,dateTxt(e.published_on),e.duration?fmt(e.duration):""].filter(Boolean).map(function(x){return"<span>"+esc(x)+"</span>"}).join("");
@@ -193,7 +204,7 @@ $("q").addEventListener("input",render);$("sort").addEventListener("change",rend
 $("share").addEventListener("click",function(){var url=location.origin+"/podcast/"+(cur?"?m="+cur.num:""),title=cur?cur.title+" · Podcast The Eagle Life":"Podcast The Eagle Life";
   if(navigator.share)navigator.share({title:title,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){toast(t("copied"))});else prompt("",url)});
 if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("play",function(){au.play()});navigator.mediaSession.setActionHandler("pause",function(){au.pause()});navigator.mediaSession.setActionHandler("seekbackward",function(){au.currentTime-=15});navigator.mediaSession.setActionHandler("seekforward",function(){au.currentTime+=15});navigator.mediaSession.setActionHandler("nexttrack",nextEp)}catch(_){}}
-document.addEventListener("visibilitychange",function(){var v=$("bgv");if(document.hidden)v.pause();else{var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+document.addEventListener("visibilitychange",function(){if(document.hidden)BGA.pause();else bgPlay(BGA)});
 
 applyLang();
 load().then(function(a){EPS=a.map(function(e){e.num=+e.num;return e});var m=+new URLSearchParams(location.search).get("m");
