@@ -71,6 +71,14 @@ h1{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:up
 .ep.cur{border-color:var(--lime)}
 .ep .eq{position:absolute;z-index:1;top:14px;right:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:#111;border-radius:999px;padding:3px 9px;font-weight:600}
 .empty{color:var(--sub);padding:30px 0}
+.shsheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.shsheet[hidden]{display:none}
+.shbox{width:min(520px,100%);background:#171a21;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:env(safe-area-inset-bottom)}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.shh b{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;font-size:28px}
+.shx{background:none;border:0;font-size:28px;line-height:1}
+.shl{display:flex;flex-wrap:wrap;gap:8px}.shl .pill{font-size:12px}
+.shu{margin:12px 0 0;font-size:12.5px;color:var(--sub);word-break:break-all}
+@media (min-width:700px){.shsheet{align-items:center}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#111;border-radius:999px;padding:10px 18px;font-size:14px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 .cta{margin-top:40px;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04)}
@@ -118,15 +126,16 @@ h1{font-family:"Bebas Neue",Poppins,sans-serif;font-weight:400;text-transform:up
 
   <section class="cta"><p data-t="ctaText">¿Te ayudó este mensaje? En la app The Eagle Life tienes un plan de 90 días, declaraciones diarias y un guía con IA que te acompaña.</p><a class="pill lime" href="/app/" data-t="ctaBtn">Empieza gratis</a></section>
 </main>
+<div class="shsheet" id="shSheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shh"><b id="shT" data-t="shareT">Compartir este mensaje</b><button type="button" class="shx" data-shx aria-label="Cerrar">×</button></div><div class="shl"></div><p class="shu"></p></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="/app/config.js"></script>
 <script>
 (function(){
 var C=window.APP_CONFIG||{},$=function(id){return document.getElementById(id)};
 var SEED=[{num:1,title:"Hacer las mismas cosas",topic:"Hábitos",published_on:"2026-12-13",audio_url:"/podcast/audio/001-hacer-las-mismas-cosas.mp3",video_url:"/app/fondos/c05.mp4",duration:508}];
-var D={en:{share:"Share",app:"Open the app",next:"Next ›",all:"All messages",search:"Search message…","new":"Newest",old:"Oldest",num:"By number",ctaText:"Did this message help you? The Eagle Life app gives you a 90-day plan, daily declarations and an AI guide that walks with you.",ctaBtn:"Start free",msg:"Message",allT:"All",min:"min",copied:"Link copied",now:"Now playing",empty:"No messages match your search.",play:"Play",pause:"Pause",loading:"Loading…"},
- pt:{share:"Compartilhar",app:"Abrir o app",next:"Próximo ›",all:"Todas as mensagens",search:"Buscar mensagem…","new":"Mais recentes",old:"Mais antigas",num:"Por número",ctaText:"Esta mensagem te ajudou? No app The Eagle Life você tem um plano de 90 dias, declarações diárias e um guia com IA que te acompanha.",ctaBtn:"Comece grátis",msg:"Mensagem",allT:"Todos",min:"min",copied:"Link copiado",now:"Tocando",empty:"Nenhuma mensagem corresponde à sua busca.",play:"Reproduzir",pause:"Pausar",loading:"Carregando…"},
- es:{msg:"Mensaje",allT:"Todos",min:"min",copied:"Enlace copiado",now:"Sonando",empty:"No hay mensajes con esa búsqueda.",play:"Reproducir",pause:"Pausar",loading:"Cargando…"}};
+var D={en:{share:"Share",app:"Open the app",next:"Next ›",all:"All messages",search:"Search message…","new":"Newest",old:"Oldest",num:"By number",ctaText:"Did this message help you? The Eagle Life app gives you a 90-day plan, daily declarations and an AI guide that walks with you.",ctaBtn:"Start free",msg:"Message",allT:"All",min:"min",copied:"Link copied",copy:"Copy link",more:"More…",listen:"listen free on The Eagle Life",shareT:"Share this message",now:"Now playing",empty:"No messages match your search.",play:"Play",pause:"Pause",loading:"Loading…"},
+ pt:{share:"Compartilhar",app:"Abrir o app",next:"Próximo ›",all:"Todas as mensagens",search:"Buscar mensagem…","new":"Mais recentes",old:"Mais antigas",num:"Por número",ctaText:"Esta mensagem te ajudou? No app The Eagle Life você tem um plano de 90 dias, declarações diárias e um guia com IA que te acompanha.",ctaBtn:"Comece grátis",msg:"Mensagem",allT:"Todos",min:"min",copied:"Link copiado",copy:"Copiar link",more:"Mais…",listen:"ouça grátis no The Eagle Life",shareT:"Compartilhar esta mensagem",now:"Tocando",empty:"Nenhuma mensagem corresponde à sua busca.",play:"Reproduzir",pause:"Pausar",loading:"Carregando…"},
+ es:{msg:"Mensaje",allT:"Todos",min:"min",copied:"Enlace copiado",copy:"Copiar enlace",more:"Más…",listen:"escúchalo gratis en The Eagle Life",now:"Sonando",empty:"No hay mensajes con esa búsqueda.",play:"Reproducir",pause:"Pausar",loading:"Cargando…"}};
 function tzLang(){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}if(/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem|Noronha)|^Europe\/Lisbon|^Africa\/(Luanda|Maputo)/.test(tz))return"pt";if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Toronto|Vancouver|Edmonton|Winnipeg|Halifax)|^Europe\/(London|Dublin)|^Australia\//.test(tz))return"en";if(/^America\/|^Europe\/Madrid/.test(tz))return"es";return""}
 var L=(function(){try{var s=localStorage.getItem("tracker90:lang");if(s&&/^(es|en|pt)$/.test(s))return s}catch(e){}var ls=(navigator.languages||[navigator.language||"es"]).map(function(x){return String(x).toLowerCase().slice(0,2)});if(/^(es|en|pt)$/.test(ls[0]))return ls[0];return tzLang()||"es"})();
 var ES={};document.querySelectorAll("[data-t]").forEach(function(el){ES[el.dataset.t]=el.textContent});document.querySelectorAll("[data-tp]").forEach(function(el){ES[el.dataset.tp]=el.getAttribute("placeholder")});
@@ -201,8 +210,19 @@ $("next").addEventListener("click",nextEp);
 $("eps").addEventListener("click",function(e){var b=e.target.closest("[data-num]");if(!b)return;var ep=EPS.find(function(x){return x.num===+b.dataset.num});if(ep){if(cur&&cur.num===ep.num&&!au.paused)return;show(ep,true);scrollTo({top:0,behavior:"smooth"})}});
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;topic=b.dataset.top||"";render()});
 $("q").addEventListener("input",render);$("sort").addEventListener("change",render);
-$("share").addEventListener("click",function(){var url=location.origin+"/podcast/"+(cur?"?m="+cur.num:""),title=cur?cur.title+" · Podcast The Eagle Life":"Podcast The Eagle Life";
-  if(navigator.share)navigator.share({title:title,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){toast(t("copied"))});else prompt("",url)});
+function shareInfo(){var url=location.origin+"/podcast/"+(cur?"?m="+cur.num:""),title=cur?cur.title+" · Podcast The Eagle Life":"Podcast The Eagle Life";return{url:url,title:title,text:cur?"🎧 "+cur.title+" — "+t("listen"):t("listen")}}
+function copyLink(u){function fb(){var ta=document.createElement("textarea");ta.value=u;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();toast(ok?t("copied"):u)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(function(){toast(t("copied"))},fb);else fb()}
+function openShare(){var i=shareInfo(),U=encodeURIComponent(i.url),T=encodeURIComponent(i.text+" "+i.url),sh=$("shSheet");
+  var opts=[["WhatsApp","https://wa.me/?text="+T],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+U],["Telegram","https://t.me/share/url?url="+U+"&text="+encodeURIComponent(i.text)],["X","https://twitter.com/intent/tweet?url="+U+"&text="+encodeURIComponent(i.text)],["Email","mailto:?subject="+encodeURIComponent(i.title)+"&body="+T]];
+  sh.querySelector(".shl").innerHTML=opts.map(function(o){return'<a class="pill" target="_blank" rel="noopener" href="'+esc(o[1])+'">'+esc(o[0])+'</a>'}).join("")+'<button class="pill" type="button" data-copy>'+esc(t("copy"))+'</button>'+(navigator.share?'<button class="pill" type="button" data-native>'+esc(t("more"))+'</button>':'');
+  sh.querySelector(".shu").textContent=i.url;sh.hidden=false}
+$("share").addEventListener("click",openShare);
+document.addEventListener("click",function(e){var sh=$("shSheet");if(sh.hidden)return;if(e.target===sh||e.target.closest("[data-shx]")){sh.hidden=true;return}
+  if(e.target.closest("[data-copy]")){copyLink(shareInfo().url);sh.hidden=true;return}
+  if(e.target.closest("[data-native]")){var i=shareInfo();navigator.share({title:i.title,text:i.text,url:i.url}).catch(function(err){if(err&&err.name!=="AbortError")copyLink(i.url)});sh.hidden=true;return}
+  if(e.target.closest(".shl a"))setTimeout(function(){sh.hidden=true},300)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("shSheet").hidden=true});
 if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("play",function(){au.play()});navigator.mediaSession.setActionHandler("pause",function(){au.pause()});navigator.mediaSession.setActionHandler("seekbackward",function(){au.currentTime-=15});navigator.mediaSession.setActionHandler("seekforward",function(){au.currentTime+=15});navigator.mediaSession.setActionHandler("nexttrack",nextEp)}catch(_){}}
 document.addEventListener("visibilitychange",function(){if(document.hidden)BGA.pause();else bgPlay(BGA)});
 
