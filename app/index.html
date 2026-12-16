@@ -10,7 +10,7 @@
 .cover3d{position:relative}.cvstar{position:absolute;top:-8px;right:-8px;z-index:3;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#1b1d12;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
 .inclchip{display:inline-block;margin:6px 0 8px;padding:6px 12px;border-radius:999px;background:rgba(228,244,122,.16);font-size:13px;font-weight:600}
 </style><script src="config.js"></script><script src="supabase.js"></script></head><body><title>The Eagle Life</title>
-<script>try{document.documentElement.dataset.app=localStorage.getItem("tracker90:apptheme")||"dark"}catch(e){document.documentElement.dataset.app="dark"}</script>
+<script>try{if(!localStorage.getItem("tracker90:apptheme57")){localStorage.setItem("tracker90:apptheme","light");localStorage.setItem("tracker90:apptheme57","1")}document.documentElement.dataset.app=localStorage.getItem("tracker90:apptheme")||"light"}catch(e){document.documentElement.dataset.app="light"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1656,6 +1656,21 @@ html[data-app="light"] .dbar{background:rgba(0,0,0,.08)}
 .pcard{background:none!important;align-items:flex-start;text-align:left}
 .pcard .pt{font-size:13px;line-height:1.25;margin-top:10px;font-weight:600}.pcard .pa{font-size:12px;opacity:.65}
 .cover3d .cvstar{top:6px;right:6px;width:24px;height:24px;font-size:13px}
+/* v58 · fondo blanco humo y encabezado claro, estilo Apple Books */
+html[data-app="light"]{--bg:#F5F5F7;--surface:#FFFFFF;--surface-2:#EFEFF1;--surface-3:#E5E5E8;--header:rgba(245,245,247,.86);--field:#FFFFFF}
+html[data-app="light"] body{background:#F5F5F7!important;background-image:none!important}
+html[data-app="light"] .top{background:var(--header);color:#151515;border:1px solid rgba(0,0,0,.06);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 6px 20px -12px rgba(0,0,0,.18)}
+html[data-app="light"] .top .tab,html[data-app="light"] .top .pill,html[data-app="light"] .thbtn{background:rgba(255,255,255,.75);color:#151515;border-color:rgba(0,0,0,.1)}
+html[data-app="light"] .top .tab[aria-pressed="true"]{background:#151515;color:#fff;border-color:#151515}
+html[data-app="light"] .top .status{color:#6b6d72}
+html[data-app="light"] .thbtn svg{stroke:#151515}
+html[data-app="light"] .panel,html[data-app="light"] .reportcard,html[data-app="light"] section.card{background:#FFFFFF;border-color:rgba(0,0,0,.06);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -18px rgba(0,0,0,.18)}
+.donchip{background:rgba(228,244,122,.35)!important;color:#151515!important}
+html[data-app="light"] .top :is(h1,h2,h3,b,strong,span,small,a,div,p){color:#151515}
+html[data-app="light"] .top :is(small,.sub,.status){color:#6b6d72}
+html[data-app="light"] .top .tab[aria-pressed="true"],html[data-app="light"] .top .tab[aria-pressed="true"] *{color:#fff}
+html[data-app="light"] .top .homelogo,html[data-app="light"] .top svg{color:#151515}
+html[data-app="light"] .top .brandlogo,html[data-app="light"] .top .brandlogo path{fill:#151515!important;color:#151515}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -5166,13 +5181,13 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v57";
+const APP_V="eagle-v58";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
   if(document.getElementById("updBar"))return;const b=document.createElement("div");b.id="updBar";b.setAttribute("role","status");
-  b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top,0px));z-index:250;background:#e4f78a;color:#111;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font:600 14px Poppins,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
-  b.innerHTML='Hay una versión nueva de la app <button style="font:inherit;border:0;border-radius:999px;background:#111;color:#fff;padding:8px 14px;cursor:pointer" data-updnow>Actualizar</button>';document.body.appendChild(b)}catch(e){}}
+  b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top,0px));z-index:250;font:600 14px Poppins,system-ui,sans-serif";
+  b.innerHTML='<button style="font:inherit;border:0;border-radius:999px;background:#e4f78a;color:#111;padding:10px 20px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)" data-updnow>Actualizar app</button>';document.body.appendChild(b)}catch(e){}}
 async function appUpdateNow(){try{const rs=await navigator.serviceWorker?.getRegistrations?.();if(rs)await Promise.all(rs.map(r=>r.unregister()))}catch(e){}
   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith("eagle-v")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
 document.addEventListener("click",e=>{if(e.target.closest("[data-updnow]"))appUpdateNow()});
@@ -6861,7 +6876,7 @@ function isOwnRes(b){return b&&(libMode(b)==="free")&&(!b.rights_holder||b.right
   return'<div class="cover3d cvimgw'+(big?' big':'')+'">'+(star?'<span class="cvstar" title="Sostenido con donaciones">★</span>':'')+'<div class="cvfront cvimg"><img src="'+esc(b.cover_url)+'" alt="'+esc(b.title)+'" loading="lazy" decoding="async"></div><div class="cvspine"></div></div>'}}
 {const _bc2=bookCard;bookCard=function(b){let h=_bc2.apply(this,arguments);const m=libMode(b);
   if(m==="external")return h.replace(/<span class="(pp|pm)">[\s\S]*?<\/span><\/button>$/,(m0,c)=>'<span class="'+c+'"><span class="ownchip amzchip">En Amazon</span></span></button>');
-  if(m==="free"&&b.rights_status==="authorized")return h.replace(/<span class="ownchip">Libre<\/span>/,'<span class="ownchip">Gratis</span>');return h}}
+  if(m==="free"&&b.rights_status==="authorized")return h.replace(/<span class="ownchip">Libre<\/span>/,'<span class="ownchip donchip">★ Donación</span>');return h}}
 {const _lb=loanBoxHTML;loanBoxHTML=function(b){const m=libMode(b);
   if(m==="external"){const u=amz(b.buy_url);return'<p class="status">Este libro tiene derechos de autor vigentes, así que no lo prestamos: te recomendamos comprarlo. '+(b.descr?'':'')+'</p><div class="row-actions">'+(u?'<a class="btnlime" href="'+esc(u)+'" target="_blank" rel="noopener sponsored">Ver en Amazon ↗</a>':'<span class="status">Enlace pendiente.</span>')+'</div><p class="note" style="text-align:left;margin-top:8px">Como afiliado de Amazon, The Eagle Life gana una comisión por las compras que califican, sin costo extra para ti. Con eso sostenemos los recursos gratuitos.</p>'}
   let h=_lb.apply(this,arguments);
