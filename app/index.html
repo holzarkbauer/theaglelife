@@ -1645,6 +1645,9 @@ html[data-app="light"] .dbar{background:rgba(0,0,0,.08)}
 /* Biblioteca por tipos */
 .stkinds{display:flex;flex-direction:column;gap:2px}
 .watch{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.cvimgw .cvfront.cvimg{padding:0;background:#111}.cvfront.cvimg img{width:100%;height:100%;object-fit:cover;display:block}
+.amzchip{background:rgba(255,153,0,.14)!important;color:inherit}
+.decldon{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:12px 14px;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;font-size:14px;color:var(--ink-soft)}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -5114,7 +5117,7 @@ document.getElementById("stSearch").addEventListener("input",e=>{ST.q=e.target.v
 function alertMsg(m){const el=document.getElementById("stErr");el.hidden=!m;el.textContent=m||""}
 document.getElementById("saPdf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const msg=document.getElementById("saMsg");
   try{const price=parseInt(document.getElementById("saPrice").value,10),comm=parseInt(document.getElementById("saComm").value,10),sp=Math.max(1,Math.min(40,parseInt(document.getElementById("saSample").value,10)||8)),vis=document.getElementById("saVis").value;
-    if(!(price>=300))throw new Error("El precio mínimo es 300 (3.00).");
+    if(price>0&&price<300)throw new Error("El precio mínimo es 300 (3.00), o 0 si es un recurso gratuito.");
     const book=await fileToBook(f,(n,N)=>{msg.textContent="Leyendo página "+n+" de "+N+"…"});
     const title=document.getElementById("saTitle").value.trim()||book.title||f.name.replace(/\.pdf$/i,""),author=document.getElementById("saAuthor").value.trim()||book.author;
     msg.textContent="Publicando…";
@@ -5155,7 +5158,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v55";
+const APP_V="eagle-v56";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6516,6 +6519,7 @@ function resHTML(){if(RES.list===null){if(!RES.busy)resLoad().then(renderAdmin);
     '<label class="lbl lbl2">Tipo de recurso'+sel("rsKind",e.kind||"libro",{libro:"Libro",workbook:"Workbook",comic:"Historieta (cómic)",pelicula:"Workbook de película"})+'</label>'+
     '<label class="lbl lbl2">Forma de acceso'+sel("rsMode",e.access_mode||"loan",MD_LBL)+'</label>'+
     '<label class="lbl lbl2" style="grid-column:1/-1">Enlaces para ver la película (uno por línea: Plataforma | enlace | idioma)<textarea class="ain" id="rsWatch" rows="3" placeholder="Apple TV | https://tv.apple.com/... | Español&#10;Prime Video | https://www.primevideo.com/... | Inglés&#10;Pure Flix | https://www.pureflix.com/...">'+esc((Array.isArray(e.watch_links)?e.watch_links:[]).map(l=>[l.name,l.url,l.lang].filter(Boolean).join(" | ")).join("\n"))+'</textarea></label>'+
+    '<label class="lbl lbl2" style="grid-column:1/-1">Enlace de compra en Amazon (solo para «Enlace de compra»; el ID de afiliado se agrega solo)<input class="ain" id="rsBuy" value="'+esc(e.buy_url||"")+'" placeholder="https://www.amazon.com/dp/…"></label>'+
     '<label class="lbl lbl2">Ejemplares para préstamo (1–10)<input class="ain" id="rsCopies" type="number" min="1" max="10" value="'+esc(Math.min(10,e.copies||10))+'"></label>'+
     '<label class="lbl lbl2">Días de cada préstamo<input class="ain" id="rsDays" type="number" min="1" max="60" value="'+esc(e.loan_days||14)+'"></label>'+
     '<label class="lbl lbl2">Precio de venta en centavos (solo si el titular autoriza vender)<input class="ain" id="rsPrice" type="number" min="0" value="'+esc(e.price_cents||0)+'"></label>'+
@@ -6542,7 +6546,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-rs
     if(mode==="sale"&&price<300){msg.textContent="Para vender, el precio mínimo es 300 centavos.";return}
     const row={rights_status:st,rights_holder:g("rsHolder").trim()||null,rights_contact:g("rsContact").trim()||null,rights_note:g("rsNote").trim(),access_mode:mode,copies:Math.max(1,Math.min(10,parseInt(g("rsCopies"),10)||10)),loan_days:Math.max(1,Math.min(60,parseInt(g("rsDays"),10)||14)),price_cents:price,
       donate_on:!!(document.getElementById("rsDon")||{}).checked,donate_currency:"USD",donate_link:g("rsLink").trim()||null,donate_note:g("rsDonNote").trim()||null,
-      visibility:st==="authorized"?"public":"private",kind:g("rsKind")||"libro",
+      visibility:(st==="authorized"||mode==="external")?"public":"private",buy_url:(g("rsBuy").trim()||null),kind:g("rsKind")||"libro",
       watch_links:g("rsWatch").split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(a=>a.some(x=>/^https:\/\//.test(x))).map(a=>{const url=a.find(x=>/^https:\/\//.test(x)),rest=a.filter(x=>x!==url);return{name:rest[0]||"Ver",url,lang:rest[1]||""}}).slice(0,8)};
     if(row.donate_link&&!/^https:\/\//.test(row.donate_link)){msg.textContent="El enlace de pago debe empezar con https://";return}
     msg.textContent="Guardando…";const r=await sb.from("store_books").update(row).eq("id",e.id);if(r.error){msg.textContent="No se pudo guardar: "+errMsg(r.error);return}
@@ -6831,6 +6835,60 @@ function fbHTML(){if(FB.list===null){if(!FB.busy)fbLoad().then(renderAdmin);retu
   return'<section class="reportcard"><span class="lbl" style="color:#6b6d72">Observaciones de los usuarios ('+FB.list.length+' · '+n+' nuevas)</span><p style="margin:6px 0 0">Llegan desde la app → Cuaderno → Observaciones de la app. Cámbiales el estado a medida que las resuelves.</p>'+(FB.msg?'<p class="status" style="color:#b4462b">'+esc(FB.msg)+'</p>':'')+'</section>'+
    '<section class="reportcard">'+(FB.list.length?'<div class="tblwrap"><table class="atable"><thead><tr><th>Fecha</th><th>Observación</th><th>Estado</th></tr></thead><tbody>'+FB.list.map(x=>'<tr><td style="white-space:nowrap">'+esc(fmtDate(new Date(x.created_at),{day:"numeric",month:"short",year:"numeric"}))+'</td><td style="white-space:pre-wrap">'+esc(x.body)+'</td><td><select class="ain" data-fbst="'+esc(x.id)+'">'+Object.entries(FB_ST).map(([k,v])=>'<option value="'+k+'"'+(x.status===k?' selected':'')+'>'+v+'</option>').join("")+'</select></td></tr>').join("")+'</tbody></table></div>':'<p class="empty2">Aún no hay observaciones.</p>')+'</section>'}
 document.addEventListener("change",async e=>{const id=e.target.dataset&&e.target.dataset.fbst;if(!id)return;const {error}=await sb.from("app_feedback").update({status:e.target.value}).eq("id",id);toast2(error?"No se pudo: "+errMsg(error):"Estado actualizado");const x=(FB.list||[]).find(y=>y.id===id);if(x&&!error)x.status=e.target.value});
+
+/* ---------- v56 · Biblioteca: clásicos de dominio público, lecturas en Amazon (afiliado) y donaciones ---------- */
+const SHOP={tag:"",don:"",loaded:false};
+async function loadShop(){if(SHOP.loaded||!sb)return;SHOP.loaded=true;try{const {data,error}=await sb.rpc("shop_settings");if(!error&&data){SHOP.tag=String(data.amazonTag||"").trim();SHOP.don=String(data.donateLink||"").trim()}}catch(e){}}
+function amz(u){if(!u)return"";try{const x=new URL(u);if(/(^|\.)amazon\./i.test(x.hostname)&&SHOP.tag)x.searchParams.set("tag",SHOP.tag);return x.toString()}catch(e){return u}}
+const EL_HOLDER="The Eagle Life";
+function isOwnRes(b){return b&&(libMode(b)==="free")&&(!b.rights_holder||b.rights_holder===EL_HOLDER)}
+{const _ls2=loadStore;loadStore=async function(){await loadShop();return _ls2.apply(this,arguments)}}
+{const _bg=bookGet;bookGet=async function(k,id){const m=(k==="t"||k==="m")&&(ST.books||[]).find(b=>b.id===id);
+  if(m&&m.content_url){let c=null;const ck=OFFB.key(k,id);try{c=await caches.open("eagle-libros")}catch(e){}
+    try{const r=await fetch(m.content_url,{cache:"no-cache"});if(!r.ok)throw new Error("HTTP "+r.status);const txt=await r.text();if(c){try{await c.put(ck,new Response(txt,{headers:{"Content-Type":"application/json"}}));OFFB.add(k,id)}catch(e){}}return JSON.parse(txt)}
+    catch(e){const r=c&&await c.match(ck);if(r)return r.json();throw e}}
+  return _bg.apply(this,arguments)}}
+{const _bg2=bookGet;bookGet=async function(k,id){const r=await _bg2.apply(this,arguments);const m=k==="m"&&(ST.books||[]).find(b=>b.id===id);if(m&&m.content_url&&r&&Array.isArray(r.pages))return{...r,pages:r.pages.slice(0,Math.max(1,m.sample_pages||8))};return r}}
+{const _cv2=coverHTML;coverHTML=function(b,big){if(!b||!b.cover_url)return _cv2.apply(this,arguments);const star=b.donate_on&&libMode(b)!=="sale"&&libMode(b)!=="external";
+  return'<div class="cover3d cvimgw'+(big?' big':'')+'">'+(star?'<span class="cvstar" title="Sostenido con donaciones">★</span>':'')+'<div class="cvfront cvimg"><img src="'+esc(b.cover_url)+'" alt="'+esc(b.title)+'" loading="lazy" decoding="async"></div><div class="cvspine"></div></div>'}}
+{const _bc2=bookCard;bookCard=function(b){let h=_bc2.apply(this,arguments);const m=libMode(b);
+  if(m==="external")return h.replace(/<span class="(pp|pm)">[\s\S]*?<\/span><\/button>$/,(m0,c)=>'<span class="'+c+'"><span class="ownchip amzchip">En Amazon</span></span></button>');
+  if(m==="free"&&b.rights_status==="authorized")return h.replace(/<span class="ownchip">Libre<\/span>/,'<span class="ownchip">Gratis</span>');return h}}
+{const _lb=loanBoxHTML;loanBoxHTML=function(b){const m=libMode(b);
+  if(m==="external"){const u=amz(b.buy_url);return'<p class="status">Este libro tiene derechos de autor vigentes, así que no lo prestamos: te recomendamos comprarlo. '+(b.descr?'':'')+'</p><div class="row-actions">'+(u?'<a class="btnlime" href="'+esc(u)+'" target="_blank" rel="noopener sponsored">Ver en Amazon ↗</a>':'<span class="status">Enlace pendiente.</span>')+'</div><p class="note" style="text-align:left;margin-top:8px">Como afiliado de Amazon, The Eagle Life gana una comisión por las compras que califican, sin costo extra para ti. Con eso sostenemos los recursos gratuitos.</p>'}
+  let h=_lb.apply(this,arguments);
+  if(m==="free"&&b.rights_status==="authorized"&&user&&b.donate_on)h=h.replace('</div>','<button class="btng" data-ldonate="'+b.id+'">★ Donar</button></div>');
+  return h}}
+{const _do=donOpen;donOpen=function(b){_do.apply(this,arguments);if(!isOwnRes(b))return;const m=document.getElementById("donModal");if(!m)return;
+  const p=m.querySelector(".donbox > p");if(p)p.innerHTML=b.id==="decl"?'Las declaraciones bíblicas son gratuitas para todos. Si te están ayudando, puedes dejar una donación del monto que quieras. <b>Sostiene The Eagle Life</b> para seguir creando recursos gratuitos para hombres y familias.':'Este libro es gratuito para todos. Si te bendice, puedes dejar una donación del monto que quieras. <b>Sostiene The Eagle Life</b> para seguir publicando clásicos y traducirlos al español.';
+  const l=m.querySelector(".lbl");if(l&&b.id==="decl")l.textContent="★ Recurso gratuito sostenido con donaciones"}}
+/* el enlace de pago general se usa cuando el recurso no tiene uno propio */
+window.addEventListener("click",async e=>{const t=e.target.closest("[data-dongo]");if(!t)return;const id=t.dataset.dongo,b=id==="decl"?DECL_DON:(ST.books||[]).find(x=>x.id===id);
+  if(!b||!(id==="decl"||(isOwnRes(b)&&!b.donate_link)))return;e.stopImmediatePropagation();const msg=document.getElementById("donMsg"),v=parseFloat((document.getElementById("donIn")||{}).value);
+  if(!(v>=1)){msg.textContent="Escribe el monto que quieras donar.";return}if(!user){gate("account","Crea tu cuenta gratis para registrar tu donación.");return}
+  t.disabled=true;msg.textContent="Registrando…";const {error}=await sb.from("book_donations").insert({book_id:id==="decl"?null:b.id,user_id:user.id,amount_cents:Math.round(v*100),currency:"USD",status:"pledged",note:id==="decl"?"Declaraciones":null});t.disabled=false;
+  if(error){msg.textContent="No se pudo registrar: "+errMsg(error);return}
+  if(SHOP.don){msg.innerHTML='¡Gracias! Completa tu donación de <b>US$ '+v.toFixed(2)+'</b> aquí: <a href="'+esc(SHOP.don)+'" target="_blank" rel="noopener">abrir el enlace de pago ↗</a>';window.open(SHOP.don,"_blank","noopener")}
+  else msg.innerHTML='¡Gracias! Registramos tu intención de donar <b>US$ '+v.toFixed(2)+'</b>. Te escribiremos con los datos para completarla.'},true);
+/* Declaraciones: donación */
+const DECL_DON={id:"decl",title:"Semillas de Identidad · declaraciones bíblicas",rights_holder:EL_HOLDER,access_mode:"free",rights_status:"authorized",donate_on:true};
+{const _rdc=renderDecl;renderDecl=function(){_rdc.apply(this,arguments);const body=document.getElementById("declBody");if(!body||body.querySelector(".decldon")||declSel==="new"||declEdit)return;
+  body.insertAdjacentHTML("beforeend",'<div class="decldon"><span>★ Las declaraciones son gratuitas. ¿Te están ayudando?</span><button class="btng" data-decldon>Donar</button></div>')}}
+document.addEventListener("click",e=>{if(!e.target.closest("[data-decldon]"))return;loadShop().then(()=>donOpen(DECL_DON))});
+/* Backoffice · Recursos: afiliado de Amazon y enlace de donaciones */
+{const _rh=resHTML;resHTML=function(){let h=_rh.apply(this,arguments);if(RES.list===null)return h;if(!SHOP.loaded){loadShop().then(renderAdmin)}
+  const box='<section class="reportcard"><span class="lbl" style="color:#6b6d72">Amazon y donaciones</span><div class="f2">'+
+   '<label class="lbl lbl2">Tu ID de afiliado de Amazon (Associates)<input class="ain" id="shTag" value="'+esc(SHOP.tag)+'" placeholder="ej. theaglelife-20"></label>'+
+   '<label class="lbl lbl2">Enlace de pago para donaciones a The Eagle Life<input class="ain" id="shDon" value="'+esc(SHOP.don)+'" placeholder="https://paypal.me/… o link de Mercado Pago"></label></div>'+
+   '<p class="empty2" style="margin:6px 0 0">El ID se agrega solo a todos los enlaces de Amazon de la Biblioteca. El enlace de pago se usa en las donaciones de los clásicos, tus libros y las declaraciones.</p>'+
+   '<div class="row-actions"><button class="btnw" id="shSave">Guardar</button><span class="status" id="shMsg" style="color:#55585e"></span></div></section>';
+  return h.replace('</section>','</section>'+box)}}
+document.addEventListener("click",async e=>{if(!e.target.closest("#shSave"))return;const tag=document.getElementById("shTag").value.trim(),don=document.getElementById("shDon").value.trim(),msg=document.getElementById("shMsg");
+  if(tag&&!/^[A-Za-z0-9._-]{3,40}$/.test(tag)){msg.textContent="El ID de afiliado solo lleva letras, números y guiones (ej. theaglelife-20).";return}
+  if(don&&!/^https:\/\//.test(don)){msg.textContent="El enlace de pago debe empezar con https://";return}
+  msg.textContent="Guardando…";const {error}=await sb.from("app_settings").upsert([{key:"shop",value:{amazonTag:tag,donateLink:don}}]);
+  if(error){msg.textContent=/shop|check|violates/i.test(error.message)?"Falta correr 20-supabase-biblioteca-clasicos.sql":"No se pudo guardar: "+errMsg(error);return}SHOP.tag=tag;SHOP.don=don;msg.textContent="Guardado."});
+MD_LBL.external="Enlace de compra (Amazon)";
 
 applyLang();
 })();
