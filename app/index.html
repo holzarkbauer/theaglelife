@@ -1582,6 +1582,66 @@ body:not(.bo) .plan.cur{border-color:rgba(255,255,255,.6)!important}
 }
 /* columna de notas: puntos cada 5 mm */
 .rdbox[data-tool="ink"] .rdmargin{background:radial-gradient(circle,color-mix(in srgb,var(--rd-ink,#888) 38%,transparent) 1px,transparent 1.4px) 0 0/5mm 5mm!important}
+/* ===== v53 ===== */
+/* sin avisos ni interruptores de «sin internet» */
+.offsw,#bibOffSw,#offBar,#offPanel,.offnote{display:none!important}
+body.reading.rdtools .rdfab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 84px)}
+
+/* lectura: solo un botón verde */
+.rdfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 8px);z-index:72;width:58px;height:58px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;color:#141510;touch-action:none;
+  background:linear-gradient(180deg,rgba(228,244,122,.94),rgba(200,222,80,.78));border:1px solid rgba(240,250,170,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(80,100,0,.22),0 12px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .45s var(--lux),box-shadow .45s var(--lux)}
+.rdfab:active{transform:scale(.94)}.rdfab.ai{transform:scale(1.12);box-shadow:0 0 0 10px rgba(228,244,122,.25),0 12px 30px rgba(0,0,0,.35)}
+body.reading .rdfab{display:flex}
+body.reading .agentbtn{display:none!important}
+body.reading.rdtools .rdfab svg{transform:rotate(45deg);transition:transform .45s var(--lux)}
+@media (prefers-reduced-motion:no-preference){body.reading .rdbox .rddock,body.reading .rdbox .rdfloat,body.reading .rdbox .rdtools,body.reading .rdbox .rdgrp,body.reading .rdbox [data-rmore],body.reading .rdbox .rdmore{transition:opacity .45s var(--lux),transform .45s var(--lux)}}
+body.reading:not(.rdtools) :is(.rddock,.rdfloat,.rdbox .rdgrp,.rdbox [data-rmore],.rdbox .rdmore,.rdbox [data-rmargin]){opacity:0!important;pointer-events:none!important;transform:translateY(8px)}
+body.reading.rdtools .rddock{animation:luxIn .5s var(--lux) both}
+.uacts{display:none!important}
+/* barra de versículos seleccionados */
+.ubar{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 80px);transform:translate(-50%,14px);opacity:0;z-index:74;display:flex;gap:6px;align-items:center;max-width:calc(100vw - 20px);overflow-x:auto;padding:8px;border-radius:999px;
+  background:rgba(20,22,26,.72);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);transition:opacity .45s var(--lux),transform .45s var(--lux);scrollbar-width:none}
+.ubar.on{opacity:1;transform:translate(-50%,0)}
+.ubar button{flex:0 0 auto;font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 13px;cursor:pointer;white-space:nowrap;transition:background .35s var(--lux),transform .35s var(--lux)}
+.ubar button:hover{background:rgba(255,255,255,.18)}.ubar button:active{transform:scale(.95)}
+.ubn{flex:0 0 auto;color:rgba(255,255,255,.7);font-size:12px;padding:0 6px 0 8px;white-space:nowrap}
+.bdw{display:flex;flex-wrap:wrap;gap:6px;max-height:40vh;overflow:auto}
+::highlight(lpsel){background:rgba(228,244,122,.45);color:inherit}
+@media (pointer:coarse){.rdbox .bibtext{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+/* tablero */
+.dash{display:flex;flex-direction:column;gap:14px;animation:luxIn .8s var(--lux) both}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dcard,.dsec{position:relative;border-radius:24px;padding:18px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.dtop h3,.dsec h3{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:.01em}
+.dedit{font:inherit;font-size:12px;background:none;border:0;color:inherit;opacity:.6;cursor:pointer}
+.dval{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;letter-spacing:.01em}
+.dsub{font-size:12.5px;opacity:.7}
+.dbar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.dbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.6),#E4F47A);transition:width 1.2s var(--lux)}
+html[data-app="light"] .dbar{background:rgba(0,0,0,.08)}
+.dspark{width:100%;height:28px;opacity:.55;margin-top:2px}
+.dupd{display:flex;gap:8px;margin-top:6px}.dupd input{flex:1;min-width:0;min-height:44px;border-radius:999px;padding:0 14px;border:1px solid var(--gl-bd);background:var(--gl-bg);color:inherit;font:inherit}
+.dupd .btnlime{width:auto;min-height:44px;padding:0 16px;font-size:13px}
+.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}.dtbl th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;padding:6px 8px;border-bottom:1px solid var(--gl-bd)}
+.dtbl td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}.dtbl tr[data-oropen]{cursor:pointer;transition:background .3s}.dtbl tr[data-oropen]:hover{background:rgba(255,255,255,.05)}
+.tblwrap{overflow-x:auto}
+.odot{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}.odot.no{background:#d9534f}.odot.ok{background:#3fae6a}
+.donbox textarea{width:100%;background:#f4f4f2;color:#16181D;border:1px solid #d9d9d4;border-radius:12px;padding:10px;font:inherit}.donbox input[type=date]{background:#f4f4f2;color:#16181D;border:1px solid #d9d9d4;border-radius:12px;padding:10px;font:inherit}
+/* coach: acciones y micrófono */
+.coachact{display:flex;flex-direction:column;gap:8px;align-items:stretch}.coachact .btnlime{width:100%;min-height:44px;font-size:14px;text-align:left;padding:10px 16px;border-radius:16px}
+.micbtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gl-ink,#fff);background:var(--gl-bg);border:1px solid var(--gl-bd);box-shadow:var(--gl-hi);transition:transform .35s var(--lux),background .35s}
+.micbtn.on{background:#d9534f;color:#fff;animation:micp 1.2s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 8px rgba(217,83,79,.25)}}
+/* cuaderno */
+.cuhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.cucard{text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh);transition:transform .45s var(--lux),background .45s var(--lux)}
+.cucard:hover{transform:translateY(-2px);background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+.cucard b{font-family:var(--display);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1}.cucard span{font-size:13px;opacity:.75;line-height:1.45}.cucard small{font-size:11.5px;opacity:.55;margin-top:auto}
+.cuic{font-size:22px;opacity:1!important}
+.cunotes{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}.cunotes li{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:8px}.cunotes small{opacity:.55;font-size:11.5px;text-transform:capitalize}
+/* Biblioteca por tipos */
+.stkinds{display:flex;flex-direction:column;gap:2px}
+.watch{margin-top:12px;display:flex;flex-direction:column;gap:6px}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -3047,7 +3107,7 @@ function toolsHTML(kind){
 function applyRD(kind){const b=boxOf(kind);if(!b)return;if(RD.tool==="hl")RD.tool="none";b.dataset.theme=RD.theme;b.dataset.font=RD.font;b.dataset.tool=RD.tool;b.style.setProperty("--rd-bri",RD.bri/100);b.style.setProperty("--rd-size",RD.size+"px");
   b.querySelector(".rdtools").innerHTML=toolsHTML(kind);b.classList.toggle("wide",b.clientWidth>=600||!!RD.margin);requestAnimationFrame(()=>redrawInk(kind))}
 function unitHTML(kind,k,inner,ann,extra){const c=ann.hl&&ann.hl[k],n=ann.nt&&ann.nt[k];
-  let h='<p class="u'+(c?' c'+c:'')+(RD.sel[kind]===k?' sel':'')+(extra||'')+'" data-k="'+k+'">'+inner+(n?'<span class="nmark" aria-label="tiene nota">✎</span>':'')+'</p>';
+  let h='<p class="u'+(c?' c'+c:'')+(uIsSel(kind,k)?' sel':'')+(extra||'')+'" data-k="'+k+'">'+inner+(n?'<span class="nmark" aria-label="tiene nota">✎</span>':'')+'</p>';
   if(RD.edit[kind]===k)h+='<div class="nedit"><textarea data-nk="'+k+'" placeholder="Tu nota al margen…" aria-label="Nota">'+esc(n||"")+'</textarea><div class="row-actions"><button class="rbtn" data-nsave="'+k+'">Guardar nota</button>'+(n?'<button class="rbtn" data-ndel="'+k+'">Borrar</button>':'')+'<button class="rbtn" data-ncancel="1">Cancelar</button></div></div>';
   else if(n)h+='<button class="inote" data-nopen="'+k+'">'+esc(n)+'</button>';
   if(RD.sel[kind]===k&&RD.edit[kind]!==k&&(RD.tool==="none"||!RD.tool))h+='<div class="uacts"><button class="rbtn" data-ushare="'+k+'">Compartir</button><button class="rbtn" data-ubrain="'+k+'">Guardar en mi cerebro</button></div>';
@@ -3094,7 +3154,7 @@ document.addEventListener("click",e=>{
   if(t.classList.contains("u")){const k=d.k,ann=getDoc(ap);
     if(RD.tool==="hl"){ann.hl=ann.hl||{};if(+ann.hl[k]===RD.color)delete ann.hl[k];else ann.hl[k]=RD.color;savePlan(ap);rerender(kind)}
     else if(RD.tool==="note"){RD.edit[kind]=k;rerender(kind);focusNote(kind)}
-    else{RD.sel[kind]=RD.sel[kind]===k?null:k;rerender(kind);agentHint()}}
+    else{uSelToggle(kind,k)}}
 });
 /* ---- búsqueda ---- */
 function renderSearch(kind){const el=boxOf(kind).querySelector(".rdsearch");el.hidden=!RD.search[kind];if(el.hidden)return;
@@ -5091,7 +5151,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v52";
+const APP_V="eagle-v53";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -5815,13 +5875,13 @@ function ckParts(){const d=new Date();let h=d.getHours(),ap="";if(!ck24()){ap=h<
 function ckTimerParts(){const T=CK.timer;let s=Math.max(0,Math.round(((T.paused?T.left:T.end-Date.now()))/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
   return h?{h:String(h),m:String(m).padStart(2,"0"),ap:"H",sub:String(sec).padStart(2,"0")}:{h:String(m).padStart(2,"0"),m:String(sec).padStart(2,"0"),ap:""}}
 icParts=ckParts;
-icShow=function(mode,manual){let c=document.getElementById("eagleClock");if(mode)CK.mode=mode;if(CK.mode==="timer"&&!CK.timer)CK.mode="clock";
+icShow=function(mode,manual){let c=document.getElementById("eagleClock");if(manual)CK.mo=true;if(mode)CK.mode=mode;if(CK.mode==="timer"&&!CK.timer)CK.mode="clock";
   if(!c){c=document.createElement("div");c.id="eagleClock";c.setAttribute("role","dialog");c.setAttribute("aria-label","Reloj");c.tabIndex=0;
     c.innerHTML='<div class="icdate" id="icD"></div><div class="icmode" id="icMode"></div><div class="flip" id="icH"><span></span><em class="ampm" id="icAP"></em></div><div class="flip" id="icM"><span></span></div><div class="ichint" id="icHint">Toca para opciones · doble toque para volver</div>';
     document.body.appendChild(c);try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>c._wl=l).catch(()=>{})}catch(e){}
-    let lt=0;c.addEventListener("pointerdown",e=>{if(e.target.closest(".icbar,.icsheet,.icring"))return;const n=Date.now();if(n-lt<380){ckClose();return}lt=n;CK.ctl=!CK.ctl;ckRender()});c.focus()}
+    let lt=0;c.addEventListener("pointerdown",e=>{if(e.target.closest(".icbar,.icsheet,.icring"))return;if(!CK.mo&&!CK.ring&&CK.mode!=="timer"){e.preventDefault();ckClose();return}const n=Date.now();if(n-lt<380){ckClose();return}lt=n;CK.ctl=!CK.ctl;ckRender()});c.focus()}
   CK.ctl=!!manual;ckRender()};
-function ckClose(){const c=document.getElementById("eagleClock");if(!c)return;if(CK.ring)return;try{c._wl&&c._wl.release()}catch(_){}c.remove();CK.sheet=null;CK.ctl=false;idleBump()}
+function ckClose(){const c=document.getElementById("eagleClock");if(!c)return;if(CK.ring)return;CK.mo=false;try{c._wl&&c._wl.release()}catch(_){}c.remove();CK.sheet=null;CK.ctl=false;idleBump()}
 function ckSet(id,v){const f=document.getElementById(id);if(!f)return;const s=f.querySelector("span");if(s.textContent!==v){if(s.textContent){f.classList.remove("go");void f.offsetWidth;f.classList.add("go");setTimeout(()=>s.textContent=v,270)}else s.textContent=v}}
 function ckRender(){const c=document.getElementById("eagleClock");if(!c)return;const p=CK.mode==="timer"&&CK.timer?ckTimerParts():ckParts();
   ckSet("icH",p.h);ckSet("icM",p.m);document.getElementById("icAP").textContent=p.ap==="H"?"h":p.ap;
@@ -6449,7 +6509,9 @@ function resHTML(){if(RES.list===null){if(!RES.busy)resLoad().then(renderAdmin);
     '<label class="lbl lbl2">Institución titular de los derechos<input class="ain" id="rsHolder" value="'+esc(e.rights_holder||"")+'" placeholder="Ej. Christian Men\'s Network / Editorial Vida"></label>'+
     '<label class="lbl lbl2">Contacto de la institución<input class="ain" id="rsContact" value="'+esc(e.rights_contact||"")+'" placeholder="correo o teléfono"></label>'+
     '<label class="lbl lbl2">Notas del trámite (solo tú)<input class="ain" id="rsNote" value="'+esc(e.rights_note||"")+'" placeholder="Ej. carta enviada el 15/12"></label>'+
+    '<label class="lbl lbl2">Tipo de recurso'+sel("rsKind",e.kind||"libro",{libro:"Libro",workbook:"Workbook",comic:"Historieta (cómic)",pelicula:"Workbook de película"})+'</label>'+
     '<label class="lbl lbl2">Forma de acceso'+sel("rsMode",e.access_mode||"loan",MD_LBL)+'</label>'+
+    '<label class="lbl lbl2" style="grid-column:1/-1">Enlaces para ver la película (uno por línea: Plataforma | enlace | idioma)<textarea class="ain" id="rsWatch" rows="3" placeholder="Apple TV | https://tv.apple.com/... | Español&#10;Prime Video | https://www.primevideo.com/... | Inglés&#10;Pure Flix | https://www.pureflix.com/...">'+esc((Array.isArray(e.watch_links)?e.watch_links:[]).map(l=>[l.name,l.url,l.lang].filter(Boolean).join(" | ")).join("\n"))+'</textarea></label>'+
     '<label class="lbl lbl2">Ejemplares para préstamo (1–10)<input class="ain" id="rsCopies" type="number" min="1" max="10" value="'+esc(Math.min(10,e.copies||10))+'"></label>'+
     '<label class="lbl lbl2">Días de cada préstamo<input class="ain" id="rsDays" type="number" min="1" max="60" value="'+esc(e.loan_days||14)+'"></label>'+
     '<label class="lbl lbl2">Precio de venta en centavos (solo si el titular autoriza vender)<input class="ain" id="rsPrice" type="number" min="0" value="'+esc(e.price_cents||0)+'"></label>'+
@@ -6476,7 +6538,8 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-rs
     if(mode==="sale"&&price<300){msg.textContent="Para vender, el precio mínimo es 300 centavos.";return}
     const row={rights_status:st,rights_holder:g("rsHolder").trim()||null,rights_contact:g("rsContact").trim()||null,rights_note:g("rsNote").trim(),access_mode:mode,copies:Math.max(1,Math.min(10,parseInt(g("rsCopies"),10)||10)),loan_days:Math.max(1,Math.min(60,parseInt(g("rsDays"),10)||14)),price_cents:price,
       donate_on:!!(document.getElementById("rsDon")||{}).checked,donate_currency:"USD",donate_link:g("rsLink").trim()||null,donate_note:g("rsDonNote").trim()||null,
-      visibility:st==="authorized"?"public":"private"};
+      visibility:st==="authorized"?"public":"private",kind:g("rsKind")||"libro",
+      watch_links:g("rsWatch").split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(a=>a.some(x=>/^https:\/\//.test(x))).map(a=>{const url=a.find(x=>/^https:\/\//.test(x)),rest=a.filter(x=>x!==url);return{name:rest[0]||"Ver",url,lang:rest[1]||""}}).slice(0,8)};
     if(row.donate_link&&!/^https:\/\//.test(row.donate_link)){msg.textContent="El enlace de pago debe empezar con https://";return}
     msg.textContent="Guardando…";const r=await sb.from("store_books").update(row).eq("id",e.id);if(r.error){msg.textContent="No se pudo guardar: "+errMsg(r.error);return}
     const want=g("rsViewers").split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)),had=(RES.viewers[e.id]||[]).map(x=>x.toLowerCase());
@@ -6497,6 +6560,238 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-rs
     const kill=ev=>{ev.stopImmediatePropagation();ev.preventDefault()};b.addEventListener("click",kill,{capture:true,once:true});setTimeout(()=>{b.removeEventListener("click",kill,{capture:true});moved=false},350)}};
   addEventListener("pointerup",end);addEventListener("pointercancel",end);
   addEventListener("resize",()=>{if(b.style.top){const r=b.getBoundingClientRect();place(r.left,r.top)}})})();
+
+/* =====================================================================
+   v53 · observaciones de José (Notas → Observaciones)
+   ===================================================================== */
+
+/* ---------- datos compartidos: metas y oración ---------- */
+const MT_PATH="metas/main",OR_PATH="oracion/main";
+{const _df=defaults;defaults=function(path){if(path===MT_PATH)return{reach:{label:"Personas en Instagram",target:10000,unit:"seguidores",log:[]},fin:{label:"Ingresos",min:10000,target:25000,unit:"US$",log:[]}};
+  if(path===OR_PATH)return{items:[]};return _df.apply(this,arguments)}}
+function mtDoc(){const d=getDoc(MT_PATH);d.reach=d.reach||{label:"Personas en Instagram",target:10000,unit:"seguidores",log:[]};d.fin=d.fin||{label:"Ingresos",min:10000,target:25000,unit:"US$",log:[]};d.reach.log=d.reach.log||[];d.fin.log=d.fin.log||[];return d}
+function orDoc(){const d=getDoc(OR_PATH);if(!Array.isArray(d.items))d.items=[];return d}
+function mtLast(g){const l=g.log||[];return l.length?l[l.length-1]:null}
+function mtSet(key,val){const d=mtDoc(),g=d[key],t=todayStr(),v=Math.max(0,+val||0),i=g.log.findIndex(x=>x.d===t);if(i>=0)g.log[i].v=v;else g.log.push({d:t,v});g.log.sort((a,b)=>a.d<b.d?-1:1);if(g.log.length>400)g.log=g.log.slice(-400);savePlan(MT_PATH)}
+function mtCard(key){const g=mtDoc()[key],last=mtLast(g),v=last?last.v:0,prev=g.log.length>1?g.log[g.log.length-2].v:null,pct=g.target?Math.min(100,v/g.target*100):0,stale=!last||last.d!==todayStr();
+  const money=g.unit==="US$",val=money?"US$ "+fmtN(v):fmtN(v),tgt=money?(g.min?"US$ "+fmtN(g.min)+"–"+fmtN(g.target):"US$ "+fmtN(g.target)):fmtN(g.target)+" "+esc(g.unit);
+  const series=g.log.slice(-30).map(x=>x.v),mx=Math.max(1,...series,g.target*0.05);
+  const spark=series.length>1?'<svg class="dspark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="'+series.map((y,i)=>(i/(series.length-1)*100).toFixed(1)+","+(27-y/mx*25).toFixed(1)).join(" ")+'"/></svg>':'';
+  return'<article class="dcard" data-mt="'+key+'"><div class="dtop"><span class="lbl">'+esc(g.label)+'</span><button class="dedit" data-mtedit="'+key+'" aria-label="Editar meta">Editar</button></div>'+
+   '<b class="dval">'+val+'</b><span class="dsub">de '+tgt+(prev!=null&&last?' · '+(v-prev>=0?'+':'')+fmtN(v-prev)+' desde la última vez':'')+'</span>'+
+   '<div class="dbar"><i style="width:'+pct.toFixed(1)+'%"></i></div><span class="dsub">'+pct.toFixed(1)+'% de la meta'+(last?' · actualizado '+(last.d===todayStr()?'hoy':fmtDate(new Date(last.d+"T12:00:00"),{day:"numeric",month:"short"})):'')+'</span>'+spark+
+   (stale?'<form class="dupd" data-mtupd="'+key+'"><input type="number" min="0" step="1" inputmode="numeric" placeholder="'+(key==="reach"?"Seguidores hoy":"Total de ingresos hoy")+'" aria-label="Valor de hoy"><button class="btnlime" type="submit">Actualizar hoy</button></form>':'')+'</article>'}
+function orTable(){const it=orDoc().items,open=it.filter(x=>!x.ans),done=it.filter(x=>x.ans);
+  const row=x=>'<tr data-oropen="'+x.id+'"><td>'+x.n+'</td><td>'+esc(fmtDate(new Date(x.d+"T12:00:00"),{day:"numeric",month:"short",year:"numeric"}))+'</td><td>'+esc(x.text)+'</td><td><span class="odot '+(x.ans?"ok":"no")+'" aria-label="'+(x.ans?"Contestada":"Pendiente")+'"></span></td></tr>';
+  return'<div class="dsec"><div class="dtop"><h3>Peticiones de oración</h3><button class="btng" data-oradd>+ Petición</button></div>'+
+   (it.length?'<div class="tblwrap"><table class="dtbl"><thead><tr><th>N°</th><th>Fecha</th><th>Petición</th><th>Estado</th></tr></thead><tbody>'+it.slice().sort((a,b)=>b.n-a.n).map(row).join("")+'</tbody></table></div>':'<p class="dsub">Escribe tu primera petición. Cuando Dios responda, márcala como contestada.</p>')+
+   (done.length?'<h3 style="margin-top:14px">Oraciones contestadas</h3><div class="tblwrap"><table class="dtbl"><thead><tr><th>N°</th><th>Petición</th><th>Respuesta</th><th>Fecha</th></tr></thead><tbody>'+done.slice().sort((a,b)=>(b.ansD||"")<(a.ansD||"")?-1:1).map(x=>'<tr data-oropen="'+x.id+'"><td>'+x.n+'</td><td>'+esc(x.text)+'</td><td>'+esc(x.ansText||"—")+'</td><td>'+esc(x.ansD?fmtDate(new Date(x.ansD+"T12:00:00"),{day:"numeric",month:"short",year:"numeric"}):"")+'</td></tr>').join("")+'</tbody></table></div>':'')+
+   '<p class="dsub">'+open.length+' pendientes · '+done.length+' contestadas</p></div>'}
+function goalsTable(){const v=getDoc(VISION),cats=(v.cats||[]).filter(c=>c&&c.name),mi=Math.min(2,Math.max(0,Math.floor(todayIdx()/30)));if(!cats.length)return'';
+  return'<div class="dsec"><h3>Detalle de mis metas · mes '+(mi+1)+' de 3</h3>'+(v.meta?'<p class="dsub">Meta de 90 días: <b>'+esc(v.meta)+'</b></p>':'')+'<div class="tblwrap"><table class="dtbl"><thead><tr><th>Área</th><th>Resultado a 90 días</th><th>Meta de este mes</th><th>Actividades</th></tr></thead><tbody>'+
+   cats.map((c,i)=>{const n=(ACTS||[]).filter(a=>a.cat===i||a.c===c.tono).length;return'<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.r90||"—")+'</td><td>'+esc((c.m&&c.m[mi])||"—")+'</td><td>'+(n||"—")+'</td></tr>'}).join("")+'</tbody></table></div></div>'}
+function renderDash(){let el=document.getElementById("hDash");const home=document.getElementById("viewHome");if(!home)return;
+  if(!el){el=document.createElement("section");el.id="hDash";el.className="dash";el.setAttribute("aria-label","Mi tablero");home.insertBefore(el,home.firstChild)}
+  watch(MT_PATH);watch(OR_PATH);watch(VISION);
+  el.innerHTML='<div class="dhead"><span class="eyebrow">Mi tablero</span><span class="dsub">'+esc(fmtDate(new Date(),{weekday:"long",day:"numeric",month:"long"}))+' · día '+Math.min(90,todayIdx()+1)+' de 90</span></div><div class="dgrid">'+mtCard("reach")+mtCard("fin")+'</div>'+orTable()+goalsTable()}
+{const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);try{renderDash()}catch(e){console.warn("dash",e)}}}
+{const _odc=onDocChange;onDocChange=function(path){_odc.apply(this,arguments);if((path===MT_PATH||path===OR_PATH||path===VISION)&&page==="home")try{renderDash()}catch(_){}if(path===OR_PATH&&page==="wb")try{renderCuaderno()}catch(_){}}}
+function orEdit(id){const x=id?orDoc().items.find(y=>y.id===id):null;let m=document.getElementById("orModal");if(m)m.remove();m=document.createElement("div");m.id="orModal";m.className="donmodal";
+  m.innerHTML='<div class="donbox" role="dialog" aria-modal="true" aria-labelledby="orT"><button class="donx" data-orx aria-label="Cerrar">×</button><span class="lbl">'+(x?'Petición N° '+x.n:'Nueva petición')+'</span><h3 id="orT">'+(x?'Mi petición':'Pido en oración')+'</h3>'+
+   '<label class="lbl">Petición<textarea id="orText" rows="3" maxlength="600">'+esc(x?x.text:"")+'</textarea></label>'+
+   '<label class="lbl">Fecha<input id="orDate" type="date" value="'+esc(x?x.d:todayStr())+'"></label>'+
+   (x?'<label class="lbl" style="flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="orAns"'+(x.ans?' checked':'')+'> Ya fue contestada</label><label class="lbl">¿Cómo respondió Dios?<textarea id="orAnsT" rows="3" maxlength="800">'+esc(x.ansText||"")+'</textarea></label><label class="lbl">Fecha de la respuesta<input id="orAnsD" type="date" value="'+esc(x.ansD||todayStr())+'"></label>':'')+
+   '<div class="row-actions"><button class="btnlime" data-orsave="'+(x?x.id:"")+'">Guardar</button>'+(x?'<button class="btng" data-ordel="'+x.id+'">Eliminar</button>':'')+'</div></div>';
+  document.body.appendChild(m);setTimeout(()=>{const t=m.querySelector("#orText");if(t)t.focus()},60)}
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-mtupd]");if(!f)return;e.preventDefault();const v=f.querySelector("input").value;if(v===""){f.querySelector("input").focus();return}mtSet(f.dataset.mtupd,v);toast2("Actualizado");renderDash()});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-mtedit],[data-oradd],[data-oropen],[data-orsave],[data-ordel],[data-orx],#orModal");if(!t)return;
+  if(t.id==="orModal"){if(e.target===t)t.remove();return}
+  if(t.dataset.orx!==undefined){document.getElementById("orModal")?.remove();return}
+  if(t.dataset.mtedit){const g=mtDoc()[t.dataset.mtedit];const lab=prompt("Nombre de la meta",g.label);if(lab===null)return;const tg=prompt(g.unit==="US$"?"Meta máxima en US$ (ej. 25000)":"Meta (ej. 10000)",g.target);if(tg===null)return;
+    if(g.unit==="US$"){const mn=prompt("Meta mínima en US$ (ej. 10000)",g.min||"");if(mn!==null)g.min=+mn||0}g.label=lab.trim()||g.label;g.target=+tg||g.target;savePlan(MT_PATH);renderDash();return}
+  if(t.dataset.oradd!==undefined){orEdit(null);return}
+  if(t.dataset.oropen){orEdit(t.dataset.oropen);return}
+  if(t.dataset.ordel){if(!confirm("¿Eliminar esta petición?"))return;const d=orDoc();d.items=d.items.filter(x=>x.id!==t.dataset.ordel);savePlan(OR_PATH);document.getElementById("orModal")?.remove();if(page==="home")renderDash();if(page==="wb")renderCuaderno();return}
+  if(t.dataset.orsave!==undefined){const txt=(document.getElementById("orText").value||"").trim();if(!txt){document.getElementById("orText").focus();return}const d=orDoc(),id=t.dataset.orsave;let x=id&&d.items.find(y=>y.id===id);
+    if(!x){x={id:newId(),n:(d.items.reduce((m,y)=>Math.max(m,y.n||0),0)+1),ans:false};d.items.push(x)}x.text=txt;x.d=document.getElementById("orDate").value||todayStr();
+    const a=document.getElementById("orAns");if(a){x.ans=a.checked;x.ansText=(document.getElementById("orAnsT").value||"").trim();x.ansD=x.ans?(document.getElementById("orAnsD").value||todayStr()):""}
+    savePlan(OR_PATH);document.getElementById("orModal")?.remove();toast2(x.ans?"¡Gloria a Dios! Respuesta guardada":"Petición guardada");if(page==="home")renderDash();if(page==="wb")renderCuaderno()}});
+
+/* ---------- el coach aplica el plan (sistema interconectado) ---------- */
+const COACH_APPLY=`
+
+TIENES ACCESO A LA APP DE LA PERSONA. Nunca digas que no puedes escribir ni actualizar su tracker, su Plan RPM o su tablero.
+- Si la persona pide aplicar, cargar, actualizar o rehacer su plan de 90 días (tracker de actividades, metas, Plan RPM de hoy y de la semana), confirma en una o dos frases qué vas a aplicar y escribe al final, en una línea sola: [[APLICAR_PLAN]]
+- Si solo pide armar o actualizar el Plan RPM de la semana, escribe al final: [[APLICAR_SEMANA]]
+- Si te da su número de seguidores de hoy, escribe al final: [[SEGUIDORES:numero]]  · si te da sus ingresos acumulados: [[INGRESOS:numero]]
+- Si te pide anotar una petición de oración, escribe al final: [[ORACION:texto de la petición]]
+La app pondrá un botón para que la persona confirme con un toque, y se reflejará en su tracker, su Plan RPM y su tablero.`;
+function dashCtx(){try{const m=mtDoc(),o=orDoc(),r=mtLast(m.reach),f=mtLast(m.fin);return"\n\nTABLERO DE LA PERSONA HOY: "+m.reach.label+": "+(r?r.v:"sin dato")+" de "+m.reach.target+". "+m.fin.label+": US$ "+(f?f.v:"sin dato")+" (meta US$ "+(m.fin.min||"")+"–"+m.fin.target+"). Peticiones de oración pendientes: "+o.items.filter(x=>!x.ans).length+"."}catch(e){return""}}
+{const _ask=askAI;askAI=async function(system,messages,maxTokens,mode){if(typeof system==="string"&&typeof COACH_INTERVIEW==="string"&&system.indexOf(COACH_INTERVIEW)===0&&mode!=="plan")system+=COACH_APPLY+dashCtx();return _ask.call(this,system,messages,maxTokens,mode)}}
+function coachScan(){const c=getDoc(CHAT_PATH),m=(c.msgs||[]).slice().reverse().find(x=>x.role==="assistant");if(!m||m._scanned)return;m._scanned=1;let t=String(m.content),acts=[];
+  t=t.replace(/\[\[APLICAR_PLAN\]\]/g,()=>{acts.push({k:"plan"});return""}).replace(/\[\[APLICAR_SEMANA\]\]/g,()=>{acts.push({k:"week"});return""})
+   .replace(/\[\[SEGUIDORES:\s*([\d.,]+)\]\]/g,(_,n)=>{acts.push({k:"reach",v:+n.replace(/[.,]/g,"")});return""}).replace(/\[\[INGRESOS:\s*([\d.,]+)\]\]/g,(_,n)=>{acts.push({k:"fin",v:+n.replace(/[.,]/g,"")});return""})
+   .replace(/\[\[ORACION:\s*([^\]]+)\]\]/g,(_,x)=>{acts.push({k:"pray",v:x.trim()});return""});
+  m.content=t.trim();if(acts.length)c.pending=acts;savePlan(CHAT_PATH)}
+const CA_LBL={plan:"Aplicar a mi app: tracker, metas y Plan RPM de hoy y de la semana",week:"Aplicar el Plan RPM de esta semana",reach:"Guardar seguidores de hoy en mi tablero",fin:"Guardar ingresos de hoy en mi tablero",pray:"Anotar esta petición de oración"};
+{const _rc=renderCoach;renderCoach=function(){try{coachScan()}catch(_){}_rc.apply(this,arguments);const c=getDoc(CHAT_PATH),log=document.getElementById("chatLog");if(!log||!c.pending||!c.pending.length)return;
+  const card=document.createElement("div");card.className="msg a coachact";card.innerHTML='<b>¿Lo aplico?</b>'+c.pending.map((a,i)=>'<button class="btnlime" data-coachact="'+i+'">'+esc(CA_LBL[a.k]+(a.k==="reach"||a.k==="fin"?" ("+fmtN(a.v)+")":a.k==="pray"?" · "+a.v.slice(0,60):""))+'</button>').join("")+'<button class="btng" data-coachact="x">No, gracias</button>';log.appendChild(card);log.scrollTop=log.scrollHeight}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-coachact]");if(!b)return;const c=getDoc(CHAT_PATH),i=b.dataset.coachact;if(i==="x"){c.pending=null;savePlan(CHAT_PATH);renderCoach();return}
+  const a=c.pending&&c.pending[+i];if(!a)return;b.disabled=true;b.textContent="Aplicando…";
+  try{if(a.k==="plan"){await generatePlan();const cc=getDoc(CHAT_PATH);if(!cc.plan)throw new Error("No se pudo armar el plan");await applyPlan(cc.plan,!cc.applied?startTodayPref:false);
+      cc.msgs.push({role:"assistant",content:"Listo ✓ Apliqué tu plan: actualicé tus actividades del tracker de 90 días, tus metas y tu Plan RPM de hoy y de esta semana. Ya lo ves en Inicio, Tracker y Plan RPM."})}
+    else if(a.k==="week"){const g=document.getElementById("wkGen");if(g){const sel=document.getElementById("wkSel");if(sel)sel.value=String(Math.min(12,Math.max(0,Math.floor(todayIdx()/7))));g.click()}c.msgs.push({role:"assistant",content:"Estoy armando tu Plan RPM de la semana. Revísalo abajo y toca «Aplicar esta semana»."})}
+    else if(a.k==="reach"||a.k==="fin"){mtSet(a.k,a.v);c.msgs.push({role:"assistant",content:"Listo ✓ Lo guardé en tu tablero de Inicio."})}
+    else if(a.k==="pray"){const d=orDoc();d.items.push({id:newId(),n:d.items.reduce((m,y)=>Math.max(m,y.n||0),0)+1,text:a.v.slice(0,600),d:todayStr(),ans:false});savePlan(OR_PATH);c.msgs.push({role:"assistant",content:"Listo ✓ Anoté tu petición en tu tabla de oración. Oro contigo."})}
+    c.pending=(c.pending||[]).filter((_,j)=>j!==+i);if(!c.pending.length)c.pending=null;savePlan(CHAT_PATH)}
+  catch(err){toast2("No se pudo aplicar: "+errMsg(err))}renderCoach()});
+
+/* ---------- micrófono: háblale al coach y al asistente ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micAttach(id){const ta=document.getElementById(id);if(!ta||!SR||ta.dataset.mic)return;ta.dataset.mic="1";const b=document.createElement("button");b.type="button";b.className="micbtn";b.setAttribute("aria-label","Hablar en vez de escribir");b.title="Hablar";
+  b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';ta.insertAdjacentElement("afterend",b);
+  let rec=null;b.addEventListener("click",()=>{if(rec){rec.stop();return}rec=new SR();rec.lang=LANG==="en"?"en-US":LANG==="pt"?"pt-BR":"es-PE";rec.interimResults=true;rec.continuous=true;const base=ta.value?ta.value.replace(/\s*$/," "):"";
+    rec.onresult=ev=>{let t="";for(const r of ev.results)t+=r[0].transcript;ta.value=base+t;ta.dispatchEvent(new Event("input",{bubbles:true}))};rec.onend=()=>{rec=null;b.classList.remove("on")};rec.onerror=ev=>{toast2(ev.error==="not-allowed"?"Permite el micrófono para hablar":"No se pudo usar el micrófono");rec=null;b.classList.remove("on")};
+    try{rec.start();b.classList.add("on");try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}}catch(e){rec=null}})}
+setTimeout(()=>{micAttach("chatIn");micAttach("agentIn");micAttach("hCoachIn")},800);
+
+/* ---------- lectura: un solo botón verde (toque = herramientas · mantener 0,7 s = asistente) ---------- */
+(function(){const f=document.createElement("button");f.id="rdFab";f.type="button";f.className="rdfab";f.setAttribute("aria-label","Herramientas de lectura (mantén presionado para el asistente)");
+  f.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/></svg>';document.body.appendChild(f);
+  let t=null,held=false;f.addEventListener("pointerdown",()=>{held=false;clearTimeout(t);t=setTimeout(()=>{held=true;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}f.classList.add("ai");setTimeout(()=>f.classList.remove("ai"),600);toggleAgent(true)},700)});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>f.addEventListener(ev,()=>clearTimeout(t)));
+  f.addEventListener("click",e=>{if(held){held=false;return}document.body.classList.toggle("rdtools");f.setAttribute("aria-expanded",document.body.classList.contains("rdtools"))})})();
+{const _rs=readingSync;readingSync=function(){_rs.apply(this,arguments);if(!document.body.classList.contains("reading"))document.body.classList.remove("rdtools")}}
+
+/* ---------- selección de varios versículos o párrafos con un toque ---------- */
+RD.msel={bible:[],book:[]};
+function uIsSel(kind,k){return RD.sel[kind]===k||(RD.msel[kind]||[]).includes(k)}
+function uSelToggle(kind,k){const a=RD.msel[kind]||(RD.msel[kind]=[]),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);RD.sel[kind]=a.length?a[a.length-1]:null;rerender(kind);uBar(kind);try{agentHint()}catch(_){}}
+function uClear(kind){RD.msel[kind]=[];RD.sel[kind]=null;rerender(kind);uBar(kind)}
+function uSelInfo(kind){const ks=(RD.msel[kind]||[]).slice().sort((a,b)=>{const A=a.split(".").map(Number),B=b.split(".").map(Number);for(let i=0;i<3;i++)if((A[i]||0)!==(B[i]||0))return(A[i]||0)-(B[i]||0);return 0});
+  const infos=ks.map(k=>({k,i:unitInfo(kind,k)})).filter(x=>x.i);let ref="";
+  if(kind==="bible"&&ks.length){const [b,c]=ks[0].split(".").map(Number),vs=ks.map(k=>+k.split(".")[2]),same=ks.every(k=>k.split(".")[0]==b&&k.split(".")[1]==c);
+    ref=same?refName({b,c,v1:Math.min(...vs),v2:Math.max(...vs)>Math.min(...vs)?Math.max(...vs):undefined},bib.lang):infos.map(x=>x.i.ref.split(" · ")[0]).join("; ")}
+  else if(infos[0])ref=infos[0].i.ref;return{ks,text:infos.map(x=>(kind==="bible"?x.k.split(".")[2]+" ":"")+x.i.text).join(kind==="bible"?" ":"\n\n"),ref}}
+const BH=["genesis","exodus","leviticus","numbers","deuteronomy","joshua","judges","ruth","1_samuel","2_samuel","1_kings","2_kings","1_chronicles","2_chronicles","ezra","nehemiah","esther","job","psalms","proverbs","ecclesiastes","songs","isaiah","jeremiah","lamentations","ezekiel","daniel","hosea","joel","amos","obadiah","jonah","micah","nahum","habakkuk","zephaniah","haggai","zechariah","malachi","matthew","mark","luke","john","acts","romans","1_corinthians","2_corinthians","galatians","ephesians","philippians","colossians","1_thessalonians","2_thessalonians","1_timothy","2_timothy","titus","philemon","hebrews","james","1_peter","2_peter","1_john","2_john","3_john","jude","revelation"];
+function bhSlug(b){return BH[(b>=1&&b<=66)?b-1:b]||BH[0]}
+function uBar(kind){let bar=document.getElementById("uBar");const n=(RD.msel[kind]||[]).length;if(!n||RD.tool==="ink"){if(bar)bar.remove();return}
+  if(!bar){bar=document.createElement("div");bar.id="uBar";bar.className="ubar";bar.setAttribute("role","toolbar");document.body.appendChild(bar)}bar.dataset.kind=kind;
+  const bib=kind==="bible";bar.innerHTML='<span class="ubn">'+n+' '+(bib?(n>1?"versículos":"versículo"):(n>1?"párrafos":"párrafo"))+'</span>'+
+   '<button data-ux="copy">Copiar</button><button data-ux="share">Compartir</button><button data-ux="say">Escuchar</button><button data-ux="note">Nota</button><button data-ux="brain">Guardar</button>'+
+   (bib?'<button data-ux="strong">Concordancia Strong</button><button data-ux="dict">Diccionario bíblico</button><button data-ux="inter">Interlineal</button>':'')+
+   '<button data-ux="ask">Preguntar a la IA</button><button data-ux="clear" aria-label="Quitar selección">✕</button>';
+  requestAnimationFrame(()=>bar.classList.add("on"))}
+document.addEventListener("click",async e=>{const b=e.target.closest("#uBar [data-ux]");if(!b)return;const bar=document.getElementById("uBar"),kind=bar.dataset.kind,S=uSelInfo(kind),a=b.dataset.ux,first=S.ks[0];
+  if(a==="clear"){uClear(kind);return}
+  if(a==="copy"){await copyText(S.text+"\n— "+S.ref);toast2("Copiado");return}
+  if(a==="share"){openShare(S.text,S.ref);return}
+  if(a==="say"){speakText(S.text,narrLang(kind));return}
+  if(a==="note"){RD.edit[kind]=S.ks[S.ks.length-1];rerender(kind);focusNote(kind);return}
+  if(a==="brain"){watch(BR_PATH);brAddNote("“"+S.text+"”\n— "+S.ref+"\n#"+(kind==="bible"?"biblia":"lectura"),{src:S.ref});toast2("Guardado en tu cerebro");return}
+  if(a==="ask"){toggleAgent(true);const i=document.getElementById("agentIn");if(i){i.value="Explícame "+S.ref+": «"+S.text.slice(0,600)+"»";i.focus()}return}
+  const [bk,c,v]=first.split(".").map(Number),slug=bhSlug(bk);
+  if(a==="strong"){window.open("https://biblehub.com/text/"+slug+"/"+c+"-"+v+".htm","_blank","noopener");return}
+  if(a==="inter"){window.open("https://biblehub.com/interlinear/"+slug+"/"+c+"-"+v+".htm","_blank","noopener");return}
+  if(a==="dict"){const words=[...new Set(S.text.replace(/^\d+\s/,"").split(/[^\p{L}'’-]+/u).filter(w=>w.length>3))].slice(0,40);let m=document.getElementById("bdModal");if(m)m.remove();m=document.createElement("div");m.id="bdModal";m.className="donmodal";
+    m.innerHTML='<div class="donbox" role="dialog" aria-modal="true" aria-labelledby="bdT"><button class="donx" data-bdx aria-label="Cerrar">×</button><span class="lbl">Diccionario bíblico · '+esc(S.ref)+'</span><h3 id="bdT">Elige una palabra</h3><p>Se abre en los diccionarios bíblicos de Easton, ISBE y Strong (en inglés). Para profundizar en griego y hebreo usa «Concordancia Strong» o «Interlineal».</p><div class="bdw">'+words.map(w=>'<button class="chipf" data-bdw="'+esc(w)+'">'+esc(w)+'</button>').join("")+'</div><p class="status" id="bdMsg"></p></div>';document.body.appendChild(m);return}});
+document.addEventListener("click",async e=>{const m=document.getElementById("bdModal");if(!m)return;if(e.target===m||e.target.closest("[data-bdx]")){m.remove();return}const w=e.target.closest("[data-bdw]");if(!w)return;
+  let en=w.dataset.bdw.toLowerCase();const msg=document.getElementById("bdMsg");if(bib.lang!=="en"){msg.textContent="Buscando la palabra en inglés…";try{en=(await trText(en,bib.lang||"es","en")).toLowerCase().replace(/[^a-z\s-]/g,"").trim().split(/\s+/).pop()||en}catch(_){}}
+  window.open("https://biblehub.com/topical/"+en[0]+"/"+encodeURIComponent(en)+".htm","_blank","noopener");msg.textContent="Abierto: «"+en+"»"});
+
+/* ---------- selección sin que se cruce con el diccionario del iPhone ---------- */
+const HL_OK=!!(window.CSS&&CSS.highlights&&window.Highlight);
+LP.range=null;
+function lpPaint(r){LP.range=r;if(HL_OK){try{CSS.highlights.set("lpsel",new Highlight(r))}catch(_){}}}
+function lpClear(){LP.range=null;if(HL_OK)try{CSS.highlights.delete("lpsel")}catch(_){}}
+if(matchMedia("(pointer:coarse)").matches&&HL_OK){
+  document.addEventListener("pointerdown",e=>{if(!FEAT.select)return;const u=e.target.closest(".rdbox .bibtext .u");if(!u||RD.tool==="ink"){if(!e.target.closest("#selBar,#selSheet"))lpClear();return}
+    clearTimeout(LP.t);LP.x=e.clientX;LP.y=e.clientY;LP.fired=false;LP.t2=setTimeout(()=>{const r=wordRangeAt(LP.x,LP.y);if(!r)return;LP.fired=true;LP.a=r.cloneRange();try{getSelection().removeAllRanges()}catch(_){}lpPaint(r);try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}showSelBar()},FEAT.lpMs||700)},{capture:true,passive:true});
+  document.addEventListener("pointermove",e=>{if(LP.t2&&!LP.fired&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>12){clearTimeout(LP.t2);LP.t2=null}
+    if(LP.fired&&LP.a){const w=wordRangeAt(e.clientX,e.clientY);if(!w)return;const r=document.createRange();if(LP.a.compareBoundaryPoints(Range.START_TO_START,w)<=0){r.setStart(LP.a.startContainer,LP.a.startOffset);r.setEnd(w.endContainer,w.endOffset)}else{r.setStart(w.startContainer,w.startOffset);r.setEnd(LP.a.endContainer,LP.a.endOffset)}lpPaint(r);showSelBar()}},{capture:true,passive:true});
+  ["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(LP.t2);LP.t2=null;LP.a=null},{capture:true,passive:true}));
+  /* el toque largo propio reemplaza la selección del sistema: así no aparece el diccionario del iPhone */
+  const _sel=selInfo;selInfo=function(){if(LP.range){const r=LP.range,text=String(r.toString()).replace(/\s+/g," ").trim(),el=r.startContainer.parentElement,u=el&&el.closest(".u"),box=el&&el.closest(".rdbox"),kind=box?box.dataset.kind:"bible",k=u?(u.dataset.merged||u.dataset.k):null,info=k?unitInfo(kind,k):null;return{text,kind,k,ref:info?info.ref:"",ctx:info?info.text:"",lang:narrLang(kind)}}return _sel.apply(this,arguments)};
+  const _ssb=showSelBar;showSelBar=function(){if(!LP.range)return _ssb.apply(this,arguments);const real=window.getSelection;const r=LP.range;window.getSelection=()=>({rangeCount:1,getRangeAt:()=>r,toString:()=>r.toString(),isCollapsed:false,removeAllRanges(){},anchorNode:r.startContainer});try{_ssb.apply(this,arguments)}finally{window.getSelection=real}};
+}
+document.addEventListener("click",e=>{if(LP.range&&!e.target.closest("#selBar,#selSheet,.rdbox .bibtext"))lpClear()});
+
+/* ---------- traductor (todos los idiomas), diccionario más profundo y enlaces ---------- */
+Object.assign(LANG_N,{es:"Español",en:"Inglés",pt:"Portugués",fr:"Francés",it:"Italiano",de:"Alemán",nl:"Neerlandés",ru:"Ruso",uk:"Ucraniano",pl:"Polaco",ro:"Rumano",el:"Griego",he:"Hebreo",ar:"Árabe",tr:"Turco",fa:"Persa",hi:"Hindi",bn:"Bengalí",ur:"Urdu",zh:"Chino",ja:"Japonés",ko:"Coreano",vi:"Vietnamita",th:"Tailandés",id:"Indonesio",ms:"Malayo",tl:"Tagalo",sw:"Suajili",am:"Amárico",qu:"Quechua",ay:"Aimara",gn:"Guaraní",ca:"Catalán",eu:"Euskera",gl:"Gallego",sv:"Sueco",no:"Noruego",da:"Danés",fi:"Finés",cs:"Checo",hu:"Húngaro",la:"Latín"});
+{const _oss=openSelSheet;openSelSheet=async function(mode,I){await _oss.apply(this,arguments);const sh=document.getElementById("selSheet");if(!sh)return;
+  const gl=sh.querySelector("[data-ssgl]");if(gl)gl.textContent="Guardar en glosario";
+  if(mode==="tr"){const lab=sh.querySelector("label.ctx");const to=sh.querySelector("[data-trto]");if(to){const cur=to.value||"es";to.innerHTML=Object.keys(LANG_N).sort((a,b)=>LANG_N[a].localeCompare(LANG_N[b],"es")).map(l=>'<option value="'+l+'"'+(l===cur?' selected':'')+'>'+LANG_N[l]+'</option>').join("")}
+    if(lab&&!sh.querySelector("[data-trfrom]")){const f=document.createElement("label");f.className="ctx";f.innerHTML='Desde <select data-trfrom>'+Object.keys(LANG_N).sort((a,b)=>LANG_N[a].localeCompare(LANG_N[b],"es")).map(l=>'<option value="'+l+'"'+(l===I.lang?' selected':'')+'>'+LANG_N[l]+'</option>').join("")+'</select>';lab.insertAdjacentElement("beforebegin",f)}}
+  const row=sh.querySelector(".row-actions");if(row&&!row.querySelector("[data-gtr]")){const tl=(sh.querySelector("[data-trto]")||{}).value||(I.lang==="es"?"en":"es");
+    row.insertAdjacentHTML("beforeend",'<a class="btng" data-gtr target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&tl='+tl+'&text='+encodeURIComponent(I.text)+'&op=translate">Google Translate ↗</a>'+(I.lang==="en"||!/\s/.test(I.text.trim())?'<a class="btng" target="_blank" rel="noopener" href="https://www.merriam-webster.com/dictionary/'+encodeURIComponent(I.text.trim().toLowerCase())+'">Merriam-Webster ↗</a>':''))}}}
+document.addEventListener("change",e=>{if(!e.target.matches("#selSheet [data-trfrom]"))return;const sh=document.getElementById("selSheet");sh._I={...sh._I,lang:e.target.value};selSheetRun(sh)});
+const POS_ES={noun:"sustantivo",verb:"verbo",adjective:"adjetivo",adverb:"adverbio",pronoun:"pronombre",preposition:"preposición",conjunction:"conjunción",interjection:"interjección",determiner:"determinante",article:"artículo",numeral:"numeral",phrase:"frase",idiom:"modismo",proverb:"refrán","proper noun":"nombre propio",prefix:"prefijo",suffix:"sufijo",participle:"participio"};
+{const _dl=dictLookup;dictLookup=async function(text,lang){const w=String(text).trim().toLowerCase();if(/\s/.test(w))return _dl.apply(this,arguments);
+  try{if(lang==="en"){const r=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(w));if(!r.ok)throw 0;const j=await r.json();const out=[];const ph=(j[0]&&(j[0].phonetic||((j[0].phonetics||[]).find(p=>p.text)||{}).text))||"";if(ph)out.push(ph);
+      j.forEach(en=>(en.meanings||[]).forEach(m=>{out.push("\n— "+(POS_ES[m.partOfSpeech]||m.partOfSpeech).toUpperCase());(m.definitions||[]).slice(0,4).forEach((d,i)=>out.push((i+1)+". "+d.definition+(d.example?"\n   Ej.: "+d.example:"")));if(m.synonyms&&m.synonyms.length)out.push("   Sinónimos: "+m.synonyms.slice(0,8).join(", "))}));if(out.length)return out.join("\n").trim()}
+    const r=await fetch("https://en.wiktionary.org/api/rest_v1/page/definition/"+encodeURIComponent(w));if(!r.ok)throw 0;const j=await r.json(),arr=j[lang]||j[Object.keys(j)[0]]||[];const strip=h=>String(h||"").replace(/<[^>]+>/g,"").trim();const out=[];
+    arr.forEach(p=>{out.push("\n— "+(POS_ES[String(p.partOfSpeech).toLowerCase()]||p.partOfSpeech).toUpperCase());(p.definitions||[]).filter(d=>strip(d.definition)).slice(0,4).forEach((d,i)=>out.push((i+1)+". "+strip(d.definition)+((d.examples||[])[0]?"\n   Ej.: "+strip(d.examples[0]):"")))});
+    if(out.length)return out.join("\n").trim()}catch(_){}return _dl.apply(this,arguments)}}
+{const _dk=dictLinks;dictLinks=function(t,lang){const w=encodeURIComponent(String(t).trim().toLowerCase());const L=[["Merriam-Webster","https://www.merriam-webster.com/dictionary/"+w]];if(lang==="es")L.unshift(["RAE","https://dle.rae.es/"+w]);if(lang==="pt")L.unshift(["Priberam","https://dicionario.priberam.org/"+w]);L.push(["Google Translate","https://translate.google.com/?sl=auto&tl="+(lang==="es"?"en":"es")+"&text="+w+"&op=translate"]);return L}}
+/* glosario por idioma */
+GL.lang=GL.lang||"";
+{const _rg=renderGloss;renderGloss=function(){const d=glDoc(),all=d.words;const langs=[...new Set(all.map(x=>x.lang||"es"))];if(GL.lang&&!langs.includes(GL.lang))GL.lang="";if(GL.lang)d.words=all.filter(x=>(x.lang||"es")===GL.lang);
+  try{_rg.apply(this,arguments)}finally{d.words=all}const el=document.getElementById("glossBody");if(!el||langs.length<1)return;let bar=el.querySelector(".gllangs");if(!bar){bar=document.createElement("div");bar.className="chips gllangs";el.insertBefore(bar,el.firstChild)}
+  bar.innerHTML='<button class="chipf" data-gllang="" aria-pressed="'+!GL.lang+'">Todos los idiomas</button>'+langs.map(l=>'<button class="chipf" data-gllang="'+l+'" aria-pressed="'+(GL.lang===l)+'">'+esc(LANG_N[l]||l)+' · '+all.filter(x=>(x.lang||"es")===l).length+'</button>').join("")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gllang]");if(!b)return;GL.lang=b.dataset.gllang;renderGloss()});
+
+/* ---------- Cuaderno: como Notion, todo conectado ---------- */
+const CU_SECS=[["proy","Proyectos","🗂️","Cada proyecto con su objetivo, próximos pasos y fecha.",["# Proyecto","**Objetivo:** ","**Fecha límite:** ","[ ] Próximo paso"]],
+  ["ideas","Ideas","💡","Todo lo que se te ocurre, para no perderlo.",["Idea: "]],
+  ["memo","Versículos para memorizar","📖","Escribe el versículo y repásalo hasta saberlo de memoria.",["> Versículo","Referencia: ","[ ] Lo sé de memoria"]],
+  ["obs","Observaciones de la app","🛠️","Lo que mejorarías de The Eagle Life. Envíalo y llega directo al desarrollador.",["Obs #001: "]],
+  ["coment","Comentarios de libros y Biblia","✍️","Tus reflexiones sobre lo que lees.",["Libro o pasaje: ","Lo que aprendí: "]]];
+function cuPage(key){const d=ntDoc();let p=d.pages.find(x=>x.cu===key);if(!p){const S=CU_SECS.find(x=>x[0]===key);p=ntNew(null);p.cu=key;p.t=S[1];p.icon=S[2];p.blocks=S[4].map(x=>/^\[ \] /.test(x)?{id:newId(),k:"todo",x:x.slice(4),c:false}:/^> /.test(x)?{id:newId(),k:"quote",x:x.slice(2)}:/^# /.test(x)?{id:newId(),k:"h2",x:x.slice(2)}:{id:newId(),k:"p",x});savePlan(NT_PATH)}return p}
+function cuReadNotes(){const out=[];Object.keys(docs).filter(k=>/^lectura\//.test(k)).forEach(k=>{const d=docs[k];Object.entries(d.nt||{}).forEach(([u,t])=>{if(t&&String(t).trim())out.push({src:k.replace(/^lectura\//,""),u,t})})});return out}
+function renderCuaderno(){const el=document.getElementById("wbBody");if(!el)return;watch(NT_PATH);watch(OR_PATH);watch(WB_PATH);const d=ntDoc(),wb=wbDoc().books||[],o=orDoc().items;
+  const cnt=key=>{const p=d.pages.find(x=>x.cu===key);return p?Math.max(0,(p.blocks||[]).filter(b=>String(b.x||"").trim()).length):0};
+  let h='<div class="cuhead"><p class="sub" style="margin:0">Tu cuaderno conecta tus proyectos, ideas, oración y lecturas con el resto de la app.</p><div class="row-actions"><button class="btng" data-cuexport>Exportar a Notion</button></div></div><div class="cugrid">';
+  CU_SECS.forEach(([k,t,ic,desc])=>{h+='<button class="cucard" data-cu="'+k+'"><span class="cuic" aria-hidden="true">'+ic+'</span><b>'+esc(t)+'</b><span>'+esc(desc)+'</span><small>'+(cnt(k)?cnt(k)+' entradas':'Empezar')+'</small></button>'});
+  h+='<button class="cucard" data-cu="ora"><span class="cuic" aria-hidden="true">🙏</span><b>Oración</b><span>Pedidos y respuestas. Se ven también en tu tablero de Inicio.</span><small>'+o.filter(x=>!x.ans).length+' pendientes · '+o.filter(x=>x.ans).length+' contestadas</small></button></div>';
+  if(CU.view==="ora")h+='<section class="panel">'+orTable()+'</section>';
+  if(CU.view==="obs")h+='<section class="panel"><h3>Enviar una observación al desarrollador</h3><textarea id="cuObs" rows="4" maxlength="8000" placeholder="Ej. En la Biblia, el botón de cerrar a veces no responde…"></textarea><div class="row-actions"><button class="btnlime" data-cuobs>Enviar</button><button class="btng" data-cuopen="obs">Abrir mi página de observaciones</button></div><p class="status" id="cuObsMsg"></p></section>';
+  if(CU.view==="coment"){const ns=cuReadNotes();h+='<section class="panel"><h3>Tus notas al margen en la Biblia y los libros</h3>'+(ns.length?'<ul class="cunotes">'+ns.slice(0,80).map(n=>'<li><small>'+esc(n.src.replace(/-/g," "))+' · '+esc(n.u)+'</small>'+esc(n.t)+'</li>').join("")+'</ul>':'<p class="note" style="text-align:left">Cuando escribas notas al margen mientras lees, aparecen aquí.</p>')+'<div class="row-actions"><button class="btng" data-cuopen="coment">Abrir mi página de comentarios</button></div></section>'}
+  h+='<section class="panel"><h3>Mis workbooks</h3>'+(wb.length?'<div class="pgrid">'+wb.map(b=>'<button class="pcard" data-wbopen="'+b.id+'"><span class="pt">'+esc(b.t)+'</span><span class="pa">'+(b.pages||[]).length+' páginas</span></button>').join("")+'</div>':'<p class="note" style="text-align:left">Los workbooks interactivos de tus cursos aparecen aquí.</p>')+'</section>';
+  el.innerHTML=h}
+const CU={view:null};
+{const _rw=renderWb;renderWb=function(){const b=WB.cur&&wbBook(WB.cur);if(!b||CU.hub){renderCuaderno();return}_rw.apply(this,arguments);const el=document.getElementById("wbBody");if(el&&!el.querySelector("[data-cuhub]"))el.insertAdjacentHTML("afterbegin",'<button class="btng" data-cuhub style="margin-bottom:10px">← Mi cuaderno</button>')}}
+{const pg=document.getElementById("pgWb");if(pg){const nb=pg.cloneNode(true);nb.textContent="Cuaderno";pg.replaceWith(nb);nb.addEventListener("click",()=>{CU.hub=true;CU.view=null;showPage("wb")})}}
+PG_TITLE.wb="Cuaderno";
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-cu],[data-cuopen],[data-cuobs],[data-cuhub],[data-cuexport],[data-wbopen]");if(!t)return;
+  if(t.dataset.wbopen){CU.hub=false;return}
+  if(t.dataset.cuhub!==undefined){CU.hub=true;renderCuaderno();return}
+  if(t.dataset.cu){const k=t.dataset.cu;if(k==="ora"||k==="obs"||k==="coment"){CU.view=CU.view===k?null:k;renderCuaderno();if(k==="obs"){const p=cuPage("obs")}return}const p=cuPage(k);NT.cur=p.id;showPage("notes");return}
+  if(t.dataset.cuopen){const p=cuPage(t.dataset.cuopen);NT.cur=p.id;showPage("notes");return}
+  if(t.dataset.cuobs!==undefined){const ta=document.getElementById("cuObs"),v=(ta.value||"").trim(),msg=document.getElementById("cuObsMsg");if(v.length<2){ta.focus();return}
+    const p=cuPage("obs");const n=(p.blocks||[]).filter(b=>/^Obs #/i.test(b.x||"")).length+1;p.blocks.push({id:newId(),k:"p",x:"Obs #"+String(n).padStart(3,"0")+" ("+todayStr()+"): "+v});p.up=Date.now();savePlan(NT_PATH);
+    if(sb&&user){const {error}=await sb.from("app_feedback").insert({user_id:user.id,body:v,screen:"cuaderno"});msg.textContent=error?"Guardada en tu cuaderno. No se pudo enviar al desarrollador: "+errMsg(error):"¡Gracias! Llegó al desarrollador y quedó en tu cuaderno."}else msg.textContent="Guardada en tu cuaderno.";ta.value="";return}
+  if(t.dataset.cuexport!==undefined){notionExport(ntDoc().pages.filter(p=>p.cu));return}},true);
+/* exportar a Notion (hasta conectar tu cuenta de Notion: copia en formato Notion y abre Notion) */
+function pageMd(p){return"# "+(p.icon?p.icon+" ":"")+(p.t||"Sin título")+"\n\n"+(p.blocks||[]).map(b=>{const x=b.x||"";return b.k==="h1"?"# "+x:b.k==="h2"?"## "+x:b.k==="h3"?"### "+x:b.k==="bul"?"- "+x:b.k==="num"?"1. "+x:b.k==="todo"?"- ["+(b.c?"x":" ")+"] "+x:b.k==="quote"?"> "+x:b.k==="divider"?"---":b.k==="callout"?"> 💡 "+x:x}).join("\n\n")}
+async function notionExport(pages){if(!pages.length){toast2("Aún no hay nada que exportar");return}const md=pages.map(pageMd).join("\n\n---\n\n");await copyText(md);toast2("Copiado. En Notion, crea una página y pega (Ctrl+V / ⌘V).");window.open("https://www.notion.so/","_blank","noopener")}
+{const _rn=renderNotes;renderNotes=function(){_rn.apply(this,arguments);const el=document.getElementById("notesBody");if(!el||el.querySelector("[data-ntnotion]"))return;const host=el.querySelector(".nthead,.ntbar,.row-actions");const b='<button class="btng" data-ntnotion>Exportar a Notion</button>';if(host)host.insertAdjacentHTML("beforeend",b);else el.insertAdjacentHTML("afterbegin",'<div class="row-actions" style="justify-content:flex-end">'+b+'</div>')}}
+document.addEventListener("click",e=>{if(!e.target.closest("[data-ntnotion]"))return;const p=NT.cur&&ntPage(NT.cur);const kids=p?ntDoc().pages.filter(x=>x.parent===p.id):[];notionExport(p?[p,...kids]:ntDoc().pages)});
+
+/* ---------- Biblioteca: Libros · Workbooks · Historietas · Películas ---------- */
+const LK=[["","Todo","Todos los recursos de la Biblioteca."],["libro","Libros","Lecturas para crecer en tu fe, tu familia y tu propósito."],["workbook","Workbooks","Cuadernos de trabajo interactivos para aplicar lo que aprendes."],["comic","Historietas","Historias ilustradas para leer en familia."],["pelicula","Películas","Workbooks para ver una película y conversarla, con enlace para verla en el idioma que elijas."]];
+ST.kind=ST.kind||"";
+{const _bk=renderStore;renderStore=function(){const all=ST.books;if(ST.kind&&!ST.view)ST.books=all.filter(b=>(b.kind||"libro")===ST.kind);try{_bk.apply(this,arguments)}finally{ST.books=all}
+  const home=document.getElementById("stHome");if(!home)return;let bar=document.getElementById("stKinds");if(!bar){bar=document.createElement("div");bar.id="stKinds";bar.className="stkinds";home.insertBefore(bar,home.firstChild)}
+  const cnt=k=>all.filter(b=>!k||(b.kind||"libro")===k).length,cur=LK.find(x=>x[0]===ST.kind)||LK[0];
+  bar.innerHTML='<div class="chips" role="tablist">'+LK.map(([k,n])=>'<button class="chipf" role="tab" data-stkind="'+k+'" aria-pressed="'+(ST.kind===k)+'">'+n+(k?' · '+cnt(k):'')+'</button>').join("")+'</div><p class="sub" style="margin:6px 0 0;text-align:left">'+esc(cur[2])+'</p>'}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-stkind]");if(!b)return;ST.kind=b.dataset.stkind;renderStore()});
+const WL_IC={apple:"Apple TV",prime:"Prime Video",pureflix:"Pure Flix",netflix:"Netflix",youtube:"YouTube",otro:"Ver"};
+{const _rd2=renderDetail;renderDetail=function(el,b){_rd2.apply(this,arguments);const links=Array.isArray(b.watch_links)?b.watch_links.filter(x=>x&&x.url):[];if(!links.length)return;const box=el.querySelector(".pdbuy");if(!box)return;
+  box.insertAdjacentHTML("beforeend",'<div class="watch"><span class="lbl">Ver la película</span><div class="row-actions">'+links.map(l=>'<a class="btng" target="_blank" rel="noopener" href="'+esc(l.url)+'">'+esc(l.name||WL_IC[l.k]||"Ver")+(l.lang?' · '+esc(l.lang):'')+' ↗</a>').join("")+'</div><p class="note" style="text-align:left">Elige el idioma o los subtítulos dentro de la plataforma.</p></div>')}}
+
+/* ---------- sin avisos de «sin internet» (concepto minimalista) ---------- */
+{const o=document.getElementById("offPanel");if(o){o.hidden=true;o.style.display="none"}}
+{const _ss=setStatus;setStatus=function(t){if(typeof t==="string"&&/sin internet|este celular|this phone|sem internet/i.test(t))t="Guardado";return _ss.apply(this,[t].concat([].slice.call(arguments,1)))}}
 
 applyLang();
 })();
