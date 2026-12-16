@@ -1582,6 +1582,9 @@ body:not(.bo) .plan.cur{border-color:rgba(255,255,255,.6)!important}
 }
 /* columna de notas: puntos cada 5 mm */
 .rdbox[data-tool="ink"] .rdmargin{background:radial-gradient(circle,color-mix(in srgb,var(--rd-ink,#888) 38%,transparent) 1px,transparent 1.4px) 0 0/5mm 5mm!important}
+.igrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.igrow .btnlime{width:auto;min-height:40px;padding:0 16px;font-size:13px}.igrow .btng{min-height:36px;font-size:12.5px}
+.igsteps{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:#2a2c31}
+.donbox input[type=password]{width:100%;background:#f4f4f2;color:#16181D;border:1px solid #d9d9d4;border-radius:12px;padding:12px;font:inherit}
 /* ===== v53 ===== */
 /* sin avisos ni interruptores de «sin internet» */
 .offsw,#bibOffSw,#offBar,#offPanel,.offnote{display:none!important}
@@ -5151,7 +5154,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v53";
+const APP_V="eagle-v54";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6792,6 +6795,31 @@ const WL_IC={apple:"Apple TV",prime:"Prime Video",pureflix:"Pure Flix",netflix:"
 /* ---------- sin avisos de «sin internet» (concepto minimalista) ---------- */
 {const o=document.getElementById("offPanel");if(o){o.hidden=true;o.style.display="none"}}
 {const _ss=setStatus;setStatus=function(t){if(typeof t==="string"&&/sin internet|este celular|this phone|sem internet/i.test(t))t="Guardado";return _ss.apply(this,[t].concat([].slice.call(arguments,1)))}}
+
+/* ---------- v54 · Instagram: seguidores reales en el tablero ---------- */
+const IG={st:null,busy:false,tried:false};
+async function igStatus(){if(!sb||!user)return null;try{const {data,error}=await sb.rpc("ig_status");if(error)throw error;IG.st=data||{connected:false}}catch(e){IG.st={connected:false,err:1}}return IG.st}
+async function igSync(manual){if(!sb||!user||IG.busy)return;IG.busy=true;try{const {data,error}=await sb.functions.invoke("instagram",{body:{action:"sync"}});if(error)throw error;if(data&&data.followers!=null){mtSet("reach",data.followers);const d=mtDoc();d.reach.ig=data.username||d.reach.ig;d.reach.syncAt=Date.now();savePlan(MT_PATH);if(manual)toast2("Instagram: "+fmtN(data.followers)+" seguidores")}}
+  catch(e){if(manual)toast2("No se pudo sincronizar: "+errMsg(e))}IG.busy=false;if(page==="home")renderDash()}
+{const _mc=mtCard;mtCard=function(key){let h=_mc.apply(this,arguments);if(key!=="reach")return h;const g=mtDoc().reach,c=IG.st&&IG.st.connected;
+  if(c){h=h.replace(/<form class="dupd"[\s\S]*?<\/form>/,'');h=h.replace('</article>','<div class="igrow"><span class="dsub">Sincronizado con Instagram'+(IG.st.username?' · @'+esc(IG.st.username):'')+(g.syncAt?' · '+fmtDate(new Date(g.syncAt),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):'')+'</span><button class="btng" data-igsync>'+(IG.busy?'Sincronizando…':'Sincronizar')+'</button></div></article>')}
+  else if(user)h=h.replace('</article>','<div class="igrow"><span class="dsub">Conecta tu Instagram para que se actualice solo cada día.</span><button class="btnlime" data-igconnect>Conectar Instagram</button></div></article>');return h}}
+{const _rd=renderDash;renderDash=function(){_rd.apply(this,arguments);if(!user||!sb)return;if(IG.st===null){igStatus().then(()=>{if(page==="home")_rd();const el=document.getElementById("hDash");if(el)renderDash()});return}
+  const g=mtDoc().reach;if(IG.st.connected&&!IG.tried&&(!g.syncAt||new Date(g.syncAt).toDateString()!==new Date().toDateString())){IG.tried=true;igSync(false)}}}
+function igModal(){let m=document.getElementById("igModal");if(m)m.remove();m=document.createElement("div");m.id="igModal";m.className="donmodal";
+  m.innerHTML='<div class="donbox" role="dialog" aria-modal="true" aria-labelledby="igT"><button class="donx" data-igx aria-label="Cerrar">×</button><span class="lbl">Tablero · seguidores reales</span><h3 id="igT">Conectar Instagram</h3>'+
+  '<ol class="igsteps"><li>En la app de Instagram: <b>Configuración → Tipo de cuenta → Cuenta profesional</b> (Creador o Empresa). Es gratis.</li><li>En <b>developers.facebook.com</b> → Mis apps → <b>Crear app</b> → tipo «Empresa». Agrega el producto <b>Instagram</b> → «Configuración de la API con inicio de sesión de Instagram».</li><li>En «Generar tokens de acceso», agrega tu cuenta de Instagram, inicia sesión y toca <b>Generar token</b>.</li><li>Copia el token y pégalo aquí. Se guarda cifrado en tu servidor: nadie más lo ve y se renueva solo.</li></ol>'+
+  '<label class="lbl">Token de acceso de Instagram<input id="igTok" type="password" autocomplete="off" spellcheck="false" placeholder="IGAA…"></label>'+
+  '<div class="row-actions"><button class="btnlime" data-igsave>Conectar</button></div><p class="status" id="igMsg"></p></div>';document.body.appendChild(m)}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-igconnect],[data-igsync],[data-igsave],[data-igx],#igModal");if(!t)return;
+  if(t.id==="igModal"){if(e.target===t)t.remove();return}if(t.dataset.igx!==undefined){document.getElementById("igModal")?.remove();return}
+  if(t.dataset.igconnect!==undefined){igModal();return}
+  if(t.dataset.igsync!==undefined){igSync(true);renderDash();return}
+  if(t.dataset.igsave!==undefined){const tok=(document.getElementById("igTok").value||"").trim(),msg=document.getElementById("igMsg");if(tok.length<40){msg.textContent="Pega el token completo.";return}
+    t.disabled=true;msg.textContent="Conectando…";try{const {data,error}=await sb.functions.invoke("instagram",{body:{action:"connect",token:tok}});if(error){let m=errMsg(error);try{const j=await error.context.json();m=j.error||m}catch(_){}throw new Error(m)}
+      document.getElementById("igTok").value="";IG.st={connected:true,username:data.username};if(data.followers!=null){mtSet("reach",data.followers);const d=mtDoc();d.reach.syncAt=Date.now();d.reach.label="Seguidores en Instagram";savePlan(MT_PATH)}
+      document.getElementById("igModal")?.remove();toast2("Instagram conectado: "+fmtN(data.followers||0)+" seguidores");renderDash()}
+    catch(err){msg.textContent="No se pudo conectar: "+(err.message||err)+(/not found|404|Failed to send/i.test(err.message||"")?" · ¿Ya desplegaste la función «instagram» en Supabase?":"");t.disabled=false}}});
 
 applyLang();
 })();
