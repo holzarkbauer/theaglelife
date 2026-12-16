@@ -1526,14 +1526,62 @@ h1{font-size:clamp(44px,8.5vw,72px)}
 .rdmargin{position:relative}
 canvas.mink{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 .rdbox[data-tool="ink"] canvas.mink{pointer-events:auto;touch-action:none;cursor:crosshair}
-.rdbox[data-tool="ink"] .rdmargin{background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--rd-line) 60%,transparent) 31px 32px)}
 @media (max-width:599px){.rdbox.wide .rdwrap{grid-template-columns:minmax(0,1fr) 34%;gap:10px}.rdbox.wide .rdmargin{padding-left:8px}}
 .donmodal{position:fixed;inset:0;z-index:120;background:rgba(10,12,16,.6);display:flex;align-items:flex-end;justify-content:center;padding:14px}
 .donbox{position:relative;width:min(460px,100%);background:#fff;color:#16181D;border-radius:22px;padding:22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px;margin-bottom:env(safe-area-inset-bottom)}
 .donbox h3{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
 .donbox p{margin:0;line-height:1.5;color:#2a2c31}.donbox .lbl{color:#6b6d72}.donbox input{background:#f4f4f2;color:#16181D;border:1px solid #d9d9d4}.donbox .chipf{color:#16181D;border-color:#c9c9c2;background:#fff}.donbox .chipf[aria-pressed="true"]{background:#16181D;color:#fff}.donx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;color:inherit;cursor:pointer}
-.donamts{display:flex;flex-wrap:wrap;gap:8px}.donbox input{width:100%}
+.donusd{display:flex;align-items:center;gap:8px;background:#f4f4f2;border:1px solid #d9d9d4;border-radius:14px;padding:0 14px}.donusd b{font-weight:600;color:#16181D}.donusd input{border:0!important;background:transparent!important;flex:1;min-height:52px;font-size:20px;outline:none}
 @media (min-width:700px){.donmodal{align-items:center}}
+/* ===== v52 · minimal + cristal: menos verde, botones de vidrio, transiciones suaves ===== */
+:root{--gl-bg:rgba(255,255,255,.075);--gl-bg2:rgba(255,255,255,.14);--gl-bd:rgba(255,255,255,.2);--gl-hi:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18);--gl-sh:0 10px 30px rgba(0,0,0,.28);--gl-ink:#fff;
+  --sel-bg:rgba(255,255,255,.92);--sel-ink:#111;--lux:cubic-bezier(.22,.8,.24,1)}
+html[data-app="light"]{--gl-bg:rgba(255,255,255,.55);--gl-bg2:rgba(255,255,255,.8);--gl-bd:rgba(20,22,26,.12);--gl-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.05);--gl-sh:0 8px 24px rgba(20,22,26,.08);--gl-ink:#16181d;--sel-bg:#16181d;--sel-ink:#fff}
+body:not(.bo) :is(.btng,.btnw,.iconbtn,.qbtn,.chipf,.chip,.schip,.seg button,.top .tab,.menu .nav .tab,.obopt,.spitem,.brtags .brtag){
+  background:var(--gl-bg);color:var(--gl-ink);border:1px solid var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  transition:transform .45s var(--lux),background-color .45s var(--lux),box-shadow .45s var(--lux),border-color .45s var(--lux),color .3s}
+body:not(.bo) :is(.btng,.btnw,.iconbtn,.qbtn,.chipf,.chip,.schip,.top .tab,.menu .nav .tab):hover{background:var(--gl-bg2);transform:translateY(-1px)}
+body:not(.bo) :is(.btng,.btnw,.iconbtn,.qbtn,.chipf,.chip,.schip,.btnlime,.agentbtn,.top .tab):active{transform:scale(.97);transition-duration:.12s}
+/* seleccionado = blanco sobrio, no verde */
+body:not(.bo) :is(.tab[aria-pressed="true"],.menu .nav .tab[aria-pressed="true"],.seg button[aria-pressed="true"],.chipf[aria-pressed="true"],.schip.on,.obopt[aria-pressed="true"],.obn[aria-checked="true"],.spitem[aria-pressed="true"],.iconbtn[aria-pressed="true"],.brtags .brtag[aria-pressed="true"],.bnav button[aria-current="page"]),
+html[data-app="light"] .top .tab[aria-pressed="true"]{background:var(--sel-bg)!important;color:var(--sel-ink)!important;border-color:transparent!important}
+body:not(.bo) :is(.ownchip,.aichip,.seed .ic,.gateicon,.cav,.mav,.offrow .ofic:not(:empty),.today-list span.done,.rstep.on .rnum,.step.done .sdot,.step.next .sdot){background:var(--gl-bg2)!important;color:var(--gl-ink)!important;border:1px solid var(--gl-bd)}
+body:not(.bo) .msg.u{background:rgba(255,255,255,.12);color:var(--gl-ink);border:1px solid var(--gl-bd)}
+html[data-app="light"] body:not(.bo) .msg.u{background:#16181d;color:#fff}
+body:not(.bo) .limecard{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));color:var(--gl-ink);border:1px solid var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+body:not(.bo) .limecard *{color:inherit}
+#musicBtn{background:var(--gl-bg)!important;color:var(--gl-ink)!important}
+/* importantes: verde de la marca, en vidrio con profundidad */
+body:not(.bo) :is(.btnlime,#loginBtn,.markbtn#auSubmit),.agentbtn{
+  background:linear-gradient(180deg,rgba(228,244,122,.92) 0%,rgba(214,234,96,.78) 55%,rgba(190,214,70,.72) 100%)!important;color:#141510!important;
+  border:1px solid rgba(240,250,170,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(80,100,0,.22),0 10px 28px rgba(150,180,20,.22),0 2px 6px rgba(0,0,0,.25)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transition:transform .45s var(--lux),box-shadow .45s var(--lux),filter .45s var(--lux)}
+body:not(.bo) :is(.btnlime,#loginBtn):hover{transform:translateY(-1px);filter:brightness(1.04)}
+/* barras finas: blanco en vez de verde */
+body:not(.bo) :is(.daybar i,.tbar i,.brbar i,.obbar i,.dots i.on){background:rgba(255,255,255,.85)}
+html[data-app="light"] body:not(.bo) :is(.daybar i,.tbar i,.brbar i,.obbar i,.dots i.on){background:#16181d}
+/* v52 · menos verde en textos y marcos */
+body:not(.bo) :is(.eyebrow,.daycount,.tcta,.offok,.linkbtn,.brtag,.schip.done,.schip.on,.crow .circ,.tchk[aria-pressed="true"]){color:var(--gl-ink)!important}
+body:not(.bo) .eyebrow{opacity:.62}
+body:not(.bo) .step.next{box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,var(--gl-hi)!important}
+html[data-app="light"] body:not(.bo) .step.next{box-shadow:0 0 0 1px rgba(20,22,26,.4) inset!important}
+body:not(.bo) .plan.cur{border-color:rgba(255,255,255,.6)!important}
+.donbox .btng{background:#f1f1ee!important;color:#16181D!important;border:1px solid #dcdcd6!important;box-shadow:none!important}
+/* asistente que se arrastra */
+.agentbtn{touch-action:none;will-change:transform}
+.agentbtn.dragging{transition:none!important;transform:scale(1.08);cursor:grabbing}
+/* aparición elegante de textos y vistas */
+@keyframes luxIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:no-preference){
+  main > section:not([hidden]) > div:first-child > h1,main > section:not([hidden]) > div:first-child > .sub{animation:luxIn .9s var(--lux) both}
+  main > section:not([hidden]) > div:first-child > .sub{animation-delay:.12s}
+  .lux-in{animation:luxIn .9s var(--lux) both}
+}
+/* columna de notas: puntos cada 5 mm */
+.rdbox[data-tool="ink"] .rdmargin{background:radial-gradient(circle,color-mix(in srgb,var(--rd-ink,#888) 38%,transparent) 1px,transparent 1.4px) 0 0/5mm 5mm!important}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -5043,7 +5091,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v51";
+const APP_V="eagle-v52";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6358,24 +6406,23 @@ function loanBoxHTML(b){const m=libMode(b),s=LOAN.st[b.id],holder=b.rights_holde
   if(b.donate_on&&m!=="sale"&&!LOAN.donShown[b.id]){LOAN.donShown[b.id]=1;setTimeout(()=>{if(ST.view===b.id)donOpen(b)},700)}}}
 {const _rs=renderStore;renderStore=function(){_rs.apply(this,arguments);const p=document.getElementById("stLoansP");if(!p)return;const ls=LOAN.mine.map(l=>ST.books.find(b=>b.id===l.book_id)).filter(Boolean);p.hidden=!ls.length;document.getElementById("stLoans").innerHTML=ls.map(bookCard).join("")}}
 {const _ls=loadStore;loadStore=async function(){await loadLoans();return _ls.apply(this,arguments)}}
-function donOpen(b){let m=document.getElementById("donModal");if(m)m.remove();const cur=b.donate_currency||"PEN",amts=(b.donate_amounts&&b.donate_amounts.length?b.donate_amounts:[10,20,50]),holder=b.rights_holder||"la institución titular de los derechos";
+function donOpen(b){let m=document.getElementById("donModal");if(m)m.remove();const cur="USD",holder=b.rights_holder||"la institución titular de los derechos";
   m=document.createElement("div");m.id="donModal";m.className="donmodal";m.innerHTML='<div class="donbox" role="dialog" aria-modal="true" aria-labelledby="donT"><button class="donx" data-donx aria-label="Cerrar">×</button>'+
    '<span class="lbl">★ Recurso sostenido con donaciones</span><h3 id="donT">'+esc(b.title)+'</h3>'+
    '<p>Este recurso se presta gratis. Si te bendice, puedes dejar una donación del monto que quieras. <b>Todo lo que dones irá íntegramente a '+esc(holder)+'</b>'+(b.rights_status!=="authorized"?', una vez que la institución lo autorice. Si no lo acepta, te devolvemos tu donación.':'.')+'</p>'+
    (b.donate_note?'<p class="note" style="text-align:left">'+esc(b.donate_note)+'</p>':'')+
-   '<div class="donamts">'+amts.map(a=>'<button type="button" class="chipf" data-dona="'+a+'">'+curSym(cur)+a+'</button>').join("")+'</div>'+
-   '<label class="lbl">Otro monto ('+esc(cur)+')<input id="donIn" type="number" min="1" step="1" inputmode="decimal" placeholder="Ej. 15"></label>'+
+   '<label class="lbl">Monto de tu donación (US$)<span class="donusd"><b>US$</b><input id="donIn" type="number" min="1" step="0.01" inputmode="decimal" placeholder="El monto que tú decidas"></span></label>'+
    '<div class="row-actions"><button class="btnlime" data-dongo="'+b.id+'">Donar</button><button class="btng" data-donx>Ahora no</button></div><p class="status" id="donMsg"></p></div>';
-  document.body.appendChild(m);setTimeout(()=>{const x=m.querySelector("[data-dona]");if(x)x.focus()},50)}
+  document.body.appendChild(m);setTimeout(()=>{const x=m.querySelector("#donIn");if(x)x.focus()},80)}
 document.addEventListener("click",async e=>{const t=e.target.closest("button,[data-donx]");const m=document.getElementById("donModal");
   if(m&&(e.target===m||(t&&t.hasAttribute("data-donx")))){m.remove();return}if(!t)return;const d=t.dataset;
   if(d.dona){const i=document.getElementById("donIn");if(i)i.value=d.dona;t.parentNode.querySelectorAll("[data-dona]").forEach(x=>x.setAttribute("aria-pressed",String(x===t)));return}
   if(d.dongo){const b=ST.books.find(x=>x.id===d.dongo),msg=document.getElementById("donMsg"),v=parseFloat((document.getElementById("donIn")||{}).value);
     if(!(v>=1)){msg.textContent="Escribe o elige un monto.";return}if(!user){gate("account","Crea tu cuenta gratis para registrar tu donación.");return}
-    t.disabled=true;msg.textContent="Registrando…";const {error}=await sb.from("book_donations").insert({book_id:b.id,user_id:user.id,amount_cents:Math.round(v*100),currency:b.donate_currency||"PEN",status:"pledged"});t.disabled=false;
+    t.disabled=true;msg.textContent="Registrando…";const {error}=await sb.from("book_donations").insert({book_id:b.id,user_id:user.id,amount_cents:Math.round(v*100),currency:"USD",status:"pledged"});t.disabled=false;
     if(error){msg.textContent="No se pudo registrar: "+errMsg(error);return}
-    if(b.donate_link){msg.innerHTML='¡Gracias! Completa tu donación de <b>'+curSym(b.donate_currency)+v+'</b> aquí: <a href="'+esc(b.donate_link)+'" target="_blank" rel="noopener">abrir el enlace de pago ↗</a>';window.open(b.donate_link,"_blank","noopener")}
-    else msg.innerHTML='¡Gracias! Registramos tu intención de donar <b>'+curSym(b.donate_currency)+v+'</b>. Te escribiremos con los datos para completarla.';return}
+    if(b.donate_link){msg.innerHTML='¡Gracias! Completa tu donación de <b>'+"US$ "+v.toFixed(2)+'</b> aquí: <a href="'+esc(b.donate_link)+'" target="_blank" rel="noopener">abrir el enlace de pago ↗</a>';window.open(b.donate_link,"_blank","noopener")}
+    else msg.innerHTML='¡Gracias! Registramos tu intención de donar <b>'+"US$ "+v.toFixed(2)+'</b>. Te escribiremos con los datos para completarla.';return}
   if(!t.closest("#viewStore"))return;
   if(d.ldonate){const b=ST.books.find(x=>x.id===d.ldonate);if(b)donOpen(b);return}
   if(d.lacct!==undefined){gate("account","Crea tu cuenta gratis para tomar prestados los recursos de la Biblioteca.");return}
@@ -6409,8 +6456,7 @@ function resHTML(){if(RES.list===null){if(!RES.busy)resLoad().then(renderAdmin);
     '<label class="lbl lbl2" style="grid-column:1/-1">Personas que pueden leerlo mientras se tramita el permiso (correos separados por coma)<input class="ain" id="rsViewers" value="'+esc((RES.viewers[e.id]||[]).join(", "))+'" placeholder="hermano@correo.com, lider@iglesia.org"></label>'+
     '</div><span class="lbl" style="color:#6b6d72;margin-top:10px;display:block">Donación (ventana emergente al abrir el recurso)</span><div class="f2">'+
     '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#2a2b2e"><input type="checkbox" id="rsDon"'+(e.donate_on===false?'':' checked')+'> Pedir donación (muestra la ★)</label><div></div>'+
-    '<label class="lbl lbl2">Montos sugeridos (separados por coma)<input class="ain" id="rsAmts" value="'+esc((e.donate_amounts||[10,20,50]).join(", "))+'"></label>'+
-    '<label class="lbl lbl2">Moneda'+sel("rsCur",e.donate_currency||"PEN",{PEN:"Soles (S/)",USD:"Dólares (US$)",EUR:"Euros (€)"})+'</label>'+
+    '<p class="empty2" style="grid-column:1/-1;margin:0">Cada persona escribe el monto que quiera, en dólares (US$). Sin montos sugeridos.</p>'+
     '<label class="lbl lbl2" style="grid-column:1/-1">Enlace de pago para donar (Yape, Mercado Pago, PayPal… de la institución o tuyo)<input class="ain" id="rsLink" value="'+esc(e.donate_link||"")+'" placeholder="https://…"></label>'+
     '<label class="lbl lbl2" style="grid-column:1/-1">Texto adicional en la ventana de donación (opcional)<input class="ain" id="rsDonNote" value="'+esc(e.donate_note||"")+'" placeholder="Ej. Las donaciones de diciembre se entregan a CMN Perú en enero."></label></div>'+
     '<div class="row-actions"><button class="btnw" id="rsSave">Guardar</button><button class="btng" data-rscancel>Cancelar</button><span class="status" id="rsMsg" style="color:#55585e"></span></div></section>'}
@@ -6429,7 +6475,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-rs
     if(mode==="sale"&&st!=="authorized"){msg.textContent="La venta solo se activa con el permiso expreso del titular («Autorizado»).";return}
     if(mode==="sale"&&price<300){msg.textContent="Para vender, el precio mínimo es 300 centavos.";return}
     const row={rights_status:st,rights_holder:g("rsHolder").trim()||null,rights_contact:g("rsContact").trim()||null,rights_note:g("rsNote").trim(),access_mode:mode,copies:Math.max(1,Math.min(10,parseInt(g("rsCopies"),10)||10)),loan_days:Math.max(1,Math.min(60,parseInt(g("rsDays"),10)||14)),price_cents:price,
-      donate_on:!!(document.getElementById("rsDon")||{}).checked,donate_amounts:g("rsAmts").split(/[,\s]+/).map(x=>parseInt(x,10)).filter(n=>n>0).slice(0,6),donate_currency:g("rsCur")||"PEN",donate_link:g("rsLink").trim()||null,donate_note:g("rsDonNote").trim()||null,
+      donate_on:!!(document.getElementById("rsDon")||{}).checked,donate_currency:"USD",donate_link:g("rsLink").trim()||null,donate_note:g("rsDonNote").trim()||null,
       visibility:st==="authorized"?"public":"private"};
     if(row.donate_link&&!/^https:\/\//.test(row.donate_link)){msg.textContent="El enlace de pago debe empezar con https://";return}
     msg.textContent="Guardando…";const r=await sb.from("store_books").update(row).eq("id",e.id);if(r.error){msg.textContent="No se pudo guardar: "+errMsg(r.error);return}
@@ -6438,6 +6484,19 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-rs
     if(add.length){const a=await sb.from("store_viewers").insert(add.map(email=>({book_id:e.id,email})));if(a.error){msg.textContent="Guardado, pero no se pudieron agregar invitados: "+errMsg(a.error);return}}
     for(const em of del)await sb.from("store_viewers").delete().eq("book_id",e.id).eq("email",em);
     RES.ed=null;RES.list=null;ST.loaded=false;toast2("Recurso guardado");renderAdmin()}});
+
+/* asistente: se arrastra con el dedo y recuerda dónde lo dejaste */
+(function(){const b=document.getElementById("agentBtn");if(!b)return;let st=null,moved=false;
+  const clamp=(x,y)=>{const w=b.offsetWidth||56,h=b.offsetHeight||56;return[Math.min(Math.max(8,x),innerWidth-w-8),Math.min(Math.max(8+(window.visualViewport?0:0),y),innerHeight-h-8)]};
+  const place=(x,y)=>{[x,y]=clamp(x,y);b.style.left=x+"px";b.style.top=y+"px";b.style.right="auto";b.style.bottom="auto"};
+  try{const p=JSON.parse(localStorage.getItem("agent:pos")||"null");if(p)requestAnimationFrame(()=>place(p.x*innerWidth,p.y*innerHeight))}catch(_){}
+  b.addEventListener("pointerdown",e=>{if(e.button)return;const r=b.getBoundingClientRect();st={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,id:e.pointerId};moved=false});
+  addEventListener("pointermove",e=>{if(!st||e.pointerId!==st.id)return;if(!moved&&Math.hypot(e.clientX-st.x0,e.clientY-st.y0)<7)return;if(!moved){moved=true;b.classList.add("dragging");try{b.setPointerCapture(st.id)}catch(_){}}
+    e.preventDefault();place(e.clientX-st.dx,e.clientY-st.dy)},{passive:false});
+  const end=()=>{if(!st)return;st=null;if(moved){b.classList.remove("dragging");const r=b.getBoundingClientRect();try{localStorage.setItem("agent:pos",JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(_){}
+    const kill=ev=>{ev.stopImmediatePropagation();ev.preventDefault()};b.addEventListener("click",kill,{capture:true,once:true});setTimeout(()=>{b.removeEventListener("click",kill,{capture:true});moved=false},350)}};
+  addEventListener("pointerup",end);addEventListener("pointercancel",end);
+  addEventListener("resize",()=>{if(b.style.top){const r=b.getBoundingClientRect();place(r.left,r.top)}})})();
 
 applyLang();
 })();
