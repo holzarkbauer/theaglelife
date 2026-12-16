@@ -1671,6 +1671,18 @@ html[data-app="light"] .top :is(small,.sub,.status){color:#6b6d72}
 html[data-app="light"] .top .tab[aria-pressed="true"],html[data-app="light"] .top .tab[aria-pressed="true"] *{color:#fff}
 html[data-app="light"] .top .homelogo,html[data-app="light"] .top svg{color:#151515}
 html[data-app="light"] .top .brandlogo,html[data-app="light"] .top .brandlogo path{fill:#151515!important;color:#151515}
+/* v62 · Biblioteca estilo Apple Books: cuadrícula de portadas grandes, sin títulos, etiqueta + ••• debajo */
+#viewStore #stCat.pgrid{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-columns:auto!important;gap:30px 20px!important;overflow:visible!important;align-items:end;scroll-snap-type:none!important;padding-bottom:4px}
+@media (min-width:700px){#viewStore #stCat.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:1100px){#viewStore #stCat.pgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+#stCat .pcard{display:flex;flex-direction:column;justify-content:flex-end;padding:0;gap:0}
+#stCat .pcard .pt,#stCat .pcard .pa,#stCat .pcard .stars,#stCat .pcard .stline{display:none!important}
+#stCat .pcard .pp,#stCat .pcard .pm{display:flex!important;align-items:center;justify-content:space-between;width:100%;margin-top:10px;min-height:22px}
+#stCat .pcard .pp::after,#stCat .pcard .pm::after{content:"•••";letter-spacing:1px;font-size:13px;color:var(--ink-faint,#8a8d93)}
+#stCat .pcard .ownchip,#stCat .pcard .privchip{font-size:10.5px;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.cover3d.cvimgw{aspect-ratio:auto!important;width:100%}
+.cover3d.cvimgw .cvfront.cvimg{position:relative!important;inset:auto!important;display:block;background:none;border-radius:2px;overflow:hidden}
+.cover3d.cvimgw .cvfront.cvimg img{height:auto!important;width:100%;display:block}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -5181,7 +5193,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v61";
+const APP_V="eagle-v62";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6873,7 +6885,7 @@ function isOwnRes(b){return b&&(libMode(b)==="free")&&(!b.rights_holder||b.right
   return _bg.apply(this,arguments)}}
 {const _bg2=bookGet;bookGet=async function(k,id){const r=await _bg2.apply(this,arguments);const m=k==="m"&&(ST.books||[]).find(b=>b.id===id);if(m&&m.content_url&&r&&Array.isArray(r.pages))return{...r,pages:r.pages.slice(0,Math.max(1,m.sample_pages||8))};return r}}
 {const _cv2=coverHTML;coverHTML=function(b,big){if(!b||!b.cover_url)return _cv2.apply(this,arguments);const star=b.donate_on&&libMode(b)!=="sale"&&libMode(b)!=="external";
-  return'<div class="cover3d cvimgw'+(big?' big':'')+'">'+(star?'<span class="cvstar" title="Sostenido con donaciones">★</span>':'')+'<div class="cvfront cvimg"><img src="'+esc(b.cover_url)+'" alt="'+esc(b.title)+'" loading="lazy" decoding="async"></div><div class="cvspine"></div></div>'}}
+  return'<div class="cover3d cvimgw'+(big?' big':'')+'">'+(star?'<span class="cvstar" title="Sostenido con donaciones">★</span>':'')+'<div class="cvfront cvimg"><img src="'+esc(b.cover_url+(b.cover_url.indexOf("?")<0?"?v="+APP_V:""))+'" alt="'+esc(b.title)+'" loading="lazy" decoding="async"></div><div class="cvspine"></div></div>'}}
 {const _bc2=bookCard;bookCard=function(b){let h=_bc2.apply(this,arguments);const m=libMode(b);
   if(m==="external")return h.replace(/<span class="(pp|pm)">[\s\S]*?<\/span><\/button>$/,(m0,c)=>'<span class="'+c+'"><span class="ownchip amzchip">En Amazon</span></span></button>');
   if(m==="free"&&b.rights_status==="authorized")return h.replace(/<span class="ownchip">Libre<\/span>/,'<span class="ownchip donchip">★ Donación</span>');return h}}
