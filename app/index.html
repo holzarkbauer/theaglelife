@@ -5181,7 +5181,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v59";
+const APP_V="eagle-v60";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
@@ -6922,6 +6922,46 @@ function libShelfFill(){const c=document.getElementById("libCat");if(!c||(BK.cat
   const n=document.getElementById("libCatNote");if(n)n.textContent=bs.length+" recursos"}
 {const _rl3=renderLib;renderLib=function(){_rl3.apply(this,arguments);try{libShelfFill()}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-gostore]");if(!b)return;e.preventDefault();showPage("store");ST.view=b.dataset.gostore||null;renderStore();window.scrollTo({top:0})});
+
+/* ---------- v60 · la IA aplica el plan de verdad (coach y asistente), sabe el estado y usa el plan ya revisado ---------- */
+function planState(){try{const c=getDoc(CHAT_PATH),v=getDoc(VISION),ti=todayIdx(),w=Math.min(12,Math.max(0,Math.floor(ti/7)));
+  const day=getDoc(dayPath(ti))||{},wk=getDoc(weekPath(w))||{},cnt=d=>((d.bloques||[]).filter(b=>b&&b.r).length);
+  return"\n\nESTADO REAL DEL PLAN EN LA APP (úsalo para responder si ya está aplicado):"+
+   "\n- Plan de 90 días armado en el chat del coach: "+(c.plan?"sí (meta: "+(c.plan.meta||"")+")":"no")+
+   "\n- Aplicado al tracker, metas y Plan RPM: "+(c.applied?"SÍ, el "+(c.appliedAt?fmtDate(new Date(c.appliedAt),{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"")+"":"NO, todavía no")+
+   "\n- Meta guardada en el tracker: "+(v.meta||"ninguna")+
+   "\n- Actividades del tracker ahora ("+ACTS.length+"): "+ACTS.slice(0,14).map(a=>(a.h||"")+" "+a.n).join(" · ")+
+   "\n- Plan RPM de hoy: "+(cnt(day)?cnt(day)+" resultados cargados":"vacío")+" · Plan RPM de esta semana (semana "+(w+1)+"): "+(cnt(wk)?cnt(wk)+" resultados cargados":"vacío")}catch(e){return""}}
+const COACH_APPLY2=`
+
+REGLAS PARA APLICAR (tienes acceso real a la app; la app ejecuta tus marcas):
+- NUNCA digas que no tienes acceso o que la persona debe cargar el plan a mano.
+- Si la persona pide aplicar, cargar, actualizar o confirmar su plan en el tracker de 90 días y en el Plan RPM de hoy y de la semana: si el ESTADO dice que NO está aplicado, di en una frase que lo aplicas ahora y escribe al final, en una línea sola: [[APLICAR_PLAN]]. Si ya está aplicado y lo quiere rehacer con cambios, escribe [[REHACER_PLAN]].
+- Si pregunta si ya se aplicó, responde exactamente según el ESTADO REAL. Si no está aplicado, aplícalo con [[APLICAR_PLAN]].
+- Para rehacer solo el Plan RPM de la semana: [[APLICAR_SEMANA]].
+- La app lo aplica de inmediato y te confirma con «Listo ✓».`;
+{const _ask2=askAI;askAI=async function(system,messages,maxTokens,mode){if(typeof system==="string"&&(mode==="agent"||(typeof COACH_INTERVIEW==="string"&&system.indexOf(COACH_INTERVIEW)===0&&mode!=="plan"))){
+    if(mode==="agent"&&system.indexOf("TIENES ACCESO A LA APP")<0)system+=COACH_APPLY+dashCtx();system+=COACH_APPLY2+planState()}
+  return _ask2.call(this,system,messages,maxTokens,mode)}}
+function caParse(t,acts){return String(t).replace(/\[\[APLICAR_PLAN\]\]/g,()=>{acts.push({k:"plan"});return""}).replace(/\[\[REHACER_PLAN\]\]/g,()=>{acts.push({k:"plan",redo:1});return""}).replace(/\[\[APLICAR_SEMANA\]\]/g,()=>{acts.push({k:"week"});return""})
+   .replace(/\[\[SEGUIDORES:\s*([\d.,]+)\]\]/g,(_,n)=>{acts.push({k:"reach",v:+n.replace(/[.,]/g,"")});return""}).replace(/\[\[INGRESOS:\s*([\d.,]+)\]\]/g,(_,n)=>{acts.push({k:"fin",v:+n.replace(/[.,]/g,"")});return""})
+   .replace(/\[\[ORACION:\s*([^\]]+)\]\]/g,(_,x)=>{acts.push({k:"pray",v:x.trim()});return""}).trim()}
+async function caRun(a){coachBusy=false;
+  if(a.k==="plan"){const c=getDoc(CHAT_PATH);
+    if(!c.plan||a.redo){await generatePlan();}const cc=getDoc(CHAT_PATH);if(!cc.plan)throw new Error("Primero conversa con tu coach para armar el plan (meta, propósito y horario).");
+    await applyPlan(cc.plan,!cc.applied?startTodayPref:false);try{renderPreview()}catch(_){}
+    return"Listo ✓ Apliqué tu plan de 90 días: actualicé las actividades del tracker, tus metas y tu Plan RPM de hoy y de esta semana. Ya lo ves en Inicio, Tracker y Plan RPM."}
+  if(a.k==="week"){const w=Math.min(12,Math.max(0,Math.floor(todayIdx()/7)));const sel=document.getElementById("wkSel");if(sel)sel.value=String(w);await planWeek();if(!pendingWeek)throw new Error("No se pudo armar la semana");await applyWeek(pendingWeek.w,pendingWeek.semana,pendingWeek.dias);const n=pendingWeek.w+1;pendingWeek=null;try{renderWeekPanel()}catch(_){}return"Listo ✓ Apliqué tu Plan RPM de la semana "+n+". Míralo en Plan RPM."}
+  if(a.k==="reach"||a.k==="fin"){mtSet(a.k,a.v);return"Listo ✓ Lo guardé en tu tablero de Inicio."}
+  if(a.k==="pray"){const d=orDoc();d.items.push({id:newId(),n:d.items.reduce((m,y)=>Math.max(m,y.n||0),0)+1,text:a.v.slice(0,600),d:todayStr(),ans:false});savePlan(OR_PATH);return"Listo ✓ Anoté tu petición en tu tabla de oración. Oro contigo."}
+  return""}
+/* coach: aplicar de inmediato en vez de esperar un botón */
+coachScan=function(){const c=getDoc(CHAT_PATH),m=(c.msgs||[]).slice().reverse().find(x=>x.role==="assistant");if(!m||m._scanned)return;m._scanned=1;const acts=[];m.content=caParse(m.content,acts);savePlan(CHAT_PATH);
+  if(acts.length)setTimeout(async()=>{for(const a of acts){try{coachBusy="Aplicando a tu app…";renderCoach();const msg=await caRun(a);if(msg){const cc=getDoc(CHAT_PATH);cc.msgs.push({role:"assistant",content:msg,_scanned:1});savePlan(CHAT_PATH)}}catch(e){const cc=getDoc(CHAT_PATH);cc.msgs.push({role:"assistant",content:"⚠ No se pudo aplicar: "+errMsg(e),_scanned:1});savePlan(CHAT_PATH)}finally{coachBusy=false}}renderCoach();try{if(page==="home")renderDash()}catch(_){}},50)};
+/* asistente flotante: también aplica */
+{const _ra=renderAgent;renderAgent=function(){const m=AG.msgs[AG.msgs.length-1];if(m&&m.role==="assistant"&&!m._scanned){m._scanned=1;const acts=[];m.content=caParse(m.content,acts);
+    if(acts.length)setTimeout(async()=>{for(const a of acts){try{AG.busy=true;_ra();const msg=await caRun(a);if(msg)AG.msgs.push({role:"assistant",content:msg,_scanned:1})}catch(e){AG.msgs.push({role:"assistant",content:"⚠ No se pudo aplicar: "+errMsg(e),_scanned:1})}finally{AG.busy=false}}renderAgent();try{if(page==="home")renderDash()}catch(_){}},50)}
+  return _ra.apply(this,arguments)}}
 
 applyLang();
 })();
