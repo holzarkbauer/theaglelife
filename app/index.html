@@ -1648,6 +1648,14 @@ html[data-app="light"] .dbar{background:rgba(0,0,0,.08)}
 .cvimgw .cvfront.cvimg{padding:0;background:#111}.cvfront.cvimg img{width:100%;height:100%;object-fit:cover;display:block}
 .amzchip{background:rgba(255,153,0,.14)!important;color:inherit}
 .decldon{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:12px 14px;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;font-size:14px;color:var(--ink-soft)}
+/* v57 · tarjetas de libro estilo Apple Books: portada plana, sombra suave */
+.cover3d{transform:none!important;filter:none!important;border-radius:3px;box-shadow:0 18px 28px -16px rgba(0,0,0,.7),0 3px 8px -2px rgba(0,0,0,.35);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.cover3d .cvspine{display:none}.cover3d .cvfront{border-radius:3px}
+.pcard:hover .cover3d{transform:translateY(-4px)!important;box-shadow:0 24px 34px -16px rgba(0,0,0,.75),0 4px 10px -2px rgba(0,0,0,.35)}
+.pcard:active .cover3d{transform:scale(.98)!important}
+.pcard{background:none!important;align-items:flex-start;text-align:left}
+.pcard .pt{font-size:13px;line-height:1.25;margin-top:10px;font-weight:600}.pcard .pa{font-size:12px;opacity:.65}
+.cover3d .cvstar{top:6px;right:6px;width:24px;height:24px;font-size:13px}
 </style>
 
 <div id="sceneBg" aria-hidden="true"></div>
@@ -5158,7 +5166,7 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;document.getElementById("installBtn").hidden=true});
 (function(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone;if(ios&&AUTH)document.getElementById("installHint").textContent="En iPhone: toca Compartir y luego «Agregar a inicio» para instalarla."})();
-const APP_V="eagle-v56";
+const APP_V="eagle-v57";
 if(AUTH&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 /* aviso de versión nueva: si el celular guardó una versión vieja, ofrece actualizar con un toque */
 async function appUpdateCheck(){try{const t=await (await fetch("sw.js?ts="+Date.now(),{cache:"no-store"})).text(),m=t.match(/eagle-v\d+/);if(!m||m[0]===APP_V)return;
